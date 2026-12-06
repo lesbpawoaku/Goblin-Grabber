@@ -1,0 +1,11 @@
+extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	$CanvasLayer/Label.text = "Y: " + str(owner.velocity.y) + "\nX: " + str(owner.velocity.x)
