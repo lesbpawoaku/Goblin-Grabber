@@ -12,3 +12,5 @@ position = Vector2(77, -312)
 zoom = Vector2(0.6, 0.6)
 
 [node name="Level test" parent="." unique_id=1526060631 instance=ExtResource("2_h2yge")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1856670128]

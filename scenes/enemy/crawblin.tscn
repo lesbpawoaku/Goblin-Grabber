@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://gclwn4s1tayn" path="res://scripts/enemy/crawblin.gd" id="1_m1brm"]
 [ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="1_w3ej1"]
 [ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/crawblin/crawlblinwalk.png" id="2_fu60s"]
-[ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/enemyidle.gd" id="2_m1brm"]
 [ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/crawblin/crawlblindeath.png" id="4_qp21l"]
 [ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
+[ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawblinwalk.gd" id="5_s04lr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7i8d"]
 atlas = ExtResource("4_qp21l")
@@ -125,10 +125,10 @@ one_shot = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=1725897755 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_w3ej1")
-initial_state = NodePath("EnemyIdle")
+initial_state = NodePath("CrawblinWalk")
 
-[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("enemy")]
-script = ExtResource("2_m1brm")
+[node name="CrawblinWalk" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_s04lr")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://d6m0nun1w01p"
 

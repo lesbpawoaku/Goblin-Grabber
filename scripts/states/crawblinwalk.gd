@@ -15,7 +15,6 @@ func Enter():
 	pass
 
 func Physics_Update(delta: float):
-	const SPEED = 60
 	if ray_cast_right.is_colliding():
 		animated_sprite_2d.flip_h = true
 		direction = -1
@@ -25,4 +24,4 @@ func Physics_Update(delta: float):
 	if spike_timer.is_stopped():
 		Transitioned.emit(self, "crawblinspike")
 	else:
-		enemy.position.x += (4 * direction)
+		owner.position.x += (5 * direction)

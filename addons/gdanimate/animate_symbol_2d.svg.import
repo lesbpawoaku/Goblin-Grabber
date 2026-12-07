@@ -2,16 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c86fwula8yt3a"
-path="res://.godot/imported/crawlblinwalk.png-b837b250305d8a0cfd8cbd84efd6f1e0.ctex"
+uid="uid://8s4e233b2nlq"
+path="res://.godot/imported/animate_symbol_2d.svg-4065ec14c3ba973c88bbc4f0a40dc69a.ctex"
 metadata={
+"has_editor_variant": true,
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enemy/crawblin/crawlblinwalk.png"
-dest_files=["res://.godot/imported/crawlblinwalk.png-b837b250305d8a0cfd8cbd84efd6f1e0.ctex"]
+source_file="res://addons/gdanimate/animate_symbol_2d.svg"
+dest_files=["res://.godot/imported/animate_symbol_2d.svg-4065ec14c3ba973c88bbc4f0a40dc69a.ctex"]
 
 [params]
 
@@ -38,3 +39,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=true
+editor/convert_colors_with_editor_theme=true
