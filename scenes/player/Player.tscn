@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://c3pjr3dyf2js2" path="res://sprites/player/placeholder.webp" id="2_tpg5x"]
+[ext_resource type="Texture2D" uid="uid://cocm4774g360w" path="res://sprites/player/the_white_dude_jump.png" id="3_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://c2tp8doothhaw" path="res://sprites/player/the_white_dude.png" id="3_tpg5x"]
 [ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://scripts/player/player-animations.gd" id="4_tpg5x"]
 [ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
@@ -13,6 +14,22 @@ region = Rect2(400, 0, 200, 268)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
 atlas = ExtResource("2_tpg5x")
 region = Rect2(600, 0, 200, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3xxp"]
+atlas = ExtResource("3_c3xxp")
+region = Rect2(1023, 0, 341, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npwbq"]
+atlas = ExtResource("3_c3xxp")
+region = Rect2(682, 0, 341, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v42im"]
+atlas = ExtResource("3_c3xxp")
+region = Rect2(341, 0, 341, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn6s4"]
+atlas = ExtResource("3_c3xxp")
+region = Rect2(0, 0, 341, 360)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_813qt"]
 atlas = ExtResource("3_tpg5x")
@@ -87,6 +104,23 @@ animations = [{
 "frames": [],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3xxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npwbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v42im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn6s4")
+}],
+"loop": 0,
+"name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
@@ -181,20 +215,20 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
-size = Vector2(109, 135)
+size = Vector2(148, 153)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
 script = ExtResource("1_tpg5x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1670760087]
-position = Vector2(22, -57)
+position = Vector2(0, -86)
 scale = Vector2(0.5106227, 0.4786507)
 sprite_frames = SubResource("SpriteFrames_caw66")
-animation = &"idle"
+animation = &"jump"
 script = ExtResource("4_tpg5x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
-position = Vector2(22.5, -68.5)
+position = Vector2(0, -77.5)
 shape = SubResource("RectangleShape2D_caw66")
 
 [node name="Debug" type="Control" parent="." unique_id=1709175980]
