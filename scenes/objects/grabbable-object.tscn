@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3vg2gvupyyij"]
+
+[ext_resource type="Script" uid="uid://br2x54abq66ur" path="res://scripts/object/grabbable_object.gd" id="1_6b8qp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(51, 25.5)
+
+[node name="GrabbableObject" type="Area2D" unique_id=427930390]
+script = ExtResource("1_6b8qp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1936201302]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_caw66")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
