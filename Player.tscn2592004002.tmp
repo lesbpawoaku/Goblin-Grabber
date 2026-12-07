@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://player.gd" id="1_xhfnw"]
+[ext_resource type="Texture2D" uid="uid://c3pjr3dyf2js2" path="res://placeholder.webp" id="2_kne1u"]
+[ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://player-animations.gd" id="3_e80uo"]
+[ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://player_debug.gd" id="3_kne1u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
+atlas = ExtResource("2_kne1u")
+region = Rect2(400, 0, 200, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
+atlas = ExtResource("2_kne1u")
+region = Rect2(600, 0, 200, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdg3f"]
+atlas = ExtResource("2_kne1u")
+region = Rect2(0, 0, 200, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
+atlas = ExtResource("2_kne1u")
+region = Rect2(200, 0, 200, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
+atlas = ExtResource("2_kne1u")
+region = Rect2(800, 0, 200, 268)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_caw66"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e80uo")
+}],
+"loop": 1,
+"name": &"duck",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxr5p")
+}],
+"loop": 1,
+"name": &"hold-idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtqjt")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ncpa")
+}],
+"loop": 1,
+"name": &"walk-hold",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(59.5, 159.5)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
+script = ExtResource("1_xhfnw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1670760087]
+position = Vector2(8, -87.00001)
+scale = Vector2(0.82, 0.76865673)
+sprite_frames = SubResource("SpriteFrames_caw66")
+animation = &"walk-hold"
+script = ExtResource("3_e80uo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
+position = Vector2(2.25, -83.25)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="Debug" type="Control" parent="." unique_id=1709175980]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_kne1u")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Debug" unique_id=105311264]
+
+[node name="Label" type="Label" parent="Debug/CanvasLayer" unique_id=580113722]
+offset_left = 67.0
+offset_top = 71.0
+offset_right = 107.0
+offset_bottom = 94.0
+text = "Test
+"
