@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 const JUMP_VELOCITY = -1200.0
 const FALL_ACCEL = 45
-const MAX_SPEED = 600.0
+const MAX_SPEED = 1000.0
 const MIN_SPEED = 100
 const MAX_FALL = 1000
-const ACCEL = 50
+const ACCEL = 30
 const DACCEL = 70
 var crouching = false
 var direction = 0

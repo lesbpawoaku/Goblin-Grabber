@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1rchdfmh1a4d"
-path="res://.godot/imported/a_tile.png-2a125a71af4f6be8b0fa5bfd2141ca8d.ctex"
+uid="uid://cocm4774g360w"
+path="res://.godot/imported/the_white_dude_jump.png-fcf7b4a8e9ac8d2674985fcffa3ac042.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://objects/a_tile.png"
-dest_files=["res://.godot/imported/a_tile.png-2a125a71af4f6be8b0fa5bfd2141ca8d.ctex"]
+source_file="res://sprites/player/the_white_dude_jump.png"
+dest_files=["res://.godot/imported/the_white_dude_jump.png-fcf7b4a8e9ac8d2674985fcffa3ac042.ctex"]
 
 [params]
 
