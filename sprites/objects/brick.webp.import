@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1rchdfmh1a4d"
-path="res://.godot/imported/a_tile.png-1fe64a911aeef9d9b60b0f4c34e0bb4c.ctex"
+uid="uid://bskbxlnxwa608"
+path="res://.godot/imported/brick.webp-85a4a08b539884094b9589e503cee75d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/object/a_tile.png"
-dest_files=["res://.godot/imported/a_tile.png-1fe64a911aeef9d9b60b0f4c34e0bb4c.ctex"]
+source_file="res://sprites/objects/brick.webp"
+dest_files=["res://.godot/imported/brick.webp-85a4a08b539884094b9589e503cee75d.ctex"]
 
 [params]
 

@@ -10,6 +10,13 @@ const DACCEL = 70
 var crouching = false
 var direction = 0
 
+@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var grab_box = $GrabBox
+
+
+func _ready():
+	add_to_group("Player")
+	grab_box.add_to_group("GrabBox")
 
 func _physics_process(_delta):
 	# fall speed
@@ -63,3 +70,16 @@ func _physics_process(_delta):
 	
 		
 	move_and_slide()
+	
+func pick_up(duration):
+	set_physics_process(false)
+	
+	# add the animation player here!!!!!!!!!!!!!
+		
+	await get_tree().create_timer(duration).timeout
+		
+	set_physics_process(true)
+		
+func get_direction():
+	if animated_sprite_2d.flip_h == true: return -1
+	else: return 1

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://lwaut42nd11f"]
+
+[ext_resource type="Texture2D" uid="uid://bskbxlnxwa608" path="res://sprites/objects/brick.webp" id="1_fq6jl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(200, 201)
+
+[node name="Bricks" type="StaticBody2D" unique_id=1577418228]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1084053142]
+position = Vector2(0, -101)
+texture = ExtResource("1_fq6jl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=648798535]
+position = Vector2(0, -101)
+shape = SubResource("RectangleShape2D_caw66")
