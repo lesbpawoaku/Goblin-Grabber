@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://gclwn4s1tayn" path="res://scripts/enemy/crawblin.gd" id="1_m1brm"]
 [ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="1_w3ej1"]
-[ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/crawblin/crawlblinwalk.png" id="2_fu60s"]
-[ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/crawblin/crawlblindeath.png" id="4_qp21l"]
+[ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/New folder/crawlblinwalk.png" id="2_fu60s"]
+[ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/New folder/crawlblindeath.png" id="4_qp21l"]
 [ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
 [ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawblinwalk.gd" id="5_s04lr"]
 
@@ -91,7 +91,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(208, 116)
+size = Vector2(127, 6)
 
 [node name="Crawblin" type="CharacterBody2D" unique_id=484983934]
 script = ExtResource("1_m1brm")
@@ -104,14 +104,16 @@ animation = &"walk"
 autoplay = "walk"
 
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
-position = Vector2(8, -58)
+position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
+visible = false
 position = Vector2(9, -57)
 target_position = Vector2(115, -1)
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
+visible = false
 position = Vector2(8, -57)
 target_position = Vector2(-110, 1)
 
@@ -136,3 +138,7 @@ metadata/_custom_type_script = "uid://d6m0nun1w01p"
 script = ExtResource("4_s04lr")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://brscq6x8cfeoh"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=633743472]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

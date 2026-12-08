@@ -1,18 +1,18 @@
-extends AnimateSymbol2D
+extends AnimatedSprite2D
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	if owner.direction == 1 and owner.crouching == false:
-		
+		play("walk")
 		flip_h = false
 	elif owner.direction == -1 and owner.crouching == false:
-		play("wd-walk")
+		play("walk")
 		flip_h = true
 	else:
 		if owner.crouching == true:
 			play("duck")
 		elif Input.is_action_just_pressed("Jump"):
-			play("wd-jump")
+			play("jump")
 		else:
-			play("wd-idle")
+			play("idle")

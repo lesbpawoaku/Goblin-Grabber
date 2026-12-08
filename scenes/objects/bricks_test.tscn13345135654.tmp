@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://e4o77ph7wovq"]
+
+[ext_resource type="Texture2D" uid="uid://bskbxlnxwa608" path="res://sprites/objects/brick.webp" id="1_67ak3"]
+[ext_resource type="Script" uid="uid://bwg5mcdj1x67e" path="res://scenes/objects/bricks_test.gd" id="1_86iie"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="2_86iie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(129, 128)
+
+[node name="BricksTest" type="CharacterBody2D" unique_id=47437925]
+script = ExtResource("1_86iie")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=699763565]
+position = Vector2(0, -64)
+scale = Vector2(0.645, 0.645)
+texture = ExtResource("1_67ak3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329395671]
+position = Vector2(0.5, -64)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("2_86iie")]
+position = Vector2(-3, -116)
