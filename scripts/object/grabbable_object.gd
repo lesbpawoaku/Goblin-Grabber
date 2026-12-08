@@ -2,7 +2,8 @@ extends Area2D
 
 var Grabbable = 0
 var Grabbed = 0
-var AnimationTime = 0.3
+var AnimationTime = 0.2
+
 
 @onready var collision_shape_2d = $"../CollisionShape2D"
 
@@ -33,16 +34,16 @@ func _input(_event: InputEvent):
 		
 	if Grabbed and IsPlayerParent and _event.is_action_pressed("Grab"):
 		owner.reparent(get_tree().current_scene)
-		var xForse = player.get_direction() * 900
+		var _xForse = player.get_direction() * 900
 		# change to thrown state (use the xForce for x vel)
 	
 func _pickup_animation():
 	var player = owner.get_tree().get_first_node_in_group("Player")
-	
+	var item = owner
 	player.pick_up(AnimationTime)
 	
 	var tween = get_tree().create_tween()
-	tween.tween_property(owner, "global_position", player.global_position + Vector2(0, -128), AnimationTime)
+	tween.tween_property(item, "global_position", player.global_position + Vector2(0, -128), AnimationTime)
 	await tween.finished
 	
 	owner.reparent(player)
