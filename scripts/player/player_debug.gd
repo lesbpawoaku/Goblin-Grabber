@@ -8,4 +8,4 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	$CanvasLayer/Label.text = "Y: " + str(owner.velocity.y) + "\nX: " + str(owner.velocity.x)
+	$CanvasLayer/Label.text = "VelocityY: " + str(owner.velocity.y) + "\nVelocityX: " + str(owner.velocity.x) + "\nJumpType: " + str(owner.last_jump_type)
