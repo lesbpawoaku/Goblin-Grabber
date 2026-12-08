@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://scenes/player/Player.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://flr21wguqmkv" path="res://levels/level_test.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://6cwqlqvngm3q" path="res://scenes/enemy/crawblin.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="4_1bvp3"]
 
 [node name="Main" type="Node" unique_id=467907007]
 
@@ -18,3 +19,7 @@ zoom = Vector2(0.6, 0.6)
 
 [node name="Crawblin" parent="." unique_id=484983934 instance=ExtResource("3_h2yge")]
 position = Vector2(-1696, 1)
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("4_1bvp3")]
+position = Vector2(668, -163)
+scale = Vector2(30.236158, 14.488334)

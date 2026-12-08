@@ -10,13 +10,42 @@ const DACCEL = 70
 var crouching = false
 var direction = 0
 
+var hearts_list : Array[TextureRect]
+var health = 3
+
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var grab_box = $GrabBox
 
 
 func _ready():
+	var hearts_parent = $HealthBar/HBoxContainer
+	for child in hearts_parent.get_children():
+		hearts_list.append(child)
+		
 	add_to_group("Player")
 	grab_box.add_to_group("GrabBox")
+
+# Health bar stuffs
+
+func take_damage():
+	if health > 0:
+		health -= 1
+		update_heart_display()
+
+func update_heart_display():
+	for i in range(hearts_list.size()):
+		hearts_list[i].visible = i < health
+		
+	if health <= 0:
+		# Add death here
+		pass
+		#alive = false
+		#death()
+
+func heal():
+	if health < 3:
+		health += 1
+		update_heart_display()
 
 func _physics_process(_delta):
 	# fall speed
@@ -68,7 +97,8 @@ func _physics_process(_delta):
 		elif velocity.x < 0:
 			velocity.x += DACCEL
 	
-		
+	
+	
 	move_and_slide()
 	
 func pick_up(duration):
@@ -83,3 +113,10 @@ func pick_up(duration):
 func get_direction():
 	if animated_sprite_2d.flip_h == true: return -1
 	else: return 1
+
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if area in get_tree().get_nodes_in_group("Damage"):
+		print("hi")
+		take_damage()
+		print(health)

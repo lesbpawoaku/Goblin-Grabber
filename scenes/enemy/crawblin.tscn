@@ -3,13 +3,26 @@
 [ext_resource type="Script" uid="uid://gclwn4s1tayn" path="res://scripts/enemy/crawblin.gd" id="1_m1brm"]
 [ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="1_w3ej1"]
 [ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/New folder/crawlblinwalk.png" id="2_fu60s"]
+[ext_resource type="Texture2D" uid="uid://bejeyhuaqlpy1" path="res://sprites/enemy/New folder/crawlblingrabbed.png" id="3_q3xy0"]
 [ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/New folder/crawlblindeath.png" id="4_qp21l"]
 [ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
 [ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawblinwalk.gd" id="5_s04lr"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="8_t55ip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(161, 106)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7i8d"]
 atlas = ExtResource("4_qp21l")
 region = Rect2(0, 0, 296, 202)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3pef"]
+atlas = ExtResource("3_q3xy0")
+region = Rect2(0, 0, 364, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkbww"]
+atlas = ExtResource("3_q3xy0")
+region = Rect2(364, 0, 364, 226)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1brm"]
 atlas = ExtResource("2_fu60s")
@@ -59,6 +72,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_p3pef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkbww")
+}],
+"loop": 1,
+"name": &"grabbed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_m1brm")
 }, {
 "duration": 1.0,
@@ -90,32 +114,38 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(127, 6)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(99, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(161, 110)
 
 [node name="Crawblin" type="CharacterBody2D" unique_id=484983934]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_m1brm")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
+position = Vector2(1.5, -53)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050656684]
 position = Vector2(8, -58)
 scale = Vector2(0.56328803, 0.563288)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walk"
+animation = &"grabbed"
 autoplay = "walk"
-
-[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
-position = Vector2(-0.5, 3)
-shape = SubResource("RectangleShape2D_g4v7s")
+frame_progress = 0.900091
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
-visible = false
 position = Vector2(9, -57)
-target_position = Vector2(115, -1)
+target_position = Vector2(95, -1)
+collision_mask = 4
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
-visible = false
 position = Vector2(8, -57)
-target_position = Vector2(-110, 1)
+target_position = Vector2(-104, -1)
+collision_mask = 4
 
 [node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890]
 wait_time = 4.0
@@ -139,6 +169,20 @@ script = ExtResource("4_s04lr")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://brscq6x8cfeoh"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=633743472]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=413816540]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1383825899]
+position = Vector2(0.5, -63.5)
+shape = SubResource("RectangleShape2D_57qmd")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1658203736]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=191107680]
+position = Vector2(1.5, -55)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("8_t55ip")]
+position = Vector2(2, -83)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

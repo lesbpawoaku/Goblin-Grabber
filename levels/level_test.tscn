@@ -3,6 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://c1rchdfmh1a4d" path="res://sprites/objects/a_tile.png" id="1_k0mgt"]
 [ext_resource type="PackedScene" uid="uid://e4o77ph7wovq" path="res://scenes/objects/bricks_test.tscn" id="2_3wh16"]
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3wh16"]
+texture = ExtResource("1_k0mgt")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_njr5j"]
 texture = ExtResource("1_k0mgt")
 texture_region_size = Vector2i(128, 128)
@@ -11,8 +16,10 @@ texture_region_size = Vector2i(128, 128)
 
 [sub_resource type="TileSet" id="TileSet_caw66"]
 tile_size = Vector2i(128, 128)
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 5
+physics_layer_0/collision_mask = 7
 sources/1 = SubResource("TileSetAtlasSource_njr5j")
+sources/0 = SubResource("TileSetAtlasSource_3wh16")
 
 [node name="Level test" type="Node" unique_id=1526060631]
 

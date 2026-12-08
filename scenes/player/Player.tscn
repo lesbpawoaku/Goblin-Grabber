@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://scripts/player/player-animations.gd" id="4_tpg5x"]
 [ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://24d4cqbygm50" path="res://sprites/player/the_white_dude_run.png" id="6_5stf6"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="6_c3xxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
 atlas = ExtResource("2_tpg5x")
@@ -146,7 +147,27 @@ size = Vector2(109, 135)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(69, 20)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_c3xxp")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(109, 136)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
+platform_on_leave = 2
 script = ExtResource("1_tpg5x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1670760087]
@@ -155,6 +176,8 @@ scale = Vector2(0.5106227, 0.4786507)
 sprite_frames = SubResource("SpriteFrames_caw66")
 animation = &"walk"
 autoplay = "run"
+frame = 7
+frame_progress = 0.6737123
 script = ExtResource("4_tpg5x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
@@ -183,3 +206,48 @@ text = "Test
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabBox" unique_id=476554866]
 position = Vector2(24.5, 0)
 shape = SubResource("RectangleShape2D_ywu35")
+
+[node name="HealthBar" type="CanvasLayer" parent="." unique_id=2145819701]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealthBar" unique_id=1785499413]
+offset_top = 602.0
+offset_right = 158.0
+offset_bottom = 649.0
+
+[node name="TextureRect" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1537052273]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect" unique_id=1727226206]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="TextureRect2" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1021685166]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect2" unique_id=1507700426]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="TextureRect3" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1972410914]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect3" unique_id=182899529]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=19811705]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=594576979]
+position = Vector2(22.5, -68)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

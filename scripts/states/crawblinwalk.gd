@@ -13,11 +13,11 @@ var direction = 1
 func Enter():
 	spike_timer.start()
 	animated_sprite_2d.play("walk")
-	print("hi i entered")
 	pass
 
 func Physics_Update(delta: float):
 	if ray_cast_right.is_colliding():
+		print("collidinbg")
 		animated_sprite_2d.flip_h = true
 		direction = -1
 	if ray_cast_left.is_colliding():

@@ -36,7 +36,7 @@ func _input(_event: InputEvent):
 		var xForse = player.get_direction() * 900
 		owner.add_to_group("Thrown")
 		owner.velocity.x = xForse
-		owner.velocity.y = -400
+		owner.velocity.y = -300
 		#dumbass left forse lmao
 		
 		# change to thrown state (use the xForce for x vel)
