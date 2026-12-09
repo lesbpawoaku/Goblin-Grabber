@@ -5,42 +5,61 @@ var Grabbed = 0
 var AnimationTime = 0.2
 
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	owner.add_to_group("Grabbable")
 	pass
 
 func _on_body_entered(body):
+	print("Entered")
 	if body == get_tree().get_first_node_in_group("Player"):
-		print("yesss")
 		if not Grabbed: Grabbable = true
 
 func _on_body_exited(body):
-	if body == get_tree().get_first_node_in_group("GrabBox"):
+	if body == get_tree().get_first_node_in_group("Player"):
 		Grabbable = false
+
+
+func _physics_process(delta: float) -> void:
+	if owner.is_in_group("Thrown") and owner.is_on_floor():
+		owner.add_to_group("Grabbable")
+		owner.remove_from_group("Thrown")
+		print(owner.get_groups())
 
 func _input(_event: InputEvent):
 	
 	var player = get_tree().get_first_node_in_group("Player")
 	var IsPlayerParent = owner.get_parent() == player
 	
-	if Grabbable and _event.is_action_pressed("Grab"):
+	if Grabbable and _event.is_action_pressed("Grab") and owner.is_in_group("Grabbable"):
 		_pickup_animation()
-		collision_shape_2d.queue_free()
+		owner.remove_from_group("Grabbable")
+		owner.add_to_group("Grabbed")
 		Grabbable = false
 		Grabbed = true
 		
 	if Grabbed and IsPlayerParent and _event.is_action_pressed("Grab"):
 		owner.reparent(get_tree().current_scene)
-		var _xForse = player.get_direction() * 900
+		var xForse = player.get_direction() * 900
+		owner.add_to_group("Thrown")
+		owner.remove_from_group("Grabbed")
+		Grabbed = false
+		owner.velocity.x = xForse
+		owner.velocity.y = -300
+		print("Thrown")
+		print(owner.get_groups())
+		#dumbass left forse lmao
+		
 		# change to thrown state (use the xForce for x vel)
 	
 func _pickup_animation():
 	var player = owner.get_tree().get_first_node_in_group("Player")
-	var item = owner
+	
 	player.pick_up(AnimationTime)
 	
 	var tween = get_tree().create_tween()
-	tween.tween_property(item, "global_position", player.global_position + Vector2(0, -128), AnimationTime)
+	tween.tween_property(owner, "global_position", player.global_position + Vector2(0, -128), AnimationTime)
 	await tween.finished
 	
 	owner.reparent(player)

@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://6cwqlqvngm3q"]
+
+[ext_resource type="Script" uid="uid://gclwn4s1tayn" path="res://scripts/enemy/crawblin.gd" id="1_m1brm"]
+[ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="1_w3ej1"]
+[ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/New folder/crawlblinwalk.png" id="2_fu60s"]
+[ext_resource type="Texture2D" uid="uid://bejeyhuaqlpy1" path="res://sprites/enemy/New folder/crawlblingrabbed.png" id="3_q3xy0"]
+[ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/New folder/crawlblindeath.png" id="4_qp21l"]
+[ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
+[ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawblinwalk.gd" id="5_s04lr"]
+[ext_resource type="Script" uid="uid://cxec2le8k26w5" path="res://scripts/states/grabbedstate.gd" id="8_a68a7"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="8_t55ip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(161, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7i8d"]
+atlas = ExtResource("4_qp21l")
+region = Rect2(0, 0, 296, 202)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3pef"]
+atlas = ExtResource("3_q3xy0")
+region = Rect2(0, 0, 364, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkbww"]
+atlas = ExtResource("3_q3xy0")
+region = Rect2(364, 0, 364, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1brm"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp21l"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(416, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s04lr"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(832, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3xy0"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(1248, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t55ip"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a68a7"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(416, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48yyd"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(832, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf5db"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(1248, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6elm"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 490, 416, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7i8d")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3pef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkbww")
+}],
+"loop": 1,
+"name": &"grabbed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1brm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp21l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s04lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3xy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t55ip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a68a7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48yyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf5db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6elm")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(99, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(161, 110)
+
+[node name="Crawblin" type="CharacterBody2D" unique_id=484983934]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_m1brm")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
+position = Vector2(1.5, -53)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050656684]
+position = Vector2(8, -58)
+scale = Vector2(0.56328803, 0.563288)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"grabbed"
+autoplay = "walk"
+frame = 1
+frame_progress = 0.84922785
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
+position = Vector2(9, -57)
+target_position = Vector2(95, -1)
+collision_mask = 4
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
+position = Vector2(8, -57)
+target_position = Vector2(-104, -1)
+collision_mask = 4
+
+[node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890]
+wait_time = 4.0
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=736947879]
+wait_time = 1.5
+one_shot = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=1725897755 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_w3ej1")
+initial_state = NodePath("CrawblinWalk")
+
+[node name="CrawblinWalk" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_s04lr")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://d6m0nun1w01p"
+
+[node name="CrawblinSpike" type="Node" parent="StateMachine" unique_id=1777509902 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_s04lr")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://brscq6x8cfeoh"
+
+[node name="GrabbedState" type="Node" parent="StateMachine" unique_id=16865915 node_paths=PackedStringArray("Entity")]
+script = ExtResource("8_a68a7")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://cxec2le8k26w5"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=413816540]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1383825899]
+position = Vector2(0.5, -63.5)
+shape = SubResource("RectangleShape2D_57qmd")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1658203736]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=191107680]
+position = Vector2(1.5, -55)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("8_t55ip")]
+position = Vector2(2, -83)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

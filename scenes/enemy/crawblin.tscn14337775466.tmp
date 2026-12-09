@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://6cwqlqvngm3q"]
+
+[ext_resource type="Script" uid="uid://gclwn4s1tayn" path="res://scripts/enemy/crawblin.gd" id="1_m1brm"]
+[ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="1_w3ej1"]
+[ext_resource type="Texture2D" uid="uid://c86fwula8yt3a" path="res://sprites/enemy/crawblin/crawlblinwalk.png" id="2_fu60s"]
+[ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/enemyidle.gd" id="2_m1brm"]
+[ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/crawblin/crawlblindeath.png" id="4_qp21l"]
+[ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(208, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7i8d"]
+atlas = ExtResource("4_qp21l")
+region = Rect2(0, 0, 296, 202)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1brm"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp21l"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(416, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s04lr"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(832, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3xy0"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(1248, 0, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t55ip"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a68a7"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(416, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48yyd"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(832, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf5db"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(1248, 245, 416, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6elm"]
+atlas = ExtResource("2_fu60s")
+region = Rect2(0, 490, 416, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7i8d")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1brm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp21l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s04lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3xy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t55ip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a68a7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48yyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf5db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6elm")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="Crawblin" type="CharacterBody2D" unique_id=484983934]
+script = ExtResource("1_m1brm")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
+position = Vector2(8, -58)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1725897755 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_w3ej1")
+initial_state = NodePath("EnemyIdle")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_m1brm")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://d6m0nun1w01p"
+
+[node name="CrawblinSpike" type="Node" parent="StateMachine" unique_id=1777509902 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_s04lr")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://brscq6x8cfeoh"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050656684]
+position = Vector2(8, -58)
+scale = Vector2(0.56328803, 0.563288)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
+position = Vector2(9, -57)
+target_position = Vector2(115, -1)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
+position = Vector2(8, -57)
+target_position = Vector2(-110, 1)
+
+[node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890]
+wait_time = 4.0
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=736947879]
+wait_time = 1.5
+one_shot = true

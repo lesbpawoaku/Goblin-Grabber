@@ -6,7 +6,6 @@ class_name GrabbedState
 
 func Enter():
 	animated_sprite_2d.play("grabbed")
-	print("Hi im grabbed")
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func Physics_Update(_delta: float):

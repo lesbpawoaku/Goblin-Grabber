@@ -1,5 +1,5 @@
 extends AnimatedSprite2D
-
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -12,10 +12,7 @@ func _process(_delta):
 	else:
 		if owner.crouching == true:
 			play("duck")
-<<<<<<< Updated upstream
-=======
 		elif Input.is_action_just_pressed("Jump"):
-			play("hold-idle")
->>>>>>> Stashed changes
+			play("jump")
 		else:
-			play("duck")
+			play("idle")

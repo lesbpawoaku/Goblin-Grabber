@@ -23,7 +23,7 @@ func Physics_Update(delta: float):
 	if ray_cast_left.is_colliding():
 		animated_sprite_2d.flip_h = false
 		direction = 1
-		owner.velocity.y += 75 * delta
+		
 	
 	if not enemy.is_in_group("Grabbed"):
 		if spike_timer.is_stopped(): 

@@ -1,211 +1,19 @@
 [gd_scene format=3 uid="uid://ckudr8chj1kgo"]
 
 [ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
-<<<<<<< Updated upstream
-[ext_resource type="Texture2D" uid="uid://c3pjr3dyf2js2" path="res://sprites/player/placeholder.webp" id="2_tpg5x"]
-[ext_resource type="Texture2D" uid="uid://c2tp8doothhaw" path="res://sprites/player/the_white_dude.png" id="3_tpg5x"]
-[ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://scripts/player/player-animations.gd" id="4_tpg5x"]
-[ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(400, 0, 200, 268)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(600, 0, 200, 268)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_813qt"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(0, 0, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0vxdi"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(383, 0, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ssl7"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(766, 0, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lboqx"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(1149, 0, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8mdqx"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(1532, 0, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j08td"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(0, 370, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8aekj"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(383, 370, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b44jk"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(766, 370, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0y5hk"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(1149, 370, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6lyby"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(1532, 370, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_at84g"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(0, 740, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ryea8"]
-atlas = ExtResource("3_tpg5x")
-region = Rect2(383, 740, 380, 370)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(800, 0, 200, 268)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_caw66"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e80uo")
-}],
-"loop": 1,
-"name": &"duck",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cxr5p")
-}],
-"loop": 1,
-"name": &"hold-idle",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_813qt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vxdi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6ssl7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lboqx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8mdqx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j08td")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8aekj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b44jk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0y5hk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6lyby")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_at84g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ryea8")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_813qt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vxdi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6ssl7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lboqx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8mdqx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j08td")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8aekj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b44jk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0y5hk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6lyby")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_at84g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ryea8")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5ncpa")
-}],
-"loop": 1,
-"name": &"walk-hold",
-"speed": 5.0
-}]
-=======
 [ext_resource type="PackedScene" uid="uid://bfn4qdk61jjtb" path="res://scripts/animated_sprite_2d.tscn" id="2_524rm"]
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="5_c3xxp"]
 [ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="6_c3xxp"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="6_npwbq"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="7_v42im"]
->>>>>>> Stashed changes
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(109, 135)
 
-<<<<<<< Updated upstream
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(69, 20)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
-script = ExtResource("1_tpg5x")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1670760087]
-position = Vector2(22, -57)
-scale = Vector2(0.5106227, 0.4786507)
-sprite_frames = SubResource("SpriteFrames_caw66")
-animation = &"idle"
-script = ExtResource("4_tpg5x")
-=======
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [],
@@ -238,9 +46,9 @@ script = ExtResource("1_tpg5x")
 
 [node name="AnimatedSprite2D" parent="." unique_id=577370743 instance=ExtResource("2_524rm")]
 visible = false
-position = Vector2(6, -85.97)
+position = Vector2(6, -84.98)
 frame_progress = 0.0
->>>>>>> Stashed changes
+script = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
 position = Vector2(22.5, -68.5)
@@ -263,13 +71,12 @@ offset_bottom = 94.0
 text = "Test
 "
 
-<<<<<<< Updated upstream
 [node name="GrabBox" type="Area2D" parent="." unique_id=149457349]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabBox" unique_id=476554866]
 position = Vector2(24.5, 0)
 shape = SubResource("RectangleShape2D_ywu35")
-=======
+
 [node name="HealthBar" type="CanvasLayer" parent="." unique_id=2145819701]
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HealthBar" unique_id=1785499413]
@@ -313,16 +120,13 @@ animation = &"new_animation"
 position = Vector2(22.5, -68)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2085722517]
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=726192619]
 position = Vector2(208, -150)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
 symbol = &"wd-walk"
 centered = false
-offset = Vector2(-162, 0)
-flip_h = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
->>>>>>> Stashed changes

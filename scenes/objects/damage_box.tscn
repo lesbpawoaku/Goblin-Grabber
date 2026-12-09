@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dytfsupynmjio"]
+
+[ext_resource type="Script" uid="uid://cj8jjaddc03al" path="res://scenes/objects/damage_box.gd" id="1_j86bx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="DamageBox" type="Area2D" unique_id=1001162543]
+script = ExtResource("1_j86bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882068164]
+shape = SubResource("RectangleShape2D_g4v7s")
