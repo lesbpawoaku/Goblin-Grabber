@@ -7,19 +7,19 @@ Flash / Adobe Animate symbols like an `AnimatedSprite2D`.
 
 ### Format Support
 * Sparrow Atlas
-    - Overriding texture
-    - Exporting to `SpriteFrames` to use outside of the plugin
+	- Overriding texture
+	- Exporting to `SpriteFrames` to use outside of the plugin
 
 * Texture Atlas
-    - Animate **2020**+ Atlases (the older 2018 format has not been tested much, but if there is demand support may be added in the future)
-    - [BetterTextureAtlas](https://github.com/Dot-Stuff/BetterTextureAtlas) Atlases
-    - Easy individual symbol playback as well as stage playback
-    - Color effects
-    - Masking (only one layer deep)
-    - Custom material support per blend mode
-    - Baked filters (via [BTA](https://github.com/Dot-Stuff/BetterTextureAtlas))
-    - Blend modes (via [BTA](https://github.com/Dot-Stuff/BetterTextureAtlas))
-    - `Performance` rendering mode for simpler atlases to playback as efficiently as possible (`Full` has been optimized as much as I reasonably can and want to, but sometimes you just don't need any of the extra overhead)
+	- Animate **2020**+ Atlases (the older 2018 format has not been tested much, but if there is demand support may be added in the future)
+	- [BetterTextureAtlas](https://github.com/Dot-Stuff/BetterTextureAtlas) Atlases
+	- Easy individual symbol playback as well as stage playback
+	- Color effects
+	- Masking (only one layer deep)
+	- Custom material support per blend mode
+	- Baked filters (via [BTA](https://github.com/Dot-Stuff/BetterTextureAtlas))
+	- Blend modes (via [BTA](https://github.com/Dot-Stuff/BetterTextureAtlas))
+	- `Performance` rendering mode for simpler atlases to playback as efficiently as possible (`Full` has been optimized as much as I reasonably can and want to, but sometimes you just don't need any of the extra overhead)
 
 ### AnimateSymbol2D features
 
