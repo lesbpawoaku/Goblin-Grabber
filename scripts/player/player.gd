@@ -19,13 +19,12 @@ var last_jump_type = ""
 var crouching = false
 var direction = 0
 
-@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var animated_sprite_2d = $AnimateSymbol2D
 @onready var grab_box = $GrabBox
 
 
 func _ready():
 	add_to_group("Player")
-	grab_box.add_to_group("GrabBox")
 
 func _physics_process(_delta):
 	if not is_on_floor():
@@ -105,7 +104,29 @@ func _physics_process(_delta):
 	elif velocity.x < -MAX_ACCEL_SPEED:
 		if is_on_floor(): velocity.x += 10
 		else: velocity.x += 6
-		
+	
+	#animation code 
+	
+	if direction == 1 and crouching == false:
+		animated_sprite_2d.loop = true
+		animated_sprite_2d.play("wd-walk")
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.offset.x = 0
+	elif direction == -1 and crouching == false:
+		animated_sprite_2d.loop = true
+		animated_sprite_2d.play("wd-walk")
+		animated_sprite_2d.flip_h = true
+		animated_sprite_2d.offset.x = -162.0
+	else:
+		if crouching == true:
+			animated_sprite_2d.play("duck")
+		elif not is_on_floor():
+			animated_sprite_2d.loop = false
+			animated_sprite_2d.play("wd-jump")
+		elif direction == 0:
+			animated_sprite_2d.loop = true
+			animated_sprite_2d.play("wd-idle")
+
 	move_and_slide()
 	
 func pick_up(duration):

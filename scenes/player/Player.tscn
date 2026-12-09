@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckudr8chj1kgo"]
 
 [ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://c3pjr3dyf2js2" path="res://sprites/player/placeholder.webp" id="2_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://c2tp8doothhaw" path="res://sprites/player/the_white_dude.png" id="3_tpg5x"]
 [ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://scripts/player/player-animations.gd" id="4_tpg5x"]
@@ -179,10 +180,19 @@ animations = [{
 "name": &"walk-hold",
 "speed": 5.0
 }]
+=======
+[ext_resource type="PackedScene" uid="uid://bfn4qdk61jjtb" path="res://scripts/animated_sprite_2d.tscn" id="2_524rm"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="5_c3xxp"]
+[ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="6_c3xxp"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="6_npwbq"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="7_v42im"]
+>>>>>>> Stashed changes
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(109, 135)
 
+<<<<<<< Updated upstream
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(69, 20)
 
@@ -195,6 +205,42 @@ scale = Vector2(0.5106227, 0.4786507)
 sprite_frames = SubResource("SpriteFrames_caw66")
 animation = &"idle"
 script = ExtResource("4_tpg5x")
+=======
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_c3xxp")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(109, 136)
+
+[sub_resource type="Resource" id="Resource_g4v7s"]
+script = ExtResource("7_v42im")
+folder = "res://sprites/player/the white dude"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
+z_index = 5
+platform_on_leave = 2
+script = ExtResource("1_tpg5x")
+
+[node name="AnimatedSprite2D" parent="." unique_id=577370743 instance=ExtResource("2_524rm")]
+visible = false
+position = Vector2(6, -85.97)
+frame_progress = 0.0
+>>>>>>> Stashed changes
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
 position = Vector2(22.5, -68.5)
@@ -217,8 +263,66 @@ offset_bottom = 94.0
 text = "Test
 "
 
+<<<<<<< Updated upstream
 [node name="GrabBox" type="Area2D" parent="." unique_id=149457349]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabBox" unique_id=476554866]
 position = Vector2(24.5, 0)
 shape = SubResource("RectangleShape2D_ywu35")
+=======
+[node name="HealthBar" type="CanvasLayer" parent="." unique_id=2145819701]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealthBar" unique_id=1785499413]
+offset_top = 602.0
+offset_right = 158.0
+offset_bottom = 649.0
+
+[node name="TextureRect" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1537052273]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect" unique_id=1727226206]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="TextureRect2" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1021685166]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect2" unique_id=1507700426]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="TextureRect3" type="TextureRect" parent="HealthBar/HBoxContainer" unique_id=1972410914]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HealthBar/HBoxContainer/TextureRect3" unique_id=182899529]
+position = Vector2(21, 20)
+scale = Vector2(0.328125, 0.328125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"new_animation"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=19811705]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=594576979]
+position = Vector2(22.5, -68)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2085722517]
+position = Vector2(208, -150)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("5_c3xxp")
+symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
+symbol = &"wd-walk"
+centered = false
+offset = Vector2(-162, 0)
+flip_h = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+>>>>>>> Stashed changes

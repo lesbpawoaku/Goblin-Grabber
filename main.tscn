@@ -18,3 +18,15 @@ drag_top_margin = 1.0
 drag_right_margin = 0.1
 
 [node name="Level test" parent="." unique_id=1526060631 instance=ExtResource("2_h2yge")]
+<<<<<<< Updated upstream
+=======
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1856670128]
+
+[node name="Crawblin" parent="." unique_id=484983934 instance=ExtResource("3_h2yge")]
+position = Vector2(-1690, -133)
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("4_1bvp3")]
+position = Vector2(668, -163)
+scale = Vector2(30.236158, 14.488334)
+>>>>>>> Stashed changes

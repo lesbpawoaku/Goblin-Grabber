@@ -12,5 +12,10 @@ func _process(_delta):
 	else:
 		if owner.crouching == true:
 			play("duck")
+<<<<<<< Updated upstream
+=======
+		elif Input.is_action_just_pressed("Jump"):
+			play("hold-idle")
+>>>>>>> Stashed changes
 		else:
-			play("idle")
+			play("duck")
