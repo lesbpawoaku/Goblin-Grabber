@@ -26,10 +26,6 @@ var last_jump_type = ""
 var crouching = false
 var direction = 0
 
-@onready var animated_sprite_2d = $AnimatedSprite2D
-@onready var grab_box = $GrabBox
-
-
 func _ready():
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
@@ -116,34 +112,33 @@ func _physics_process(_delta):
 		else: velocity.x += 6
 		
 	# Animation code held together by duct tape
-		
-	if direction == 1 and crouching == false:
-		animate_symbol_2d.loop = true
-		animate_symbol_2d.play("wd-walk")
-		animate_symbol_2d.flip_h = false
-		animate_symbol_2d.offset.x = 0
-	elif direction == -1 and crouching == false:
-		animate_symbol_2d.loop = true
-		animate_symbol_2d.play("wd-walk")
-		animate_symbol_2d.flip_h = true
-		animate_symbol_2d.offset.x = -162
-	else:
-		if crouching == true:
-			animate_symbol_2d.play("duck")
-		elif Input.is_action_just_pressed("Jump"):
-			animate_symbol_2d.play("wd-jump")
-			animate_symbol_2d.loop = false
+	if is_on_floor():
+		if direction == 1 and crouching == false:
+			animate_symbol_2d.loop = true
+			animate_symbol_2d.play("wd-walk")
+			animate_symbol_2d.flip_h = false
+			animate_symbol_2d.offset.x = 0
+		elif direction == -1 and crouching == false:
+			animate_symbol_2d.loop = true
+			animate_symbol_2d.play("wd-walk")
+			animate_symbol_2d.flip_h = true
+			animate_symbol_2d.offset.x = -162
 		else:
-			if is_on_floor():
+			if crouching == true:
+				animate_symbol_2d.play("duck")
+			else:
 				animate_symbol_2d.loop = true
 				if animate_symbol_2d.flip_h == true:
 					animate_symbol_2d.play("wd-idle")
 					animate_symbol_2d.offset.x = -250
 				else:
 					animate_symbol_2d.play("wd-idle")
-					animate_symbol_2d.offset.x = 0
+					animate_symbol_2d.offset.x = -0
 				
-		
+	else:
+		animate_symbol_2d.play("wd-jump")
+		animate_symbol_2d.loop = false
+
 	move_and_slide()
 	
 func pick_up(duration):
@@ -167,3 +162,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			current_health = max_health
 			
 		healthChanged.emit(current_health)
+
+
+	
