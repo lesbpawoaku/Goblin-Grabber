@@ -1,7 +1,6 @@
 extends CharacterBody2D
-class_name Crawblin
+class_name Crawlblin
 @onready var floor_collision: CollisionShape2D = $FloorCollision
-@onready var collision_shape_2d: CollisionShape2D = $CharacterBody2D/CollisionShape2D
 
 func _physics_process(delta: float) -> void:
 	

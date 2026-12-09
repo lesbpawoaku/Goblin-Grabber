@@ -1,0 +1,16 @@
+{"ATLAS":{"SPRITES":[
+{"SPRITE":{"name":"0","x":198,"y":2,"w":204,"h":300,"rotated":true}},
+{"SPRITE":{"name":"1","x":403,"y":2,"w":159,"h":359,"rotated":true}},
+{"SPRITE":{"name":"2","x":324,"y":366,"w":62,"h":62,"rotated":false}},
+{"SPRITE":{"name":"3","x":324,"y":303,"w":69,"h":62,"rotated":false}},
+{"SPRITE":{"name":"4","x":2,"y":2,"w":195,"h":320,"rotated":true}},
+{"SPRITE":{"name":"5","x":2,"y":323,"w":321,"h":194,"rotated":false}}]},
+"meta":{
+"app":"Adobe Animate (Better TA Extension)",
+"version":"22.0.2.168",
+"image":"spritemap1.png",
+"format":"RGBA8888",
+"size":{"w":564,"h":519},
+"resolution":"1"
+}
+}

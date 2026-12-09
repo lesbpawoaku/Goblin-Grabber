@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf2ymgl54w5py"
-path="res://.godot/imported/crawlblindeath.png-f1d2af57d70352a167dd4c036bde3318.ctex"
+uid="uid://c86fwula8yt3a"
+path="res://.godot/imported/crawlblinwalk.png-9053d37bec503f02a9a170a6d9624ae7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enemy/New folder/crawlblindeath.png"
-dest_files=["res://.godot/imported/crawlblindeath.png-f1d2af57d70352a167dd4c036bde3318.ctex"]
+source_file="res://sprites/enemy/crawlblin/crawlblinwalk.png"
+dest_files=["res://.godot/imported/crawlblinwalk.png-9053d37bec503f02a9a170a6d9624ae7.ctex"]
 
 [params]
 

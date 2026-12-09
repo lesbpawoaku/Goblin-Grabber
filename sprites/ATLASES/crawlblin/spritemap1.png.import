@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bejeyhuaqlpy1"
-path="res://.godot/imported/crawlblingrabbed.png-22945c8b7043b80ce9de0e8bd5d5b8fa.ctex"
+uid="uid://cajc3kns7cbuj"
+path="res://.godot/imported/spritemap1.png-a643fb9cea823b45293457f98f30d5ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enemy/New folder/crawlblingrabbed.png"
-dest_files=["res://.godot/imported/crawlblingrabbed.png-22945c8b7043b80ce9de0e8bd5d5b8fa.ctex"]
+source_file="res://sprites/ATLASES/crawlblin/spritemap1.png"
+dest_files=["res://.godot/imported/spritemap1.png-a643fb9cea823b45293457f98f30d5ca.ctex"]
 
 [params]
 

@@ -1,0 +1,386 @@
+{
+"AN":{
+"N":"goblins",
+"SN":"__BTA_TEMP_SPRITEMAP_PACKED_SYMBOL",
+"TL":{
+"L":[
+{
+"LN":"Layer_1",
+"FR":[
+{
+"N":"crawlblin/crawlblin dead",
+"I":0,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/crawlblin dead",
+"FF":0,
+"ST":"G",
+"TRP":{"x":179.45,"y":95.55},
+"LP":"LP",
+"MX":[1,0,0,1,-179.45,-95.55]
+}}]},{
+"N":"crawlblin/crawlblin walk",
+"I":1,
+"DU":15,
+"E":[
+{"SI":{
+"SN":"crawlblin/crawlblin walk",
+"FF":0,
+"ST":"G",
+"TRP":{"x":175.25,"y":100},
+"LP":"LP",
+"MX":[1,0,0,1,-175.25,-100]
+}}]},{
+"N":"crawlblin/crawlblin grabbed",
+"I":16,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/crawlblin grabbed",
+"FF":0,
+"ST":"G",
+"TRP":{"x":158.85,"y":96.15},
+"LP":"LP",
+"MX":[1,0,0,1,-158.85,-96.15]
+}}]}
+]}
+]}},
+"SD":{
+"S":[
+{
+"SN":"crawlblin/crawlblin dead",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,31.25,-5.4],
+"N":"0"
+}}]}]}]}},{
+"SN":"crawlblin/crawlblin walk",
+"TL":{
+"L":[
+{
+"LN":"goblinohead",
+"FR":[
+{
+"I":0,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":175.2,"y":77.75},
+"MX":[1.017,0,0,0.952,-3,9]
+}}]},{
+"I":2,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":110.25,"y":143.3},
+"MX":[0.999,-0.048,0.048,0.999,-6.7,5.4]
+}}]},{
+"I":3,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":110.2,"y":143.25},
+"MX":[0.988,-0.155,0.155,0.988,-20.9,18.9]
+}}]},{
+"I":5,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":110.25,"y":143.25},
+"MX":[0.984,-0.167,0.178,0.986,-24.35,20.45]
+}}]},{
+"I":7,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":110.2,"y":143.25},
+"MX":[0.984,-0.167,0.178,0.986,-23.35,21.45]
+}}]},{
+"I":8,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":175.2,"y":77.75},
+"MX":[1.017,0,0,0.952,-3,9]
+}}]},{
+"I":10,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":229.4,"y":147.1},
+"MX":[1.017,0.03,-0.028,0.952,1.15,2.25]
+}}]},{
+"I":11,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":229.4,"y":147.05},
+"MX":[1.014,0.077,-0.072,0.949,8.2,-8.35]
+}}]},{
+"I":13,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":229.45,"y":147.1},
+"MX":[1.012,0.094,-0.097,0.948,12.85,-12]
+}}]},{
+"I":15,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblinohead",
+"ST":"MC",
+"TRP":{"x":229.4,"y":147.1},
+"MX":[1.013,0.077,-0.082,0.949,9.25,-6.4]
+}}]}
+]},{
+"LN":"goblino foot down",
+"FR":[
+{
+"I":0,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.1,"y":29.9},
+"MX":[-1.017,0,0,0.952,249.45,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.15,"y":29.95},
+"MX":[1.017,0,0,0.952,78.35,133.7]
+}}]},{
+"I":2,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":12.1,"y":55.9},
+"MX":[-1,-0.065,0,1,248.2,132.2]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":30.15,"y":59.9},
+"MX":[1,0,0.033,1,78,131]
+}}]},{
+"I":3,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":45.9,"y":12.1},
+"MX":[-1.023,-0.073,0.153,0.988,250.85,120.15]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":30.1,"y":59.9},
+"MX":[1,0,0.075,1,75.5,131]
+}}]},{
+"I":5,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":46,"y":12.05},
+"MX":[-1.025,-0.06,0.176,0.986,249.8,118.3]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":30.1,"y":59.9},
+"MX":[1,0,0.086,1,74.85,131]
+}}]},{
+"I":7,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":46,"y":12.05},
+"MX":[-1.002,0.069,0.176,0.986,251.25,116.35]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":30.1,"y":59.9},
+"MX":[1,0,0.086,1,74.85,131]
+}}]},{
+"I":8,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.1,"y":29.9},
+"MX":[-1.017,0,0,0.952,249.45,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.15,"y":29.95},
+"MX":[1.017,0,0,0.952,78.35,133.7]
+}}]},{
+"I":10,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.1,"y":59.95},
+"MX":[-1.017,0,-0.033,0.952,251.45,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":15.75,"y":59.85},
+"MX":[1.017,-0.07,0,0.952,78.35,134.8]
+}}]},{
+"I":11,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.05,"y":59.95},
+"MX":[-1.017,0,-0.067,0.952,253.5,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":15.75,"y":59.9},
+"MX":[1.017,-0.07,0,0.952,71.85,129.3]
+}}]},{
+"I":13,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.05,"y":59.95},
+"MX":[-1.017,0,-0.067,0.952,253.5,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":15.75,"y":59.85},
+"MX":[1.018,-0.07,-0.01,0.952,72.95,128.3]
+}}]},{
+"I":15,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"crawlblin/goblino foot down",
+"ST":"MC",
+"TRP":{"x":29.05,"y":59.95},
+"MX":[-1.017,0,-0.067,0.952,253.5,134.1]
+}},
+{"SI":{
+"SN":"crawlblin/goblino foot up",
+"ST":"MC",
+"TRP":{"x":15.8,"y":59.85},
+"MX":[1.017,-0.011,-0.01,0.952,69.95,133.35]
+}}]}
+]}
+]}},{
+"SN":"crawlblin/crawlblin grabbed",
+"TL":{
+"L":[
+{
+"LN":"Layer 1",
+"FR":[
+{
+"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0,0],
+"N":"4"
+}}]},{
+"I":1,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0.15,0.6],
+"N":"5"
+}}]}
+]}
+]}},{
+"SN":"crawlblin/goblinohead",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.983,0,0,0.998,0,0],
+"N":"1"
+}}]}]}]}},{
+"SN":"crawlblin/goblino foot down",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.981,0,0,0.996,0,0],
+"N":"2"
+}}]}]}]}},{
+"SN":"crawlblin/goblino foot up",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.974,0,0,0.998,-3.95,0],
+"N":"3"
+}}]}]}]}}
+]},
+"MD":{
+"V":"BTA 1.3.0",
+"FLV":"Adobe Animate 22 (WIN 22.0.2.168)",
+"N":"goblins",
+"BGC":"#999999",
+"W":1280,
+"H":720,
+"ASV":3,
+"FRT":24
+}}

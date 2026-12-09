@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal healthChanged
+
 const JUMP_SPEED = -1200.0
 const HIGH_JUMP_SPEED = -1600
 const SMALL_JUMP_SPEED = -1000.0
@@ -14,6 +16,10 @@ const CACCEL = 10
 const BOOST = 600
 const SMALL_BOOST = 300
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
+@onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
+
+@export var max_health = 3
+@onready var current_health : int = max_health
 
 var frames_since_jump = 0
 var jump_timer = false
@@ -24,14 +30,14 @@ var crouching = false
 var doing_small_jump = false
 var crouch_timer = 0
 var direction = 0
-
-@onready var animated_sprite_2d = $AnimatedSprite2D
-@onready var grab_box = $GrabBox
-
+var knockback : bool
+var knockback_dir : int
 
 func _ready():
+	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
-	grab_box.add_to_group("GrabBox")
+	heart_containers.updateHearts(current_health)
+	healthChanged.connect(heart_containers.updateHearts)
 
 func _physics_process(_delta):
 	if not is_on_floor():
@@ -52,9 +58,6 @@ func _physics_process(_delta):
 		else: 
 			crouching = false
 
-		
-	
-
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		doing_small_jump = false
@@ -72,8 +75,12 @@ func _physics_process(_delta):
 				velocity.y = SMALL_JUMP_SPEED
 		else:
 			velocity.y = JUMP_SPEED
+# Knockback
 
-
+	if knockback == true:
+		velocity.y = -1000
+		velocity.x = 2300 * knockback_dir
+		knockback = false
 	
 	# frames since jump timer
 	if jump_timer and not is_on_floor():
@@ -134,30 +141,35 @@ func _physics_process(_delta):
 		if is_on_floor(): velocity.x += 10
 		else: velocity.x += 6
 		
-	if direction == 1 and crouching == false:
-		animate_symbol_2d.play("wd-walk")
-		animate_symbol_2d.flip_h = false
-		animate_symbol_2d.offset.x = 0
-	elif direction == -1 and crouching == false:
-		animate_symbol_2d.play("wd-walk")
-		animate_symbol_2d.flip_h = true
-		animate_symbol_2d.offset.x = -162
-	else:
-		if crouching == true:
-			animate_symbol_2d.play("duck")
-		elif Input.is_action_just_pressed("Jump"):
-			animate_symbol_2d.play("wd-jump")
-			animate_symbol_2d.loop = false
-		else:
-			animate_symbol_2d.loop = true
-			if animate_symbol_2d.flip_h == true:
-				animate_symbol_2d.play("wd-idle")
-				animate_symbol_2d.offset.x = -250
-			else:
-				animate_symbol_2d.play("wd-idle")
-				animate_symbol_2d.offset.x = 0
-				
+	# Animation code held together by duct tape
 		
+	if is_on_floor():
+		if direction == 1 and crouching == false:
+			animate_symbol_2d.loop = true
+			animate_symbol_2d.play("wd-walk")
+			animate_symbol_2d.flip_h = false
+			animate_symbol_2d.offset.x = 0
+		elif direction == -1 and crouching == false:
+			animate_symbol_2d.loop = true
+			animate_symbol_2d.play("wd-walk")
+			animate_symbol_2d.flip_h = true
+			animate_symbol_2d.offset.x = -162
+		else:
+			if crouching == true:
+				animate_symbol_2d.play("duck")
+			else:
+				animate_symbol_2d.loop = true
+				if animate_symbol_2d.flip_h == true:
+					animate_symbol_2d.play("wd-idle")
+					animate_symbol_2d.offset.x = -250
+				else:
+					animate_symbol_2d.play("wd-idle")
+					animate_symbol_2d.offset.x = 0
+					animate_symbol_2d.offset.x = -0
+				
+	else:
+		animate_symbol_2d.play("wd-jump")
+		animate_symbol_2d.loop = false
 	move_and_slide()
 	
 func pick_up(duration):
@@ -180,3 +192,17 @@ func throw_jump():
 	grav_modifier = 0.0
 	velocity.y = -900
 	velocity.x += BOOST * direction
+
+# Damage
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	
+	
+	if area.is_in_group("Damage"): 
+		knockback_dir = -get_direction()
+		knockback = true
+		current_health -= 1
+		if current_health < 0:
+			current_health = max_health
+			
+		healthChanged.emit(current_health)
+	

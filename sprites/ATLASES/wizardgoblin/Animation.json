@@ -1,0 +1,109 @@
+{
+"AN":{
+"N":"goblins",
+"SN":"__BTA_TEMP_SPRITEMAP_PACKED_SYMBOL",
+"TL":{
+"L":[
+{
+"LN":"Layer_1",
+"FR":[
+{
+"N":"wizardgoblingrabbed",
+"I":0,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"wizardgoblingrabbed",
+"FF":0,
+"ST":"G",
+"TRP":{"x":148.35,"y":195.55},
+"LP":"LP",
+"MX":[1,0,0,1,-148.35,-195.55]
+}}]},{
+"N":"wizardgoblin idle",
+"I":1,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"wizardgoblin idle",
+"FF":0,
+"ST":"G",
+"TRP":{"x":151.05,"y":195.1},
+"LP":"LP",
+"MX":[1,0,0,1,-151.05,-195.1]
+}}]},{
+"N":"wizardgoblin dead",
+"I":2,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"wizardgoblin dead",
+"FF":0,
+"ST":"G",
+"TRP":{"x":169.6,"y":175.3},
+"LP":"LP",
+"MX":[1,0,0,1,-169.6,-175.3]
+}}]}
+]}
+]}},
+"SD":{
+"S":[
+{
+"SN":"wizardgoblingrabbed",
+"TL":{
+"L":[
+{
+"LN":"Layer 1",
+"FR":[
+{
+"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0,0],
+"N":"2"
+}}]},{
+"I":1,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0.6,0.85],
+"N":"3"
+}}]}
+]}
+]}},{
+"SN":"wizardgoblin idle",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0,0],
+"N":"0"
+}}]}]}]}},{
+"SN":"wizardgoblin dead",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,-121.35,-55.45],
+"N":"1"
+}}]}]}]}}
+]},
+"MD":{
+"V":"BTA 1.3.0",
+"FLV":"Adobe Animate 22 (WIN 22.0.2.168)",
+"N":"goblins",
+"BGC":"#999999",
+"W":1280,
+"H":720,
+"ASV":3,
+"FRT":24
+}}

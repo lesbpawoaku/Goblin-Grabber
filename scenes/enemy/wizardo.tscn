@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2py68sy1ieay"]
+
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_ia0tx"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_fkupl"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="3_pjlri"]
+
+[sub_resource type="Resource" id="Resource_d0u6y"]
+script = ExtResource("3_pjlri")
+folder = "res://sprites/ATLASES/wizardgoblin"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(196, 31)
+
+[node name="Wizardo" type="CharacterBody2D" unique_id=1985109928]
+collision_layer = 4
+collision_mask = 4
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=190402526]
+script = ExtResource("1_ia0tx")
+symbol_libraries = Array[ExtResource("2_fkupl")]([SubResource("Resource_d0u6y")])
+symbol = &"wizardgoblingrabbed"
+frame = 1
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="Floor Collision" type="CollisionShape2D" parent="." unique_id=1203810510]
+position = Vector2(47, 180.5)
+shape = SubResource("RectangleShape2D_g4v7s")
