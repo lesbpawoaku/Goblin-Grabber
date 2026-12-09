@@ -1,6 +1,6 @@
 extends State
 class_name EnemyIdle
-var direction = 1
+var direction = -1
 @export var enemy: CharacterBody2D
 
 @onready var ray_cast_right: RayCast2D = $"../../RayCastRight"
@@ -10,8 +10,10 @@ var direction = 1
 
 func Enter():
 	spike_timer.start()
-	animate_symbol_2d.play("crawlblin/crawlblinwalk")
+	$"../../SpikeHitbox".monitorable = false
+	animate_symbol_2d.play("crawlblin-walk")
 	animate_symbol_2d.loop = true
+	$"../../DamageBox".monitorable = true
 	pass
 
 func Physics_Update(_delta: float):
@@ -27,7 +29,6 @@ func Physics_Update(_delta: float):
 		if spike_timer.is_stopped(): 
 			Transitioned.emit(self, "crawlblinspike")
 		else:
-			owner.position.x += (5 * direction)
-		
-	if enemy.is_in_group("Grabbed"):
+			owner.position.x += (5 * direction)	
+	else:
 		Transitioned.emit(self, "crawlblingrabbed")

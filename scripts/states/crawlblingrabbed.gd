@@ -6,7 +6,9 @@ class_name CrawlblinGrabbed
 
 
 func Enter():
-	animate_symbol_2d.play("grabbed")
+	$"../../SpikeHitbox".monitorable = false
+	$"../../DamageBox".monitorable = false
+	animate_symbol_2d.play("crawlblin-grabbed")
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func Physics_Update(_delta: float):

@@ -18,7 +18,7 @@ size = Vector2(109, 136)
 
 [sub_resource type="Resource" id="Resource_g4v7s"]
 script = ExtResource("7_v42im")
-folder = "res://sprites/player/the white dude"
+folder = "res://sprites/player"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
@@ -61,15 +61,14 @@ position = Vector2(22.5, -68)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=726192619]
-position = Vector2(208, -150)
+position = Vector2(22.635, -88.385)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
-symbol = &"wd-idle"
-frame = 47
+symbol = &"wd-walk"
+frame = 5
 playing = true
 loop = true
-centered = false
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=529884919]

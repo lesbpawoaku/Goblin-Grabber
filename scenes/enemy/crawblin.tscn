@@ -14,7 +14,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(161, 106)
 
-[sub_resource type="Resource" id="Resource_57qmd"]
+[sub_resource type="Resource" id="Resource_fkupl"]
 script = ExtResource("13_fkbww")
 folder = "res://sprites/enemy/crawlblin"
 override_enable = false
@@ -36,9 +36,9 @@ shape = SubResource("RectangleShape2D_g4v7s")
 position = Vector2(2, -69)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("11_q7i8d")
-symbol_libraries = Array[ExtResource("12_p3pef")]([SubResource("Resource_57qmd")])
-symbol = &"crawlblin/crawlblin walk"
-frame = 1
+symbol_libraries = Array[ExtResource("12_p3pef")]([SubResource("Resource_fkupl")])
+symbol = &"crawlblin-walk"
+frame = 15
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -90,10 +90,10 @@ one_way_collision = true
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("8_t55ip")]
 position = Vector2(2, -83)
 
-[node name="DamageBoxLeft" parent="." unique_id=1001162543 instance=ExtResource("10_48yyd")]
-position = Vector2(-67.00001, -40)
-scale = Vector2(1.1598003, 4.0060167)
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("10_48yyd")]
+position = Vector2(1.9999995, -45)
+scale = Vector2(8.0403385, -4.3266873)
 
-[node name="DamageBoxRight" parent="." unique_id=2048187281 instance=ExtResource("10_48yyd")]
-position = Vector2(69.99999, -39.999996)
-scale = Vector2(1.1598003, 4.0060167)
+[node name="SpikeHitbox" parent="." unique_id=1628247406 instance=ExtResource("10_48yyd")]
+position = Vector2(2.842171e-14, -117.99999)
+scale = Vector2(7.200339, -1.3266871)

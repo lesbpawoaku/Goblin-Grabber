@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck16mlu6bi80g"
-path="res://.godot/imported/spritemap2.png-27310060b7d89e329e9fd8888316b8d1.ctex"
+uid="uid://c1wkft4phoeld"
+path="res://.godot/imported/spritemap1.png-fabb4afc949a5a438026b8f8a71a7781.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/player/the white dude/spritemap2.png"
-dest_files=["res://.godot/imported/spritemap2.png-27310060b7d89e329e9fd8888316b8d1.ctex"]
+source_file="res://sprites/level/BGgoblins/spritemap1.png"
+dest_files=["res://.godot/imported/spritemap1.png-fabb4afc949a5a438026b8f8a71a7781.ctex"]
 
 [params]
 

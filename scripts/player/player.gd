@@ -32,6 +32,7 @@ var crouch_timer = 0
 var direction = 0
 var knockback : bool
 var knockback_dir : int
+var hurt : bool
 
 func _ready():
 	heart_containers.setMaxHearts(max_health)
@@ -148,29 +149,26 @@ func _physics_process(_delta):
 			animate_symbol_2d.loop = true
 			animate_symbol_2d.play("wd-walk")
 			animate_symbol_2d.flip_h = false
-			animate_symbol_2d.offset.x = 0
 		elif direction == -1 and crouching == false:
 			animate_symbol_2d.loop = true
 			animate_symbol_2d.play("wd-walk")
 			animate_symbol_2d.flip_h = true
-			animate_symbol_2d.offset.x = -162
 		else:
 			if crouching == true:
 				animate_symbol_2d.play("duck")
 			else:
 				animate_symbol_2d.loop = true
-				if animate_symbol_2d.flip_h == true:
-					animate_symbol_2d.play("wd-idle")
-					animate_symbol_2d.offset.x = -250
-				else:
-					animate_symbol_2d.play("wd-idle")
-					animate_symbol_2d.offset.x = 0
-					animate_symbol_2d.offset.x = -0
-				
+				animate_symbol_2d.play("wd-idle")
 	else:
-		animate_symbol_2d.play("wd-jump")
-		animate_symbol_2d.loop = false
+		if hurt == true:
+			animate_symbol_2d.play("wd-hurt")
+		else:
+			animate_symbol_2d.play("wd-jump")
+			animate_symbol_2d.loop = false
 	move_and_slide()
+	
+	if hurt == true and is_on_floor():
+		hurt = false
 	
 func pick_up(duration):
 	set_physics_process(false)
@@ -196,10 +194,10 @@ func throw_jump():
 # Damage
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	
-	
 	if area.is_in_group("Damage"): 
 		knockback_dir = -get_direction()
 		knockback = true
+		hurt = true
 		current_health -= 1
 		if current_health < 0:
 			current_health = max_health

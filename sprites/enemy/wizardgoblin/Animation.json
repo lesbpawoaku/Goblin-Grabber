@@ -8,36 +8,36 @@
 "LN":"Layer_1",
 "FR":[
 {
-"N":"wizardgoblingrabbed",
+"N":"wizardgoblin-idle",
 "I":0,
 "DU":1,
 "E":[
 {"SI":{
-"SN":"wizardgoblingrabbed",
-"FF":0,
-"ST":"G",
-"TRP":{"x":148.35,"y":195.55},
-"LP":"LP",
-"MX":[1,0,0,1,-148.35,-195.55]
-}}]},{
-"N":"wizardgoblin idle",
-"I":1,
-"DU":1,
-"E":[
-{"SI":{
-"SN":"wizardgoblin idle",
+"SN":"wizardgoblin-idle",
 "FF":0,
 "ST":"G",
 "TRP":{"x":151.05,"y":195.1},
 "LP":"LP",
 "MX":[1,0,0,1,-151.05,-195.1]
 }}]},{
-"N":"wizardgoblin dead",
+"N":"wizardgoblin-grabbed",
+"I":1,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"wizardgoblin-grabbed",
+"FF":0,
+"ST":"G",
+"TRP":{"x":148.35,"y":195.55},
+"LP":"LP",
+"MX":[1,0,0,1,-148.35,-195.55]
+}}]},{
+"N":"wizardgoblin-dead",
 "I":2,
 "DU":1,
 "E":[
 {"SI":{
-"SN":"wizardgoblin dead",
+"SN":"wizardgoblin-dead",
 "FF":0,
 "ST":"G",
 "TRP":{"x":169.6,"y":175.3},
@@ -49,7 +49,19 @@
 "SD":{
 "S":[
 {
-"SN":"wizardgoblingrabbed",
+"SN":"wizardgoblin-idle",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[1,0,0,1,0,0],
+"N":"0"
+}}]}]}]}},{
+"SN":"wizardgoblin-grabbed",
 "TL":{
 "L":[
 {
@@ -72,19 +84,7 @@
 }}]}
 ]}
 ]}},{
-"SN":"wizardgoblin idle",
-"TL":{
-"L":[
-{"LN":"Layer 1",
-"FR":[
-{"I":0,
-"DU":1,
-"E":[
-{"ASI":{
-"MX":[1,0,0,1,0,0],
-"N":"0"
-}}]}]}]}},{
-"SN":"wizardgoblin dead",
+"SN":"wizardgoblin-dead",
 "TL":{
 "L":[
 {"LN":"Layer 1",
