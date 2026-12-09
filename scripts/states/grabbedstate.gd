@@ -2,9 +2,10 @@ extends State
 class_name GrabbedState
 
 @export var Entity : CharacterBody2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $"../../AnimatedSprite2D"
 
 func Enter():
-	print("Hi im grabbed")
+	animated_sprite_2d.play("grabbed")
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func Physics_Update(_delta: float):

@@ -10,6 +10,7 @@ const MAX_FALL = 1500
 const ACCEL = 25
 const DACCEL = 40
 const BOOST = 600
+@onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 
 var frames_since_jump = 0
 var jump_timer = false
@@ -105,6 +106,24 @@ func _physics_process(_delta):
 	elif velocity.x < -MAX_ACCEL_SPEED:
 		if is_on_floor(): velocity.x += 10
 		else: velocity.x += 6
+		
+	if direction == 1 and crouching == false:
+		animate_symbol_2d.play("wd-walk")
+		animate_symbol_2d.flip_h = false
+		animate_symbol_2d.offset.x = 0
+	elif direction == -1 and crouching == false:
+		animate_symbol_2d.play("wd-walk")
+		animate_symbol_2d.flip_h = true
+		animate_symbol_2d.offset.x = -162
+	else:
+		if crouching == true:
+			animate_symbol_2d.play("duck")
+		elif Input.is_action_just_pressed("Jump"):
+			animate_symbol_2d.play("wd-jump")
+			animate_symbol_2d.loop = false
+		else:
+			animate_symbol_2d.play("wd-idle")
+			animate_symbol_2d.loop = true
 		
 	move_and_slide()
 	
