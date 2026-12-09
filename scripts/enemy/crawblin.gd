@@ -4,11 +4,9 @@ class_name Crawblin
 @onready var collision_shape_2d: CollisionShape2D = $CharacterBody2D/CollisionShape2D
 
 func _physics_process(delta: float) -> void:
-	move_and_slide()
-
+	
+	if not is_on_floor() and is_in_group("Thrown"):
+		velocity += get_gravity() * delta
+		move_and_slide()
+	
 #chatgbt how do i codce
-
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	print(get_tree().get_nodes_in_group("Thrown"))

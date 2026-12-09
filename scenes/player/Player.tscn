@@ -1,145 +1,9 @@
 [gd_scene format=3 uid="uid://ckudr8chj1kgo"]
 
 [ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
-[ext_resource type="Texture2D" uid="uid://c3pjr3dyf2js2" path="res://sprites/player/placeholder.webp" id="2_tpg5x"]
-[ext_resource type="Script" uid="uid://dvj4bse85vgkt" path="res://scripts/player/player-animations.gd" id="4_tpg5x"]
+[ext_resource type="PackedScene" uid="uid://bfn4qdk61jjtb" path="res://scripts/animated_sprite_2d.tscn" id="2_524rm"]
 [ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
-[ext_resource type="Texture2D" uid="uid://24d4cqbygm50" path="res://sprites/player/the_white_dude_run.png" id="6_5stf6"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="6_c3xxp"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(400, 0, 200, 268)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(600, 0, 200, 268)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c3xxp"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(0, 0, 393, 345)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_npwbq"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(393, 0, 393, 345)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v42im"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(766, 0, 383, 311)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pn6s4"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(1149, 0, 383, 311)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7oing"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(386, 340, 386, 334)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5stf6"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(786, 0, 393, 345)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_180ig"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(1572, 0, 393, 345)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_20koh"]
-atlas = ExtResource("6_5stf6")
-region = Rect2(0, 345, 393, 345)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
-atlas = ExtResource("2_tpg5x")
-region = Rect2(800, 0, 200, 268)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_caw66"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e80uo")
-}],
-"loop": 1,
-"name": &"duck",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cxr5p")
-}],
-"loop": 1,
-"name": &"hold-idle",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c3xxp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_npwbq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v42im")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pn6s4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7oing")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5stf6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_180ig")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_20koh")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c3xxp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_npwbq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v42im")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pn6s4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7oing")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5stf6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_180ig")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_20koh")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5ncpa")
-}],
-"loop": 1,
-"name": &"walk-hold",
-"speed": 5.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(109, 135)
@@ -170,15 +34,9 @@ size = Vector2(109, 136)
 platform_on_leave = 2
 script = ExtResource("1_tpg5x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1670760087]
-position = Vector2(22, -79)
-scale = Vector2(0.5106227, 0.4786507)
-sprite_frames = SubResource("SpriteFrames_caw66")
-animation = &"walk"
-autoplay = "run"
-frame = 7
-frame_progress = 0.6737123
-script = ExtResource("4_tpg5x")
+[node name="AnimatedSprite2D" parent="." unique_id=577370743 instance=ExtResource("2_524rm")]
+position = Vector2(6, -74)
+frame_progress = 0.5348112
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
 position = Vector2(22.5, -68.5)

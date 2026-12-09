@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cf2ymgl54w5py" path="res://sprites/enemy/New folder/crawlblindeath.png" id="4_qp21l"]
 [ext_resource type="Script" uid="uid://brscq6x8cfeoh" path="res://scripts/states/crawblinspike.gd" id="4_s04lr"]
 [ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawblinwalk.gd" id="5_s04lr"]
+[ext_resource type="Script" uid="uid://cxec2le8k26w5" path="res://scripts/states/grabbedstate.gd" id="8_a68a7"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="8_t55ip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -135,7 +136,8 @@ scale = Vector2(0.56328803, 0.563288)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"grabbed"
 autoplay = "walk"
-frame_progress = 0.900091
+frame = 1
+frame_progress = 0.84922785
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
 position = Vector2(9, -57)
@@ -168,6 +170,11 @@ metadata/_custom_type_script = "uid://d6m0nun1w01p"
 script = ExtResource("4_s04lr")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://brscq6x8cfeoh"
+
+[node name="GrabbedState" type="Node" parent="StateMachine" unique_id=16865915 node_paths=PackedStringArray("Entity")]
+script = ExtResource("8_a68a7")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://cxec2le8k26w5"
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=413816540]
 
