@@ -122,8 +122,14 @@ func _physics_process(_delta):
 			animate_symbol_2d.play("wd-jump")
 			animate_symbol_2d.loop = false
 		else:
-			animate_symbol_2d.play("wd-idle")
 			animate_symbol_2d.loop = true
+			if animate_symbol_2d.flip_h == true:
+				animate_symbol_2d.play("wd-idle")
+				animate_symbol_2d.offset.x = -250
+			else:
+				animate_symbol_2d.play("wd-idle")
+				animate_symbol_2d.offset.x = 0
+				
 		
 	move_and_slide()
 	
@@ -137,6 +143,6 @@ func pick_up(duration):
 	set_physics_process(true)
 		
 func get_direction():
-	if animated_sprite_2d.flip_h == true: return -1
+	if animate_symbol_2d.flip_h == true: return -1
 	else: return 1
 	

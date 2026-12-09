@@ -40,6 +40,7 @@ override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
+z_index = 5
 platform_on_leave = 2
 script = ExtResource("1_tpg5x")
 
