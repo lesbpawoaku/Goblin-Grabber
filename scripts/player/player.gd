@@ -4,7 +4,7 @@ signal healthChanged
 
 const JUMP_SPEED = -1200.0
 const HIGH_JUMP_SPEED = -1600
-const SMALL_JUMP_SPEED = -1000.0
+const SMALL_JUMP_SPEED = -600.0
 const GRAVITY = 75
 const MAX_ACCEL_SPEED = 1000.0
 const MAX_SPEED = 1400.0
@@ -14,7 +14,6 @@ const ACCEL = 25
 const DACCEL = 40
 const CACCEL = 10
 const BOOST = 600
-const SMALL_BOOST = 300
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 
@@ -27,6 +26,7 @@ var grav_modifier = 1.0
 var last_jump_type = ""
 var doing_throw_jump = false
 var crouching = false
+var holding = false
 var doing_small_jump = false
 var crouch_timer = 0
 var direction = 0
@@ -56,26 +56,38 @@ func _physics_process(_delta):
 		#crouching
 		if Input.is_action_pressed("Down"):
 			crouching = true
+			$CrouchCollision.disabled = false
+			$CollisionShape2D.disabled = true
 		else: 
 			crouching = false
+	if crouching == false:
+		$CollisionShape2D.disabled = false
+		$CrouchCollision.disabled = true
+
+
+
+
+
 
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		doing_small_jump = false
 		grav_modifier = 0.0
 		jump_timer = true
-		if direction and not crouching:
+		if direction:
+			if not crouching:
+				velocity.x += BOOST * direction
+			else:
+				velocity.x += abs(velocity.x) * 0.2 * direction
+		if not crouching:
 			velocity.y = JUMP_SPEED
-			velocity.x += BOOST * direction
-		elif crouching:
-			if crouch_timer > 45:
+		else:
+			if crouch_timer > 35:
+				crouching = false
 				velocity.y = HIGH_JUMP_SPEED
 			else:
 				doing_small_jump = true
-				velocity.x += SMALL_BOOST * direction
 				velocity.y = SMALL_JUMP_SPEED
-		else:
-			velocity.y = JUMP_SPEED
 # Knockback
 
 	if knockback == true:
@@ -86,12 +98,13 @@ func _physics_process(_delta):
 	# frames since jump timer
 	if jump_timer and not is_on_floor():
 		frames_since_jump += 1
-		if frames_since_jump == 3 and doing_small_jump:
-			last_jump_type = "ultra_low"
-			grav_modifier = 1.5
-		if frames_since_jump == 3 and not Input.is_action_pressed("Jump") and not doing_throw_jump:
-			last_jump_type = "low"
-			grav_modifier = 1.5
+		if frames_since_jump == 3: 
+			if not Input.is_action_pressed("Jump") and not doing_throw_jump:
+				last_jump_type = "low"
+				grav_modifier = 1.5
+			elif doing_small_jump:
+				last_jump_type = "ultra_low"
+				grav_modifier = 1.5
 		elif frames_since_jump == 9 and not Input.is_action_pressed("Jump") and not doing_throw_jump:
 			if grav_modifier != 1.5: last_jump_type = "medium"
 			grav_modifier = 1.5
@@ -121,7 +134,7 @@ func _physics_process(_delta):
 				elif direction == -1 and velocity.x > 0:
 					velocity.x += DACCEL * direction
 				elif not abs(velocity.x) > MAX_ACCEL_SPEED:
-					if not crouching:
+					if not crouching or not is_on_floor():
 						velocity.x += ACCEL * direction
 					else:
 						if velocity.x > 0 and is_on_floor():
@@ -171,6 +184,8 @@ func _physics_process(_delta):
 		hurt = false
 	
 func pick_up(duration):
+	holding = true
+	crouching = false
 	set_physics_process(false)
 	
 	# add the animation player here!!!!!!!!!!!!!
