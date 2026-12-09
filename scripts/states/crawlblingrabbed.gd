@@ -6,8 +6,8 @@ class_name CrawlblinGrabbed
 
 
 func Enter():
-	$"../../SpikeHitbox".monitorable = false
-	$"../../DamageBox".monitorable = false
+	$"../../SpikeHitbox".monitoring = false
+	$"../../DamageBox".monitoring = false
 	animate_symbol_2d.play("crawlblin-grabbed")
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.

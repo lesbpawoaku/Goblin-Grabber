@@ -10,10 +10,10 @@ var direction = -1
 
 func Enter():
 	spike_timer.start()
-	$"../../SpikeHitbox".monitorable = false
+	$"../../SpikeHitbox".monitoring = false
 	animate_symbol_2d.play("crawlblin-walk")
 	animate_symbol_2d.loop = true
-	$"../../DamageBox".monitorable = true
+	$"../../DamageBox".monitoring = true
 	pass
 
 func Physics_Update(_delta: float):

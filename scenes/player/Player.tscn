@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckudr8chj1kgo"]
 
 [ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
+[ext_resource type="Script" uid="uid://bjme5jryvexy6" path="res://scripts/player/hitbox.gd" id="3_npwbq"]
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="5_c3xxp"]
 [ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
 [ext_resource type="PackedScene" uid="uid://7h3kun4ix167" path="res://scenes/gui/heart_containers.tscn" id="6_c3xxp"]
@@ -49,6 +50,7 @@ text = "Test
 "
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=19811705]
+script = ExtResource("3_npwbq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=594576979]
 position = Vector2(22.5, -68)
@@ -59,7 +61,7 @@ position = Vector2(22.635, -88.385)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
-symbol = &"wd-walk"
+symbol = &"wd-crouchsuperjump"
 frame = 6
 playing = true
 loop = true

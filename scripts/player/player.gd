@@ -33,6 +33,9 @@ var direction = 0
 var knockback : bool
 var knockback_dir : int
 var hurt : bool
+var iframe_timer : int = 100
+var can_take_damage: bool = true
+var super_jump : bool 
 
 func _ready():
 	heart_containers.setMaxHearts(max_health)
@@ -65,10 +68,6 @@ func _physics_process(_delta):
 		$CrouchCollision.disabled = true
 
 
-
-
-
-
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		doing_small_jump = false
@@ -85,6 +84,7 @@ func _physics_process(_delta):
 			if crouch_timer > 35:
 				crouching = false
 				velocity.y = HIGH_JUMP_SPEED
+				super_jump = true
 			else:
 				doing_small_jump = true
 				velocity.y = SMALL_JUMP_SPEED
@@ -168,20 +168,35 @@ func _physics_process(_delta):
 			animate_symbol_2d.flip_h = true
 		else:
 			if crouching == true:
-				animate_symbol_2d.play("duck")
+				if crouch_timer < 35:
+					animate_symbol_2d.play("wd-crouch")
+					animate_symbol_2d.loop = false
+				else:
+					animate_symbol_2d.play("wd-crouchcharged")
+					animate_symbol_2d.loop = true
 			else:
 				animate_symbol_2d.loop = true
 				animate_symbol_2d.play("wd-idle")
 	else:
 		if hurt == true:
 			animate_symbol_2d.play("wd-hurt")
+			animate_symbol_2d.loop = true
+		elif super_jump == true:
+			animate_symbol_2d.play("wd-crouchsuperjump")
+			animate_symbol_2d.loop = false
 		else:
 			animate_symbol_2d.play("wd-jump")
 			animate_symbol_2d.loop = false
 	move_and_slide()
 	
-	if hurt == true and is_on_floor():
-		hurt = false
+	if super_jump == true and frames_since_jump > 1 and is_on_floor() :
+		super_jump = false
+	
+	if hurt == true:
+		if is_on_floor():
+			hurt = false
+	if iframe_timer == 0:
+		iframe_timer = 100
 	
 func pick_up(duration):
 	holding = true
@@ -207,15 +222,23 @@ func throw_jump():
 	velocity.x += BOOST * direction
 
 # Damage
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	
-	if area.is_in_group("Damage"): 
+func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
+	if can_take_damage == true:
 		knockback_dir = -get_direction()
 		knockback = true
 		hurt = true
 		current_health -= 1
+		
 		if current_health < 0:
 			current_health = max_health
-			
+		
 		healthChanged.emit(current_health)
+	if invincible_time > 0.0:
+		can_take_damage = false
+		var invincible_tween = create_tween().set_trans(Tween.TRANS_SINE)
+		invincible_tween.tween_property($AnimateSymbol2D, "modulate:a", 0, invincible_time/4.0)
+		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0)
+		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 0, invincible_time/4.0)
+		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
+		
 	
