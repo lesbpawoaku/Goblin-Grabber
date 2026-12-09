@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const JUMP_SPEED = -1200.0
 const HIGH_JUMP_SPEED = -1600
+const SMALL_JUMP_SPEED = -1000.0
 const GRAVITY = 75
 const MAX_ACCEL_SPEED = 1000.0
 const MAX_SPEED = 1400.0
@@ -9,15 +10,19 @@ const MIN_SPEED = 100
 const MAX_FALL = 1500
 const ACCEL = 25
 const DACCEL = 40
+const CACCEL = 10
 const BOOST = 600
+const SMALL_BOOST = 300
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 
 var frames_since_jump = 0
 var jump_timer = false
 var grav_modifier = 1.0
 var last_jump_type = ""
-
+var doing_throw_jump = false
 var crouching = false
+var doing_small_jump = false
+var crouch_timer = 0
 var direction = 0
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
@@ -38,6 +43,7 @@ func _physics_process(_delta):
 	else:
 		# reset jump timer and gravity
 		jump_timer = false
+		doing_throw_jump = false
 		frames_since_jump = 0
 		grav_modifier = 1.0
 		#crouching
@@ -45,41 +51,56 @@ func _physics_process(_delta):
 			crouching = true
 		else: 
 			crouching = false
+
 		
 	
 
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		doing_small_jump = false
 		grav_modifier = 0.0
 		jump_timer = true
-		if direction:
+		if direction and not crouching:
 			velocity.y = JUMP_SPEED
 			velocity.x += BOOST * direction
+		elif crouching:
+			if crouch_timer > 45:
+				velocity.y = HIGH_JUMP_SPEED
+			else:
+				doing_small_jump = true
+				velocity.x += SMALL_BOOST * direction
+				velocity.y = SMALL_JUMP_SPEED
 		else:
-			velocity.y = HIGH_JUMP_SPEED
-			velocity.x = velocity.x / 2
+			velocity.y = JUMP_SPEED
+
 
 	
 	# frames since jump timer
-	if jump_timer == true and not is_on_floor():
+	if jump_timer and not is_on_floor():
 		frames_since_jump += 1
-		if frames_since_jump == 3 and not Input.is_action_pressed("Jump"):
+		if frames_since_jump == 3 and doing_small_jump:
+			last_jump_type = "ultra_low"
+			grav_modifier = 1.5
+		if frames_since_jump == 3 and not Input.is_action_pressed("Jump") and not doing_throw_jump:
 			last_jump_type = "low"
 			grav_modifier = 1.5
-		elif frames_since_jump == 9 and not Input.is_action_pressed("Jump"):
+		elif frames_since_jump == 9 and not Input.is_action_pressed("Jump") and not doing_throw_jump:
 			if grav_modifier != 1.5: last_jump_type = "medium"
 			grav_modifier = 1.5
 		elif frames_since_jump == 16:
 			if grav_modifier != 1.5: last_jump_type = "high"
 			grav_modifier = 1.5
+	
+	# crouch timer
+	if crouching and is_on_floor():
+		crouch_timer += 1
+	else:
+		crouch_timer = 0
 
 	# left right movement
-	if crouching == false:
-		direction = Input.get_axis("Left", "Right")
-	else:
-		direction = 0
+	direction = Input.get_axis("Left", "Right")
 	if direction:
-		if abs(velocity.x) < MIN_SPEED:
+		if abs(velocity.x) < MIN_SPEED and not crouching:
 			velocity.x = MIN_SPEED * direction
 		else:
 			if velocity.x >= MAX_SPEED and direction == 1:
@@ -92,7 +113,13 @@ func _physics_process(_delta):
 				elif direction == -1 and velocity.x > 0:
 					velocity.x += DACCEL * direction
 				elif not abs(velocity.x) > MAX_ACCEL_SPEED:
-					velocity.x += ACCEL * direction
+					if not crouching:
+						velocity.x += ACCEL * direction
+					else:
+						if velocity.x > 0 and is_on_floor():
+							velocity.x -= CACCEL
+						if velocity.x < 0 and is_on_floor():
+							velocity.x += CACCEL
 	else:
 		if abs(velocity.x) < MIN_SPEED:
 			velocity.x = 0
@@ -146,3 +173,10 @@ func get_direction():
 	if animate_symbol_2d.flip_h == true: return -1
 	else: return 1
 	
+func throw_jump():
+	doing_throw_jump = true
+	frames_since_jump = 0
+	jump_timer = true
+	grav_modifier = 0.0
+	velocity.y = -900
+	velocity.x += BOOST * direction

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://e4o77ph7wovq"]
 
 [ext_resource type="Texture2D" uid="uid://bskbxlnxwa608" path="res://sprites/objects/brick.webp" id="1_67ak3"]
-[ext_resource type="Script" uid="uid://bwg5mcdj1x67e" path="res://scenes/objects/bricks_test.gd" id="1_86iie"]
+[ext_resource type="Script" uid="uid://bwg5mcdj1x67e" path="res://scripts/object/bricks_test.gd" id="1_86iie"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="2_86iie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
