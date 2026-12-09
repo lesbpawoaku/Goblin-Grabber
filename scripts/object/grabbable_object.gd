@@ -3,7 +3,7 @@ extends Area2D
 var Grabbable = 0
 var Grabbed = 0
 var AnimationTime = 0.2
-
+var ItemWeight = 1.0
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,6 +12,7 @@ func _ready():
 	pass
 
 func _on_body_entered(body):
+	print("Entered")
 	if body == get_tree().get_first_node_in_group("Player"):
 		if not Grabbed: Grabbable = true
 
@@ -20,10 +21,11 @@ func _on_body_exited(body):
 		Grabbable = false
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if owner.is_in_group("Thrown") and owner.is_on_floor():
 		owner.add_to_group("Grabbable")
 		owner.remove_from_group("Thrown")
+		print(owner.get_groups())
 
 func _input(_event: InputEvent):
 	
@@ -39,15 +41,25 @@ func _input(_event: InputEvent):
 		
 	if Grabbed and IsPlayerParent and _event.is_action_pressed("Grab"):
 		owner.reparent(get_tree().current_scene)
-		var xForse = player.get_direction() * 900
+		var throw_dir = player.get_direction()
 		owner.add_to_group("Thrown")
 		owner.remove_from_group("Grabbed")
 		Grabbed = false
-		owner.velocity.x = xForse
-		owner.velocity.y = -300
-		#dumbass left forse lmao
+		if Input.is_action_pressed("Up"):
+			owner.velocity.x = 600 * throw_dir
+			owner.velocity.y = -900 
+		elif Input.is_action_pressed("Down") and player.is_on_floor():
+			owner.velocity.x = 600 * throw_dir
+			owner.velocity.y = 300
+		elif Input.is_action_pressed("Down"):
+			player.throw_jump()
+			owner.velocity.y = 2500
+		else:
+			owner.velocity.x = 900 * throw_dir
+			owner.velocity.y = -300
 		
-		# change to thrown state (use the xForce for x vel)
+		
+
 	
 func _pickup_animation():
 	var player = owner.get_tree().get_first_node_in_group("Player")

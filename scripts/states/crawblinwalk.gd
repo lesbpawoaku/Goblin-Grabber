@@ -15,7 +15,7 @@ func Enter():
 	animated_sprite_2d.play("walk")
 	pass
 
-func Physics_Update(delta: float):
+func Physics_Update(_delta: float):
 	if ray_cast_right.is_colliding():
 		animated_sprite_2d.flip_h = true
 		direction = -1
