@@ -13,4 +13,3 @@ func Enter() -> void:
 func Physics_Update(_delta: float):
 	if cooldown_timer.is_stopped():
 		Transitioned.emit(self, "crawblinwalk")
-		print("back to walk")

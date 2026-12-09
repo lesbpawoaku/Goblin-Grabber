@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bok3evm3d5xcv"]
+
+[ext_resource type="Texture2D" uid="uid://csuw0qhf07vwb" path="res://sprites/gui/mushroom-placeholder.webp" id="1_2jwwj"]
+[ext_resource type="Script" uid="uid://cdcb2w7u0edgp" path="res://scripts/gui/heart_gui.gd" id="1_xy7lr"]
+[ext_resource type="Texture2D" uid="uid://dqq281mj2iopo" path="res://sprites/gui/blank-mushroom-placeholder.webp" id="2_d0r25"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2jwwj")
+}],
+"loop": 1,
+"name": &"heart",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_d0r25")
+}],
+"loop": 1,
+"name": &"no_heart",
+"speed": 5.0
+}]
+
+[node name="heartGui" type="Panel" unique_id=1812245558]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(115, 125)
+offset_right = 115.0
+offset_bottom = 125.0
+script = ExtResource("1_xy7lr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=314425169]
+position = Vector2(-3, 0)
+scale = Vector2(0.9921875, 1)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"heart"
+centered = false

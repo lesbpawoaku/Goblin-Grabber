@@ -12,7 +12,6 @@ func _ready():
 	pass
 
 func _on_body_entered(body):
-	print("Entered")
 	if body == get_tree().get_first_node_in_group("Player"):
 		if not Grabbed: Grabbable = true
 
@@ -25,7 +24,6 @@ func _physics_process(delta: float) -> void:
 	if owner.is_in_group("Thrown") and owner.is_on_floor():
 		owner.add_to_group("Grabbable")
 		owner.remove_from_group("Thrown")
-		print(owner.get_groups())
 
 func _input(_event: InputEvent):
 	
@@ -47,8 +45,6 @@ func _input(_event: InputEvent):
 		Grabbed = false
 		owner.velocity.x = xForse
 		owner.velocity.y = -300
-		print("Thrown")
-		print(owner.get_groups())
 		#dumbass left forse lmao
 		
 		# change to thrown state (use the xForce for x vel)

@@ -11,7 +11,6 @@ var direction = 1
 @onready var spike_timer: Timer = $"../../SpikeTimer"
 
 func Enter():
-	print("crawblinwalk")
 	spike_timer.start()
 	animated_sprite_2d.play("walk")
 	pass

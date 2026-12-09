@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal healthChanged
+
 const JUMP_SPEED = -1200.0
 const HIGH_JUMP_SPEED = -1600
 const GRAVITY = 75
@@ -11,11 +13,15 @@ const ACCEL = 25
 const DACCEL = 40
 const BOOST = 600
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
+@onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 
 var frames_since_jump = 0
 var jump_timer = false
 var grav_modifier = 1.0
 var last_jump_type = ""
+
+@export var max_health = 3
+@onready var current_health : int = max_health
 
 var crouching = false
 var direction = 0
@@ -25,8 +31,10 @@ var direction = 0
 
 
 func _ready():
+	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
-	grab_box.add_to_group("GrabBox")
+	heart_containers.updateHearts(current_health)
+	healthChanged.connect(heart_containers.updateHearts)
 
 func _physics_process(_delta):
 	if not is_on_floor():
@@ -107,11 +115,15 @@ func _physics_process(_delta):
 		if is_on_floor(): velocity.x += 10
 		else: velocity.x += 6
 		
+	# Animation code held together by duct tape
+		
 	if direction == 1 and crouching == false:
+		animate_symbol_2d.loop = true
 		animate_symbol_2d.play("wd-walk")
 		animate_symbol_2d.flip_h = false
 		animate_symbol_2d.offset.x = 0
 	elif direction == -1 and crouching == false:
+		animate_symbol_2d.loop = true
 		animate_symbol_2d.play("wd-walk")
 		animate_symbol_2d.flip_h = true
 		animate_symbol_2d.offset.x = -162
@@ -122,13 +134,14 @@ func _physics_process(_delta):
 			animate_symbol_2d.play("wd-jump")
 			animate_symbol_2d.loop = false
 		else:
-			animate_symbol_2d.loop = true
-			if animate_symbol_2d.flip_h == true:
-				animate_symbol_2d.play("wd-idle")
-				animate_symbol_2d.offset.x = -250
-			else:
-				animate_symbol_2d.play("wd-idle")
-				animate_symbol_2d.offset.x = 0
+			if is_on_floor():
+				animate_symbol_2d.loop = true
+				if animate_symbol_2d.flip_h == true:
+					animate_symbol_2d.play("wd-idle")
+					animate_symbol_2d.offset.x = -250
+				else:
+					animate_symbol_2d.play("wd-idle")
+					animate_symbol_2d.offset.x = 0
 				
 		
 	move_and_slide()
@@ -146,3 +159,11 @@ func get_direction():
 	if animate_symbol_2d.flip_h == true: return -1
 	else: return 1
 	
+# Damage
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Damage"):
+		current_health -= 1
+		if current_health < 0:
+			current_health = max_health
+			
+		healthChanged.emit(current_health)

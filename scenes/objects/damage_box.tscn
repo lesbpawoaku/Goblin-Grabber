@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dytfsupynmjio"]
 
-[ext_resource type="Script" uid="uid://cj8jjaddc03al" path="res://scenes/objects/damage_box.gd" id="1_j86bx"]
+[ext_resource type="Script" uid="uid://cj8jjaddc03al" path="res://scripts/object/damage_box.gd" id="1_j86bx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
