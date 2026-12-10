@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(196, 31)
 
-[node name="WizardGoblin" type="CharacterBody2D" unique_id=1985109928]
+[node name="WizardGoblin" type="StaticBody2D" unique_id=1290639119]
 collision_layer = 4
 collision_mask = 4
 
@@ -21,7 +21,7 @@ collision_mask = 4
 script = ExtResource("1_xksmv")
 symbol_libraries = Array[ExtResource("2_ymwsh")]([SubResource("Resource_d0u6y")])
 symbol = &"wizardgoblin-shoot"
-frame = 4
+frame = 12
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -30,9 +30,9 @@ metadata/_custom_type_script = "uid://c5ju3u657fyae"
 position = Vector2(47, 180.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="StateMachine" type="Node2D" parent="." unique_id=188852486]
+[node name="StateMachine" type="Node" parent="." unique_id=1659049411]
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1830644819]
 position = Vector2(-143, -250.00003)
 scale = Vector2(1.3094833, 0.79999936)
-rect = Rect2(-10, -10, 250, 600)
+rect = Rect2(-21.38247, -10, 267.28098, 600)

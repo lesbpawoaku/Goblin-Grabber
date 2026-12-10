@@ -16,8 +16,8 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=296978100]
 script = ExtResource("1_r64p7")
 symbol_libraries = Array[ExtResource("2_1jhl0")]([SubResource("Resource_g4v7s")])
-symbol = &"backgroundgoblin2"
-frame = 7
+symbol = &"backgroundgoblin1"
+frame = 3
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"

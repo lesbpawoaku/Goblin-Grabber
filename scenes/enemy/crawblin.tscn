@@ -29,27 +29,27 @@ collision_mask = 4
 script = ExtResource("1_m1brm")
 
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
-position = Vector2(1.5, -53)
+position = Vector2(1.5, 3)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=111304492]
-position = Vector2(2, -69)
+position = Vector2(2, -12.999992)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("11_q7i8d")
 symbol_libraries = Array[ExtResource("12_p3pef")]([SubResource("Resource_fkupl")])
 symbol = &"crawlblin-spike"
-frame = 40
+frame = 31
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
-position = Vector2(9, -57)
+position = Vector2(9, -1)
 target_position = Vector2(95, -1)
 collision_mask = 4
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
-position = Vector2(8, -57)
+position = Vector2(8, -1)
 target_position = Vector2(-104, -1)
 collision_mask = 4
 
@@ -81,6 +81,7 @@ Entity = NodePath("../..")
 metadata/_custom_type_script = "uid://cxec2le8k26w5"
 
 [node name="PlayerCollision" type="CharacterBody2D" parent="." unique_id=413816540]
+position = Vector2(0, 56)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision" unique_id=1383825899]
 position = Vector2(0.5, -63.5)
@@ -88,17 +89,17 @@ shape = SubResource("RectangleShape2D_57qmd")
 one_way_collision = true
 
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("8_t55ip")]
-position = Vector2(2, -83)
+position = Vector2(2, -26.999992)
 
 [node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("10_48yyd")]
-position = Vector2(1.9999995, -45)
+position = Vector2(2, 11)
 scale = Vector2(8.0403385, -4.3266873)
 
 [node name="SpikeHitbox" parent="." unique_id=1628247406 instance=ExtResource("10_48yyd")]
-position = Vector2(2.842171e-14, -117.99999)
+position = Vector2(0, -62.000023)
 scale = Vector2(8.200339, -1.3266871)
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1988242907]
-position = Vector2(-73, -73.00001)
+position = Vector2(-73, -17.00003)
 scale = Vector2(4.2942123, -9.353714)
 rect = Rect2(-10, -10, 55.32, 20)

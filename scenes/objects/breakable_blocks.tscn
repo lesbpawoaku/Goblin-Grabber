@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://debu67e4wvil0"]
+
+[ext_resource type="Script" uid="uid://dkf5nugockwum" path="res://scripts/object/breakable_blocks.gd" id="1_ihata"]
+[ext_resource type="Texture2D" uid="uid://bskbxlnxwa608" path="res://sprites/objects/brick.webp" id="1_jjisp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(136, 138)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(136, 138)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=417830522]
+script = ExtResource("1_ihata")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=254112293]
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("1_jjisp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96932895]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1086139775]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1676296108]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dvw2ucm3e8jx2"]
+
+[ext_resource type="Script" uid="uid://bey1ngt3d3ch1" path="res://scripts/level/time_scaling.gd" id="1_kdrow"]
+
+[node name="TimeScaling" type="Node2D" unique_id=435370015]
+script = ExtResource("1_kdrow")
+
+[node name="Timer" type="Timer" parent="." unique_id=2000752133]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
