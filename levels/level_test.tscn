@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c1rchdfmh1a4d" path="res://sprites/objects/a_tile.png" id="1_k0mgt"]
 [ext_resource type="PackedScene" uid="uid://e4o77ph7wovq" path="res://scenes/objects/BrickBlock.tscn" id="2_3wh16"]
 [ext_resource type="PackedScene" uid="uid://btummkkfvvhrq" path="res://scenes/enemy/gobrocket.tscn" id="4_eu8vo"]
+[ext_resource type="PackedScene" uid="uid://blyrsfthbqobg" path="res://scenes/objects/explosion.tscn" id="5_5yd65"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eu8vo"]
 texture = ExtResource("1_4w0vo")
@@ -84,3 +85,6 @@ position = Vector2(-526, -3)
 
 [node name="Gobrocket" parent="." unique_id=1518568391 instance=ExtResource("4_eu8vo")]
 position = Vector2(2169, -275.00003)
+
+[node name="Explosion2" parent="." unique_id=509951534 instance=ExtResource("5_5yd65")]
+position = Vector2(-358, -708)

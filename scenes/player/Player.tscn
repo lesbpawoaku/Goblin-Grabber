@@ -64,7 +64,7 @@ position = Vector2(22.635, -88.385)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
-frame = 77
+frame = 76
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -88,4 +88,4 @@ position = Vector2(112.5, -59)
 shape = SubResource("RectangleShape2D_ywu35")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_entered" from="KickingBox" to="." method="_on_kicking_box_area_entered"]
+[connection signal="body_entered" from="KickingBox" to="." method="_on_kicking_box_body_entered"]

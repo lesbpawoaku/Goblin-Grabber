@@ -52,7 +52,6 @@ func _ready():
 	kicking_box.disabled = true
 
 func _physics_process(_delta):
-	print(str(doing_small_jump) + str(frames_since_jump))
 	if not is_on_floor():
 		# apply gravity
 		if velocity.y >= MAX_FALL:
@@ -303,6 +302,8 @@ func end_kick():
 	kicking = false
 
 
-func _on_kicking_box_area_entered(area):
+
+
+func _on_kicking_box_body_entered(body):
 	velocity.x = 1000 * -facing
 	velocity.y = -500
