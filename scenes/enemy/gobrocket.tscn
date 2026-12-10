@@ -60,14 +60,14 @@ position = Vector2(-64.5, -8.5)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1969268015]
 position = Vector2(-4, -24)
 sprite_frames = SubResource("SpriteFrames_ywu35")
-frame_progress = 0.01459028
+frame_progress = 0.047443032
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=7019490]
 rect = Rect2(-86, -50, 358, 60)
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=707003782]
+[node name="GobrocketFall" type="RigidBody2D" parent="." unique_id=707003782]
 
-[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=304222137]
+[node name="Sprite2D" type="Sprite2D" parent="GobrocketFall" unique_id=304222137]
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("4_iktid")
 
@@ -81,4 +81,4 @@ one_way_collision = true
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("4_oee0k")]
 position = Vector2(1, -16.5)
 
-[connection signal="body_entered" from="DamageBox" to="." method="_on_damage_box_body_entered"]
+[connection signal="area_entered" from="DamageBox" to="." method="_on_damage_box_area_entered"]
