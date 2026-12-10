@@ -306,9 +306,6 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
 		
 	
-func throw():
-	holding = false
-	#play za threwing any may treeon
 	
 func start_kick():
 	#play da kicking animation
@@ -324,8 +321,6 @@ func end_kick():
 	kicking_box.disabled = true
 	velocity.x -= 350 * facing
 	kicking = false
-
-
 
 
 func _on_kicking_box_body_entered(body):

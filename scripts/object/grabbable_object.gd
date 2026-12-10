@@ -14,6 +14,9 @@ func _ready():
 func _on_body_entered(body):
 	if body == get_tree().get_first_node_in_group("Player"):
 		if not Grabbed: Grabbable = true
+	
+	if body == get_tree().get_first_node_in_group("Killable"):
+		print("it worky")
 
 func _on_body_exited(body):
 	if body == get_tree().get_first_node_in_group("Player"):

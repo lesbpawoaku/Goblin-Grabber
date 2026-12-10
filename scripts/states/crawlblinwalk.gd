@@ -21,12 +21,14 @@ func Enter():
 
 func Physics_Update(_delta: float):
 	if ray_cast_right.is_colliding():
-		animate_symbol_2d.flip_h = true
 		direction = -1
 	if ray_cast_left.is_colliding():
-		animate_symbol_2d.flip_h = false
 		direction = 1
-		
+	if direction == -1:
+		animate_symbol_2d.flip_h = true
+	else:
+		animate_symbol_2d.flip_h = false
+	
 	
 	if not enemy.is_in_group("Grabbed"):
 		if spike_timer.is_stopped(): 

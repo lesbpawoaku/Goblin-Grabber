@@ -13,10 +13,15 @@ func Enter():
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func Physics_Update(_delta: float):
-	
+	var direction = Input.get_axis("Left", "Right")
+	if direction == -1:
+		animate_symbol_2d.flip_h = true
+	elif direction == 1:
+		animate_symbol_2d.flip_h = false
+
+
 	if Entity.is_in_group("Thrown") and Entity.is_on_floor():
 		Transitioned.emit(self, "crawlblinwalk")
 
 	#if thrown and colliding with enemy:
 		#kill	
-	
