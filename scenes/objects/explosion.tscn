@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dg56yvl6keshs" path="res://sprites/objects/explosion.webp" id="2_b6p1f"]
 [ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="3_7087c"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(552, 562)
+
 [node name="Explosion" type="Node2D" unique_id=509951534]
 script = ExtResource("1_5vkfl")
 
@@ -12,3 +15,8 @@ texture = ExtResource("2_b6p1f")
 
 [node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("3_7087c")]
 scale = Vector2(27, 27)
+
+[node name="ExplosionBox" type="Area2D" parent="." unique_id=1262171004 groups=["Explosion"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionBox" unique_id=1490537339]
+shape = SubResource("RectangleShape2D_g4v7s")

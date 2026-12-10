@@ -14,9 +14,6 @@ func _ready():
 func _on_body_entered(body):
 	if body == get_tree().get_first_node_in_group("Player"):
 		if not Grabbed: Grabbable = true
-	
-	if body == get_tree().get_first_node_in_group("Killable"):
-		print("it worky")
 
 func _on_body_exited(body):
 	if body == get_tree().get_first_node_in_group("Player"):
@@ -32,7 +29,8 @@ func _input(_event: InputEvent):
 	var player = get_tree().get_first_node_in_group("Player")
 	var IsPlayerParent = owner.get_parent() == player
 	
-	# When object ge
+	# GRABBED
+	
 	if Grabbable and _event.is_action_pressed("Grab") and owner.is_in_group("Grabbable"):
 		_pickup_animation()
 		owner.remove_from_group("Grabbable")
@@ -44,6 +42,8 @@ func _input(_event: InputEvent):
 		
 		Grabbable = false
 		Grabbed = true
+		
+	# THROWN
 		
 	if Grabbed and IsPlayerParent and _event.is_action_pressed("Grab"):
 		player.throw()
@@ -58,19 +58,22 @@ func _input(_event: InputEvent):
 		owner.add_to_group("Thrown")
 		owner.remove_from_group("Grabbed")
 		Grabbed = false
-		if Input.is_action_pressed("Up"):
-			owner.velocity.x = 600 * throw_dir
-			owner.velocity.y = -900 
-		elif Input.is_action_pressed("Down") and player.is_on_floor():
-			owner.velocity.x = 600 * throw_dir
-			owner.velocity.y = 300
-		elif Input.is_action_pressed("Down"):
-			player.throw_jump()
-			owner.velocity.y = 2500
-		else:
-			owner.velocity.x = 900 * throw_dir
-			owner.velocity.y = -300
-			
+		if owner.is_in_group("Dead"):
+			return
+		else:	
+			if Input.is_action_pressed("Up"):
+				owner.velocity.x = 600 * throw_dir
+				owner.velocity.y = -900 
+			elif Input.is_action_pressed("Down") and player.is_on_floor():
+				owner.velocity.x = 600 * throw_dir
+				owner.velocity.y = 300
+			elif Input.is_action_pressed("Down"):
+				player.throw_jump()
+				owner.velocity.y = 2500
+			else:
+				owner.velocity.x = 900 * throw_dir
+				owner.velocity.y = -300
+		
 		
 		
 		

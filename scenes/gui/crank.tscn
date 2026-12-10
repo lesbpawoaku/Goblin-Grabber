@@ -14,7 +14,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Panel" type="Control" unique_id=1607275659]
+[node name="Crank" type="Control" unique_id=1607275659]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 66.0

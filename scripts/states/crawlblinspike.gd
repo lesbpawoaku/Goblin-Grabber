@@ -1,7 +1,7 @@
 extends State
 class_name CrawlblinSpike
 
-@export var enemy : CharacterBody2D
+@export var Entity : CharacterBody2D
 @onready var cooldown_timer: Timer = $"../../CooldownTimer"
 @onready var animate_symbol_2d: AnimateSymbol2D = $"../../AnimateSymbol2D"
 var spike_frames 
@@ -18,9 +18,12 @@ func Physics_Update(_delta: float):
 	spike_frames += 1
 	if spike_frames >= 20:
 		$"../../SpikeHitbox".monitoring = true
+	if Entity.is_in_group("Dead"):
+		Transitioned.emit(self, "crawlblindead")
+	
 	if cooldown_timer.is_stopped():
 		animate_symbol_2d.speed_scale = 1
 		Transitioned.emit(self, "crawlblinwalk")
-	elif enemy.is_in_group("Grabbed"):
+	elif Entity.is_in_group("Grabbed"):
 		animate_symbol_2d.speed_scale = 1
 		Transitioned.emit(self, "crawlblingrabbed")

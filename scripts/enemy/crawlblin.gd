@@ -16,3 +16,12 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	
 #chatgbt how do i codce
+
+
+
+func _on_enemy_detection_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Deadly") and is_in_group("Thrown"):
+		add_to_group("Dead")
+		area.owner.add_to_group("Dead")
+	if area.is_in_group("Explosion"):
+		add_to_group("Dead")

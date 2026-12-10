@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d6m0nun1w01p" path="res://scripts/states/crawlblinwalk.gd" id="5_s04lr"]
 [ext_resource type="Script" uid="uid://cxec2le8k26w5" path="res://scripts/states/crawlblingrabbed.gd" id="8_a68a7"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="8_t55ip"]
+[ext_resource type="Script" uid="uid://bdbx3uxsa3ws1" path="res://scripts/states/crawlblindead.gd" id="9_xf5db"]
 [ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="10_48yyd"]
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="11_q7i8d"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="12_p3pef"]
@@ -23,16 +24,19 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(157, 83)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(218, 186)
+
 [node name="Crawlblin" type="CharacterBody2D" unique_id=484983934]
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_m1brm")
 
-[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181 groups=["Killable"]]
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=677138181]
 position = Vector2(1.5, 3)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=111304492 groups=["Killable"]]
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=111304492]
 position = Vector2(2, -12.999992)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("11_q7i8d")
@@ -41,44 +45,49 @@ symbol = &"crawlblin-spike"
 frame = 21
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
-[node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164 groups=["Killable"]]
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
 position = Vector2(9, -1)
 target_position = Vector2(95, -1)
 collision_mask = 4
 
-[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374 groups=["Killable"]]
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
 position = Vector2(8, -1)
 target_position = Vector2(-104, -1)
 collision_mask = 4
 
-[node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890 groups=["Killable"]]
+[node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890]
 wait_time = 4.0
 one_shot = true
 
-[node name="CooldownTimer" type="Timer" parent="." unique_id=736947879 groups=["Killable"]]
+[node name="CooldownTimer" type="Timer" parent="." unique_id=736947879]
 wait_time = 1.5
 one_shot = true
 
-[node name="StateMachine" type="Node" parent="." unique_id=1725897755 node_paths=PackedStringArray("initial_state") groups=["Killable"]]
+[node name="StateMachine" type="Node" parent="." unique_id=1725897755 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_w3ej1")
 initial_state = NodePath("CrawlblinWalk")
 
-[node name="CrawlblinWalk" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("enemy") groups=["Killable"]]
+[node name="CrawlblinWalk" type="Node" parent="StateMachine" unique_id=1566795744 node_paths=PackedStringArray("Entity") groups=["Deadly"]]
 script = ExtResource("5_s04lr")
-enemy = NodePath("../..")
+Entity = NodePath("../..")
 metadata/_custom_type_script = "uid://d6m0nun1w01p"
 
-[node name="CrawlblinSpike" type="Node" parent="StateMachine" unique_id=1777509902 node_paths=PackedStringArray("enemy") groups=["Killable"]]
+[node name="CrawlblinSpike" type="Node" parent="StateMachine" unique_id=1777509902 node_paths=PackedStringArray("Entity") groups=["Deadly"]]
 script = ExtResource("4_s04lr")
-enemy = NodePath("../..")
+Entity = NodePath("../..")
 metadata/_custom_type_script = "uid://brscq6x8cfeoh"
 
-[node name="CrawlblinGrabbed" type="Node" parent="StateMachine" unique_id=16865915 node_paths=PackedStringArray("Entity") groups=["Killable"]]
+[node name="CrawlblinGrabbed" type="Node" parent="StateMachine" unique_id=16865915 node_paths=PackedStringArray("Entity") groups=["Deadly"]]
 script = ExtResource("8_a68a7")
 Entity = NodePath("../..")
 metadata/_custom_type_script = "uid://cxec2le8k26w5"
 
-[node name="PlayerCollision" type="CharacterBody2D" parent="." unique_id=413816540 groups=["Killable"]]
+[node name="CrawlblinDead" type="Node" parent="StateMachine" unique_id=1277858741 node_paths=PackedStringArray("Entity")]
+script = ExtResource("9_xf5db")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://bdbx3uxsa3ws1"
+
+[node name="PlayerCollision" type="StaticBody2D" parent="." unique_id=1157901497]
 position = Vector2(0, 56)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision" unique_id=1383825899]
@@ -86,18 +95,27 @@ position = Vector2(0.5, -63.5)
 shape = SubResource("RectangleShape2D_57qmd")
 one_way_collision = true
 
-[node name="GrabbableObject" parent="." unique_id=427930390 groups=["Killable"] instance=ExtResource("8_t55ip")]
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("8_t55ip")]
 position = Vector2(2, -26.999992)
 
-[node name="DamageBox" parent="." unique_id=1001162543 groups=["Killable"] instance=ExtResource("10_48yyd")]
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("10_48yyd")]
 position = Vector2(2, 11)
 scale = Vector2(8.0403385, -4.3266873)
 
-[node name="SpikeHitbox" parent="." unique_id=1628247406 groups=["Killable"] instance=ExtResource("10_48yyd")]
+[node name="SpikeHitbox" parent="." unique_id=1628247406 instance=ExtResource("10_48yyd")]
 position = Vector2(0, -62.000023)
 scale = Vector2(8.200339, -1.3266871)
 
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1988242907 groups=["Killable"]]
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1988242907]
 position = Vector2(-73, -17.00003)
 scale = Vector2(4.2942123, -9.353714)
-rect = Rect2(-10, -10, 55.32, 20)
+rect = Rect2(-10, -8.552755, 55.32, 18.552755)
+
+[node name="EnemyDetection" type="Area2D" parent="." unique_id=1384437557 groups=["Deadly"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection" unique_id=133493131]
+position = Vector2(-3, -8)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="area_entered" from="EnemyDetection" to="." method="_on_enemy_detection_area_entered"]
+[connection signal="body_entered" from="EnemyDetection" to="." method="_on_enemy_detection_body_entered"]

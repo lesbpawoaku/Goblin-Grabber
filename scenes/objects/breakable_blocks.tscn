@@ -19,9 +19,9 @@ texture = ExtResource("1_jjisp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96932895]
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1086139775]
+[node name="ThrownDetection" type="Area2D" parent="." unique_id=1086139775]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1676296108]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ThrownDetection" unique_id=1676296108]
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="ThrownDetection" to="." method="_on_area_2d_body_entered"]

@@ -1,7 +1,7 @@
 extends State
 class_name EnemyIdle
 var direction = -1
-@export var enemy: CharacterBody2D
+@export var Entity: CharacterBody2D
 
 @onready var ray_cast_right: RayCast2D = $"../../RayCastRight"
 @onready var ray_cast_left: RayCast2D = $"../../RayCastLeft"
@@ -28,8 +28,10 @@ func Physics_Update(_delta: float):
 	else:
 		animate_symbol_2d.flip_h = false
 	
+	if Entity.is_in_group("Dead"):
+		Transitioned.emit(self, "crawlblindead")
 	
-	if not enemy.is_in_group("Grabbed"):
+	if not Entity.is_in_group("Grabbed"):
 		if spike_timer.is_stopped(): 
 			Transitioned.emit(self, "crawlblinspike")
 		else:
