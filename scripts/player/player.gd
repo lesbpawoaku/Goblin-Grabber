@@ -30,7 +30,7 @@ var doing_throw_jump = false
 var crouching = false
 var holding = false
 var kicking = false
-var can_kick = true
+var can_kick  = false
 var doing_small_jump = false
 var crouch_timer = 0
 var kick_timer = false
@@ -52,6 +52,7 @@ func _ready():
 	kicking_box.disabled = true
 
 func _physics_process(_delta):
+	print(str(doing_small_jump) + str(frames_since_jump))
 	if not is_on_floor():
 		# apply gravity
 		if velocity.y >= MAX_FALL:
@@ -59,11 +60,14 @@ func _physics_process(_delta):
 		else:
 			velocity.y += GRAVITY * grav_modifier
 	else:
+		jump_timer = false
+		doing_throw_jump = false
+		frames_since_jump = 0
+		grav_modifier = 1.0
 		# changes facing direction value
 		if direction and not kicking:
 			facing = direction
 		# changes kicking hit direction 
-		can_kick = true
 		if facing == -1:
 			kicking_box.position.x = -105
 		else: 
@@ -79,14 +83,6 @@ func _physics_process(_delta):
 	if crouching == false:
 		$CollisionShape2D.disabled = false
 		$CrouchCollision.disabled = true
-
-
-
-	if is_on_floor_only():
-		jump_timer = false
-		doing_throw_jump = false
-		frames_since_jump = 0
-		grav_modifier = 1.0
 
 
 
@@ -115,6 +111,9 @@ func _physics_process(_delta):
 	# kicking
 	if Input.is_action_just_pressed("Kick") and can_kick and not kicking:
 		start_kick()
+		
+	if is_on_floor():
+		can_kick = true
 		
 	# kick timer
 	if kick_timer == true:
@@ -290,6 +289,7 @@ func throw():
 	
 func start_kick():
 	#play da kicking animation
+	can_kick = false
 	kicking = true
 	crouching = false
 	kick_timer = true
