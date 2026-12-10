@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bityedkak2ra8"]
+
+[ext_resource type="Script" uid="uid://dk8ghubevv2jc" path="res://scripts/menu/main_menu.gd" id="1_j0t7f"]
+
+[node name="Main Menu" type="Node2D" unique_id=930089085]
+script = ExtResource("1_j0t7f")
+
+[node name="Control" type="Control" parent="." unique_id=271620872]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start Game" type="Button" parent="Control" unique_id=816197113]
+layout_mode = 0
+offset_left = 1214.0
+offset_top = 101.0
+offset_right = 1590.0
+offset_bottom = 252.0
+text = "Start Game"
+
+[node name="Options" type="Button" parent="Control" unique_id=1266243308]
+layout_mode = 0
+offset_left = 1212.0
+offset_top = 363.0
+offset_right = 1593.0
+offset_bottom = 526.0
+text = "Options"
+
+[node name="Exit" type="Button" parent="Control" unique_id=1701572704]
+layout_mode = 0
+offset_left = 1211.0
+offset_top = 645.0
+offset_right = 1597.0
+offset_bottom = 811.0
+text = "Exit Game"
+
+[connection signal="pressed" from="Control/Start Game" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="Control/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Control/Exit" to="." method="_on_exit_pressed"]

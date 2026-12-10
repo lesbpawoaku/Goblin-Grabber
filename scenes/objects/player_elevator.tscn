@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d3neifcmwb7jn"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_dr2pc"]
+[ext_resource type="Script" uid="uid://cf1yhp1k3owss" path="res://scripts/object/player_elevator.gd" id="1_j5yg6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dr2pc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(130, 138)
+
+[node name="PlayerElevator" type="Area2D" unique_id=1769557320]
+script = ExtResource("1_j5yg6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=193668078]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1652882589]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

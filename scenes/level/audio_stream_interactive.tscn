@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cd24pbhniktdy"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://scenes/player/Player.tscn" id="1_x5gjb"]
+[ext_resource type="PackedScene" uid="uid://flr21wguqmkv" path="res://levels/level_1.tscn" id="2_vfouq"]
+[ext_resource type="PackedScene" uid="uid://6cwqlqvngm3q" path="res://scenes/enemy/crawblin.tscn" id="3_ld4fq"]
+[ext_resource type="PackedScene" uid="uid://omrras7rcm4u" path="res://scenes/music/audio_stream_interactive.tscn" id="4_lrm46"]
+
+[node name="Main" type="Node" unique_id=467907007]
+
+[node name="CharacterBody2D" parent="." unique_id=1659136104 instance=ExtResource("1_x5gjb")]
+position = Vector2(77, -312)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=763278914]
+position = Vector2(0, -277)
+zoom = Vector2(0.5, 0.5)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 1.0
+drag_right_margin = 0.1
+
+[node name="Level test" parent="." unique_id=1526060631 instance=ExtResource("2_vfouq")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1856670128]
+
+[node name="Crawblin" parent="." unique_id=484983934 instance=ExtResource("3_ld4fq")]
+position = Vector2(-1696, 1)
+
+[node name="AudioStreamInteractive" parent="." unique_id=1758428504 instance=ExtResource("4_lrm46")]
+
+[connection signal="musicEasy" from="Crawblin" to="AudioStreamInteractive" method="_on_crawblin_music_easy"]
+[connection signal="musicNormal" from="Crawblin" to="AudioStreamInteractive" method="_on_crawblin_music_normal"]

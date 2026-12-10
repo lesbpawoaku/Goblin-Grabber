@@ -117,7 +117,6 @@ func _physics_process(_delta):
 		crouch_timer += 1
 	else:
 		crouch_timer = 0
-
 	# left right movement
 	direction = Input.get_axis("Left", "Right")
 	if direction:
@@ -156,39 +155,60 @@ func _physics_process(_delta):
 		else: velocity.x += 6
 		
 	# Animation code held together by duct tape
-		
-	if is_on_floor():
-		if direction == 1 and crouching == false:
-			animate_symbol_2d.loop = true
-			animate_symbol_2d.play("wd-walk")
-			animate_symbol_2d.flip_h = false
-		elif direction == -1 and crouching == false:
-			animate_symbol_2d.loop = true
-			animate_symbol_2d.play("wd-walk")
-			animate_symbol_2d.flip_h = true
-		else:
-			if crouching == true:
-				if crouch_timer < 35:
-					animate_symbol_2d.play("wd-crouch")
-					animate_symbol_2d.loop = false
-				else:
-					animate_symbol_2d.play("wd-crouchcharged")
-					animate_symbol_2d.loop = true
+	if holding == true:
+		if is_on_floor():
+			if direction == 1 and crouching == false:
+				animate_symbol_2d.loop = true
+				animate_symbol_2d.play("wd-walkhold")
+				animate_symbol_2d.flip_h = false
+			elif direction == -1 and crouching == false:
+				animate_symbol_2d.loop = true
+				animate_symbol_2d.play("wd-walkhold")
+				animate_symbol_2d.flip_h = true
 			else:
 				animate_symbol_2d.loop = true
-				animate_symbol_2d.play("wd-idle")
-	else:
-		if hurt == true:
-			animate_symbol_2d.play("wd-hurt")
-			animate_symbol_2d.loop = true
-		elif super_jump == true:
-			animate_symbol_2d.play("wd-crouchsuperjump")
-			animate_symbol_2d.loop = false
+				animate_symbol_2d.play("wd-idlehold")
 		else:
-			animate_symbol_2d.play("wd-jump")
-			animate_symbol_2d.loop = false
+			if hurt == true:
+				animate_symbol_2d.play("wd-hurt")
+				animate_symbol_2d.loop = true
+			else:
+				animate_symbol_2d.play("wd-jumphold")
+				animate_symbol_2d.loop = false
+	else:
+		if is_on_floor():
+			if direction == 1 and crouching == false:
+				animate_symbol_2d.loop = true
+				animate_symbol_2d.play("wd-walk")
+				animate_symbol_2d.flip_h = false
+			elif direction == -1 and crouching == false:
+				animate_symbol_2d.loop = true
+				animate_symbol_2d.play("wd-walk")
+				animate_symbol_2d.flip_h = true
+			else:
+				if crouching == true:
+					if crouch_timer < 35:
+						animate_symbol_2d.play("wd-crouch")
+						animate_symbol_2d.loop = false
+					else:
+						animate_symbol_2d.play("wd-crouchcharged")
+						animate_symbol_2d.loop = true
+				else:
+					animate_symbol_2d.loop = true
+					animate_symbol_2d.play("wd-idle")
+		# Ultra spaghetti after adding holding sprites ToT
+		else:
+			if hurt == true:
+				animate_symbol_2d.play("wd-hurt")
+				animate_symbol_2d.loop = true
+			elif super_jump == true:
+				animate_symbol_2d.play("wd-crouchsuperjump")
+				animate_symbol_2d.loop = false
+			else:
+				animate_symbol_2d.play("wd-jump")
+				animate_symbol_2d.loop = false
 	move_and_slide()
-	
+		
 	if super_jump == true and frames_since_jump > 1 and is_on_floor() :
 		super_jump = false
 	
@@ -198,12 +218,15 @@ func _physics_process(_delta):
 	if iframe_timer == 0:
 		iframe_timer = 100
 	
+func throw():
+	holding = false
+	
 func pick_up(duration):
 	holding = true
 	crouching = false
 	set_physics_process(false)
 	
-	# add the animation player here!!!!!!!!!!!!!
+	animate_symbol_2d.play("wd-pickup")
 		
 	await get_tree().create_timer(duration).timeout
 		

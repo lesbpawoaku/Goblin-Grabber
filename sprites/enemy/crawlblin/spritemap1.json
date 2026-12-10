@@ -1,16 +1,18 @@
 {"ATLAS":{"SPRITES":[
-{"SPRITE":{"name":"0","x":198,"y":2,"w":204,"h":300,"rotated":true}},
-{"SPRITE":{"name":"1","x":403,"y":2,"w":159,"h":359,"rotated":true}},
-{"SPRITE":{"name":"2","x":324,"y":366,"w":62,"h":62,"rotated":false}},
-{"SPRITE":{"name":"3","x":324,"y":303,"w":69,"h":62,"rotated":false}},
-{"SPRITE":{"name":"4","x":2,"y":2,"w":195,"h":320,"rotated":true}},
-{"SPRITE":{"name":"5","x":2,"y":323,"w":321,"h":194,"rotated":false}}]},
+{"SPRITE":{"name":"0","x":295,"y":198,"w":204,"h":300,"rotated":true}},
+{"SPRITE":{"name":"1","x":2,"y":463,"w":63,"h":62,"rotated":false}},
+{"SPRITE":{"name":"2","x":500,"y":198,"w":62,"h":69,"rotated":true}},
+{"SPRITE":{"name":"3","x":295,"y":2,"w":320,"h":195,"rotated":false}},
+{"SPRITE":{"name":"4","x":616,"y":2,"w":194,"h":321,"rotated":true}},
+{"SPRITE":{"name":"5","x":500,"y":324,"w":373,"h":160,"rotated":false}},
+{"SPRITE":{"name":"6","x":2,"y":2,"w":292,"h":243,"rotated":false}},
+{"SPRITE":{"name":"7","x":2,"y":246,"w":275,"h":216,"rotated":false}}]},
 "meta":{
 "app":"Adobe Animate (Better TA Extension)",
 "version":"22.0.2.168",
 "image":"spritemap1.png",
 "format":"RGBA8888",
-"size":{"w":564,"h":519},
+"size":{"w":879,"h":527},
 "resolution":"1"
 }
 }

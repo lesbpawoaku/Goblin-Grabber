@@ -37,8 +37,8 @@ position = Vector2(2, -69)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("11_q7i8d")
 symbol_libraries = Array[ExtResource("12_p3pef")]([SubResource("Resource_fkupl")])
-symbol = &"crawlblin-walk"
-frame = 8
+symbol = &"crawlblin-spike"
+frame = 40
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -97,3 +97,8 @@ scale = Vector2(8.0403385, -4.3266873)
 [node name="SpikeHitbox" parent="." unique_id=1628247406 instance=ExtResource("10_48yyd")]
 position = Vector2(2.842171e-14, -117.99999)
 scale = Vector2(8.200339, -1.3266871)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1988242907]
+position = Vector2(-73, -73.00001)
+scale = Vector2(4.2942123, -9.353714)
+rect = Rect2(-10, -10, 55.32, 20)
