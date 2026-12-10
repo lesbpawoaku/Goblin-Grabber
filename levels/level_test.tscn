@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://chydnd2fq3spi" path="res://sprites/level/gears-tm-placeholder.webp" id="1_4w0vo"]
 [ext_resource type="Texture2D" uid="uid://c1rchdfmh1a4d" path="res://sprites/objects/a_tile.png" id="1_k0mgt"]
 [ext_resource type="PackedScene" uid="uid://e4o77ph7wovq" path="res://scenes/objects/BrickBlock.tscn" id="2_3wh16"]
+[ext_resource type="PackedScene" uid="uid://btummkkfvvhrq" path="res://scenes/enemy/gobrocket.tscn" id="4_eu8vo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eu8vo"]
 texture = ExtResource("1_4w0vo")
@@ -80,3 +81,6 @@ tile_set = SubResource("TileSet_caw66")
 
 [node name="BricksTest" parent="." unique_id=47437925 instance=ExtResource("2_3wh16")]
 position = Vector2(-526, -3)
+
+[node name="Gobrocket" parent="." unique_id=1518568391 instance=ExtResource("4_eu8vo")]
+position = Vector2(2169, -275.00003)

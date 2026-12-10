@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://btummkkfvvhrq"]
+
+[ext_resource type="Script" uid="uid://rhe0gn3y5v4u" path="res://scripts/enemy/gobrocket.gd" id="1_5wbh8"]
+[ext_resource type="Texture2D" uid="uid://cfoypqitfcca3" path="res://sprites/enemy/gobrocket/gobrocket1.webp" id="2_o2vxh"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="2_ppgt3"]
+[ext_resource type="Texture2D" uid="uid://brn5tqa04opan" path="res://sprites/enemy/gobrocket/gobrocketheld.webp" id="4_c2nry"]
+[ext_resource type="Texture2D" uid="uid://bkfcq677ltn84" path="res://sprites/enemy/gobrocket/goblinfalling.webp" id="4_iktid"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="4_oee0k"]
+[ext_resource type="Texture2D" uid="uid://baikdwyqrnvxe" path="res://sprites/enemy/gobrocket/gobrocketnogoblin.webp" id="5_6wvio"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppgt3"]
+atlas = ExtResource("2_o2vxh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o26i5"]
+atlas = ExtResource("4_c2nry")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2w6a"]
+atlas = ExtResource("5_6wvio")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ywu35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppgt3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o26i5")
+}],
+"loop": 1,
+"name": &"grabbed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2w6a")
+}],
+"loop": 1,
+"name": &"thrown",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
+size = Vector2(85, 23.5)
+
+[node name="Gobrocket" type="CharacterBody2D" unique_id=1518568391]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_5wbh8")
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("2_ppgt3")]
+position = Vector2(-64.5, -8.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1969268015]
+position = Vector2(-4, -24)
+sprite_frames = SubResource("SpriteFrames_ywu35")
+frame_progress = 0.01459028
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=7019490]
+rect = Rect2(-86, -50, 358, 60)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=707003782]
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=304222137]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_iktid")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=446059026]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=134364769]
+position = Vector2(-1, -13.25)
+shape = SubResource("RectangleShape2D_ywu35")
+one_way_collision = true
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("4_oee0k")]
+position = Vector2(1, -16.5)
+
+[connection signal="body_entered" from="DamageBox" to="." method="_on_damage_box_body_entered"]
