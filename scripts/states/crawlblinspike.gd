@@ -7,6 +7,7 @@ class_name CrawlblinSpike
 
 # Called when the node enters the scene tree for the first time.
 func Enter() -> void:
+	owner.musicEasy.emit()
 	$"../../SpikeHitbox".monitoring = true
 	if $"../../SpikeHitbox".monitoring == true:
 		print_debug("it worky")

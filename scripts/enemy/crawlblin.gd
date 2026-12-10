@@ -2,6 +2,10 @@ extends CharacterBody2D
 class_name Crawlblin
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 
+signal musicEasy
+signal musicNormal
+
+
 func _physics_process(delta: float) -> void:
 	
 	if is_in_group("Grabbable"):

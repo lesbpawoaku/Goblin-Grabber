@@ -20,7 +20,7 @@ collision_mask = 4
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=190402526]
 script = ExtResource("1_ia0tx")
 symbol_libraries = Array[ExtResource("2_fkupl")]([SubResource("Resource_d0u6y")])
-symbol = &"wizardgoblingrabbed"
+symbol = &"wizardgoblin-dead"
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="Floor Collision" type="CollisionShape2D" parent="." unique_id=1203810510]

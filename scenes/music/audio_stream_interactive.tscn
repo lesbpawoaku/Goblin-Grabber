@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://omrras7rcm4u"]
+
+[ext_resource type="Script" uid="uid://dyno1vj7ye4wl" path="res://scripts/music/audio_stream_player.gd" id="1_2xgn3"]
+[ext_resource type="AudioStream" uid="uid://d4lwwevskvpie" path="res://sounds/music/LabEasy.ogg" id="2_eh4mm"]
+[ext_resource type="AudioStream" uid="uid://d1p5ner1pwxyk" path="res://sounds/music/LabNormal.ogg" id="3_q5rwm"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_s414a"]
+clip_count = 2
+clip_0/name = &"LabEasy"
+clip_0/stream = ExtResource("2_eh4mm")
+clip_0/auto_advance = 0
+clip_1/name = &"LabNormal"
+clip_1/stream = ExtResource("3_q5rwm")
+clip_1/auto_advance = 0
+_transitions = {
+Vector2i(0, 0): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 0,
+"to_time": 0
+},
+Vector2i(0, 1): {
+"fade_beats": 1.0,
+"fade_mode": 4,
+"from_time": 0,
+"to_time": 0
+},
+Vector2i(1, 0): {
+"fade_beats": 1.0,
+"fade_mode": 4,
+"from_time": 0,
+"to_time": 0
+}
+}
+
+[node name="AudioStreamInteractive" type="Node2D" unique_id=1758428504]
+script = ExtResource("1_2xgn3")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1777473478]
+stream = SubResource("AudioStreamInteractive_s414a")
+autoplay = true

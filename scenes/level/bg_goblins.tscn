@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://7rhqwfo3c4rv"]
+
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_r64p7"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_1jhl0"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="3_0ns1h"]
+
+[sub_resource type="Resource" id="Resource_g4v7s"]
+script = ExtResource("3_0ns1h")
+folder = "res://sprites/level/BGgoblins"
+movie_clips_play = true
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[node name="Node2D" type="Node2D" unique_id=799362194]
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=296978100]
+script = ExtResource("1_r64p7")
+symbol_libraries = Array[ExtResource("2_1jhl0")]([SubResource("Resource_g4v7s")])
+symbol = &"backgroundgoblin2"
+frame = 4
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"

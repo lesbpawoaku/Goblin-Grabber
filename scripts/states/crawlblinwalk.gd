@@ -8,8 +8,11 @@ var direction = -1
 @onready var spike_timer: Timer = $"../../SpikeTimer"
 @onready var animate_symbol_2d: AnimateSymbol2D = $"../../AnimateSymbol2D"
 
+
 func Enter():
+	owner.musicEasy.emit()
 	spike_timer.start()
+	
 	$"../../SpikeHitbox".monitoring = false
 	animate_symbol_2d.play("crawlblin-walk")
 	animate_symbol_2d.loop = true
