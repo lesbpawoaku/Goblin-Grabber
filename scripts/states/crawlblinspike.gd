@@ -8,7 +8,6 @@ var spike_frames
 
 # Called when the node enters the scene tree for the first time.
 func Enter() -> void:
-	owner.musicEasy.emit()
 	spike_frames = 0
 	animate_symbol_2d.speed_scale = 1.4
 	

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://x5mgod6ttet6"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_8u2wg"]
+[ext_resource type="Script" uid="uid://782a7adcrat7" path="res://scenes/gui/crank.gd" id="1_m4fnj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u2wg"]
 animations = [{
@@ -18,6 +19,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 66.0
 offset_bottom = 65.0
+script = ExtResource("1_m4fnj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=460869620]
 sprite_frames = SubResource("SpriteFrames_8u2wg")

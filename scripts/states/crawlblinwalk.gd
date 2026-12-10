@@ -10,7 +10,6 @@ var direction = -1
 
 
 func Enter():
-	owner.musicEasy.emit()
 	spike_timer.start()
 	
 	$"../../SpikeHitbox".monitoring = false

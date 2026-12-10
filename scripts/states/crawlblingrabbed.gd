@@ -8,7 +8,6 @@ class_name CrawlblinGrabbed
 func Enter():
 	$"../../SpikeHitbox".monitoring = false
 	$"../../DamageBox".monitoring = false
-	owner.musicNormal.emit()
 	animate_symbol_2d.play("crawlblin-grabbed")
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
