@@ -23,6 +23,9 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_588ii"]
 size = Vector2(109, 74)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
+size = Vector2(29, 96)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
 z_index = 5
 platform_on_leave = 2
@@ -63,6 +66,7 @@ script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
 symbol = &"wd-walkhold"
 frame = 5
+frame = 76
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -79,4 +83,11 @@ grow_vertical = 0
 position = Vector2(22.5, -38)
 shape = SubResource("RectangleShape2D_588ii")
 
+[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KickingBox" unique_id=455205113]
+position = Vector2(112.5, -59)
+shape = SubResource("RectangleShape2D_ywu35")
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="KickingBox" to="." method="_on_kicking_box_body_entered"]

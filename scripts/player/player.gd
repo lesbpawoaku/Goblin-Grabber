@@ -16,6 +16,8 @@ const CACCEL = 10
 const BOOST = 600
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
+@onready var kicking_box = $KickingBox/CollisionShape2D
+
 
 @export var max_health = 3
 @onready var current_health : int = max_health
@@ -27,9 +29,14 @@ var last_jump_type = ""
 var doing_throw_jump = false
 var crouching = false
 var holding = false
+var kicking = false
+var can_kick  = false
 var doing_small_jump = false
 var crouch_timer = 0
+var kick_timer = false
+var frames_since_kick = 0
 var direction = 0
+var facing = 1
 var knockback : bool
 var knockback_dir : int
 var hurt : bool
@@ -42,6 +49,7 @@ func _ready():
 	add_to_group("Player")
 	heart_containers.updateHearts(current_health)
 	healthChanged.connect(heart_containers.updateHearts)
+	kicking_box.disabled = true
 
 func _physics_process(_delta):
 	if not is_on_floor():
@@ -51,13 +59,21 @@ func _physics_process(_delta):
 		else:
 			velocity.y += GRAVITY * grav_modifier
 	else:
-		# reset jump timer and gravity
 		jump_timer = false
 		doing_throw_jump = false
 		frames_since_jump = 0
 		grav_modifier = 1.0
+		# changes facing direction value
+		if direction and not kicking:
+			facing = direction
+		# changes kicking hit direction 
+		if facing == -1:
+			kicking_box.position.x = -105
+		else: 
+			kicking_box.position.x = 150
+
 		#crouching
-		if Input.is_action_pressed("Down"):
+		if Input.is_action_pressed("Down") and not holding and not kicking:
 			crouching = true
 			$CrouchCollision.disabled = false
 			$CollisionShape2D.disabled = true
@@ -66,6 +82,8 @@ func _physics_process(_delta):
 	if crouching == false:
 		$CollisionShape2D.disabled = false
 		$CrouchCollision.disabled = true
+
+
 
 
 	# jump
@@ -88,8 +106,29 @@ func _physics_process(_delta):
 			else:
 				doing_small_jump = true
 				velocity.y = SMALL_JUMP_SPEED
-# Knockback
 
+	# kicking
+	if Input.is_action_just_pressed("Kick") and can_kick and not kicking:
+		start_kick()
+		
+	if is_on_floor():
+		can_kick = true
+		
+	# kick timer
+	if kick_timer == true:
+		frames_since_kick += 1
+		if frames_since_kick == 3:
+			grav_modifier = 0.0
+			velocity.x += 800 * facing
+			velocity.y = -800
+		if frames_since_kick == 5:
+			kicking_box.disabled = false
+			grav_modifier = 1.5
+		if frames_since_kick == 16:
+			end_kick()
+
+
+# Knockback
 	if knockback == true:
 		velocity.y = -1000
 		velocity.x = 2300 * knockback_dir
@@ -117,6 +156,8 @@ func _physics_process(_delta):
 		crouch_timer += 1
 	else:
 		crouch_timer = 0
+		
+
 	# left right movement
 	direction = Input.get_axis("Left", "Right")
 	if direction:
@@ -265,3 +306,28 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
 		
 	
+func throw():
+	holding = false
+	#play za threwing any may treeon
+	
+func start_kick():
+	#play da kicking animation
+	can_kick = false
+	kicking = true
+	crouching = false
+	kick_timer = true
+	frames_since_kick = 0
+		
+	
+func end_kick():
+	grav_modifier = 1.5
+	kicking_box.disabled = true
+	velocity.x -= 350 * facing
+	kicking = false
+
+
+
+
+func _on_kicking_box_body_entered(body):
+	velocity.x = 1000 * -facing
+	velocity.y = -500
