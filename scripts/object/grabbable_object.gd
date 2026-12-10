@@ -40,6 +40,7 @@ func _input(_event: InputEvent):
 		Grabbed = true
 		
 	if Grabbed and IsPlayerParent and _event.is_action_pressed("Grab"):
+		player.throw()
 		owner.reparent(get_tree().current_scene)
 		var throw_dir = player.get_direction()
 		owner.add_to_group("Thrown")
