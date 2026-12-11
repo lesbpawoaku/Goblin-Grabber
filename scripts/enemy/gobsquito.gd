@@ -87,16 +87,18 @@ func shoot():
 	var player = get_tree().get_first_node_in_group("Player")
 	projectileNode.direction = global_position.direction_to(player.global_position + Vector2(randf_range(-400, 400), 0))
 
+func die():
+	state = "dead"
+	velocity.y = -800
+	$VisibleOnScreenEnabler2D.queue_free()
 
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("Deadly") and not is_in_group("Dead"):
 		add_to_group("Dead")
 		area.owner.add_to_group("Dead")
-		state = "dead"
-		velocity.y = -800
+		die()
 	if area.is_in_group("Explosion") and not is_in_group("Dead"):
 		area.owner.remove_from_group("Deadly")
 		remove_from_group("Deadly")
 		add_to_group("Dead")
-		state = "dead"
-		velocity.y = -800
+		die()

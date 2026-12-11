@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://wghstu12uig4"]
+
+[ext_resource type="Script" uid="uid://bh7e1hhaotwxo" path="res://scripts/object/dunking_platform.gd" id="1_2uvo0"]
+[ext_resource type="Texture2D" uid="uid://co4ewlpk6wve5" path="res://sprites/objects/platform-normal.webp" id="1_stflc"]
+[ext_resource type="Texture2D" uid="uid://blmyks0wvg6pa" path="res://sprites/objects/platform-falling.webp" id="2_sckos"]
+[ext_resource type="Texture2D" uid="uid://dvgtcxvau7rw1" path="res://sprites/objects/platform-shaking.webp" id="4_uanw1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(128, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsdg8"]
+atlas = ExtResource("2_sckos")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlal5"]
+atlas = ExtResource("1_stflc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2oep7"]
+atlas = ExtResource("4_uanw1")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_caw66"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsdg8")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_stflc")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlal5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2oep7")
+}],
+"loop": 1,
+"name": &"shaking",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
+size = Vector2(143, 21.5)
+
+[node name="DunkingPlatform" type="StaticBody2D" unique_id=2139759294]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_2uvo0")
+
+[node name="Timer" type="Timer" parent="." unique_id=517155488]
+wait_time = 0.5
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872692880]
+position = Vector2(0, -58.5)
+shape = SubResource("RectangleShape2D_caw66")
+one_way_collision = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=590458078]
+sprite_frames = SubResource("SpriteFrames_caw66")
+animation = &"normal"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=103769592]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1019750321]
+position = Vector2(-0.5, -82)
+shape = SubResource("RectangleShape2D_ywu35")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
