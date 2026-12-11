@@ -47,7 +47,7 @@ var super_jump : bool
 func _ready():
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
-	
+	$CanvasLayer2/DeathScreen.hide()
 	heart_containers.updateHearts(current_health)
 	healthChanged.connect(heart_containers.updateHearts)
 	kicking_box.disabled = true
@@ -313,8 +313,8 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		hurt = true
 		current_health -= 1
 		
-		if current_health < 0:
-			current_health = max_health
+		if current_health <= 0:
+			death()
 		
 		healthChanged.emit(current_health)
 	if invincible_time > 0.0:
@@ -353,3 +353,13 @@ func _on_animate_symbol_2d_animation_finished() -> void:
 func _on_kicking_box_body_entered(body: Node2D) -> void:
 	velocity.x = 1000 * -facing
 	velocity.y = -500
+
+
+func death():
+	get_tree().create_timer(2.5).timeout.connect(get_tree().reload_current_scene)
+	global_position = Vector2(-50000, 50000)
+	$CanvasLayer2/DeathScreen.visible = true
+	for audio in get_tree().get_nodes_in_group("Audio"):
+		audio.volume_linear = 0.0
+	$DeathSFX.play()
+	

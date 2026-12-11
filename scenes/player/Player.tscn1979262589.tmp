@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://cqsgjfaw2ikuw" path="res://scripts/player/player.gd" id="1_tpg5x"]
+[ext_resource type="Script" uid="uid://bjme5jryvexy6" path="res://scripts/player/hitbox.gd" id="3_npwbq"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="5_c3xxp"]
+[ext_resource type="Script" uid="uid://buttrhvmhokt8" path="res://scripts/player/player_debug.gd" id="5_tpg5x"]
+[ext_resource type="PackedScene" uid="uid://7h3kun4ix167" path="res://scenes/gui/heart_containers.tscn" id="6_c3xxp"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="6_npwbq"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="7_v42im"]
+[ext_resource type="Texture2D" uid="uid://ds76wxwubwxp3" path="res://sprites/player/gameover.png" id="8_v42im"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(109, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(109, 136)
+
+[sub_resource type="Resource" id="Resource_g4v7s"]
+script = ExtResource("7_v42im")
+folder = "res://sprites/player"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_588ii"]
+size = Vector2(109, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
+size = Vector2(29, 96)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
+z_index = 5
+platform_on_leave = 2
+script = ExtResource("1_tpg5x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785997520]
+position = Vector2(22.5, -68.5)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="Debug" type="Control" parent="." unique_id=1709175980]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_tpg5x")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Debug" unique_id=105311264]
+
+[node name="Label" type="Label" parent="Debug/CanvasLayer" unique_id=580113722]
+offset_left = 67.0
+offset_top = 71.0
+offset_right = 107.0
+offset_bottom = 94.0
+text = "Test
+"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=19811705]
+script = ExtResource("3_npwbq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=594576979]
+position = Vector2(22.5, -68)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=726192619]
+position = Vector2(22.635, -88.385)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("5_c3xxp")
+symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
+symbol = &"wd-jump"
+frame = 2
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=529884919]
+
+[node name="HeartContainers" parent="CanvasLayer2" unique_id=1284596062 instance=ExtResource("6_c3xxp")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="DeathScreen" type="Sprite2D" parent="CanvasLayer2" unique_id=1312827332]
+position = Vector2(961, 442)
+texture = ExtResource("8_v42im")
+
+[node name="CrouchCollision" type="CollisionShape2D" parent="." unique_id=1389871094]
+position = Vector2(22.5, -38)
+shape = SubResource("RectangleShape2D_588ii")
+
+[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231 groups=["Ignorable"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KickingBox" unique_id=455205113]
+position = Vector2(112.5, -59)
+shape = SubResource("RectangleShape2D_ywu35")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="animation_finished" from="AnimateSymbol2D" to="." method="_on_animate_symbol_2d_animation_finished"]
+[connection signal="body_entered" from="KickingBox" to="." method="_on_kicking_box_body_entered"]

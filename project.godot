@@ -29,6 +29,7 @@ enabled=PackedStringArray("res://addons/gdanimate/plugin.cfg")
 [global_group]
 
 Ignorable=""
+Audio="all audio player nodes"
 
 [input]
 

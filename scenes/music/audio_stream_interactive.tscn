@@ -36,6 +36,6 @@ Vector2i(1, 0): {
 [node name="AudioStreamInteractive" type="Node2D" unique_id=1758428504]
 script = ExtResource("1_2xgn3")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1777473478]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1777473478 groups=["Audio"]]
 stream = SubResource("AudioStreamInteractive_s414a")
 autoplay = true
