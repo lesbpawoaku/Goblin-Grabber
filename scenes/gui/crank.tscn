@@ -25,9 +25,9 @@ script = ExtResource("1_m4fnj")
 sprite_frames = SubResource("SpriteFrames_8u2wg")
 
 [node name="Label" type="Label" parent="AnimatedSprite2D" unique_id=1230918419]
-offset_left = -78.0
+offset_left = -79.0
 offset_top = -41.0
-offset_right = 77.0
+offset_right = 76.0
 offset_bottom = 47.0
 theme_override_font_sizes/font_size = 64
 text = "1"

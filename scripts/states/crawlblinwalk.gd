@@ -35,6 +35,6 @@ func Physics_Update(_delta: float):
 		if spike_timer.is_stopped(): 
 			Transitioned.emit(self, "crawlblinspike")
 		else:
-			owner.position.x += (5 * direction)	
+			owner.position.x += (5 * direction)
 	else:
 		Transitioned.emit(self, "crawlblingrabbed")

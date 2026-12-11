@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dgxsadsvsugui"]
+
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_hn58m"]
+[ext_resource type="Script" uid="uid://dl8p6xhixoi8l" path="res://scenes/enemy/wizardprojectile.gd" id="1_v1u8o"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_v1u8o"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="3_igesl"]
+
+[sub_resource type="Resource" id="Resource_xcoh0"]
+script = ExtResource("3_igesl")
+folder = "res://sprites/projectile"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7fons"]
+radius = 86.023254
+
+[node name="WizardProjectile" type="Area2D" unique_id=871848491]
+script = ExtResource("1_v1u8o")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2032076718]
+script = ExtResource("1_hn58m")
+symbol_libraries = Array[ExtResource("2_v1u8o")]([SubResource("Resource_xcoh0")])
+symbol = &"projectile"
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=452832822]
+shape = SubResource("CircleShape2D_7fons")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

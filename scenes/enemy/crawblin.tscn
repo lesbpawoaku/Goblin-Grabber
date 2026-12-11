@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bdbx3uxsa3ws1" path="res://scripts/states/crawlblindead.gd" id="9_xf5db"]
 [ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="10_48yyd"]
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="11_q7i8d"]
+[ext_resource type="PackedScene" uid="uid://cxskeewlxc2qf" path="res://scenes/objects/enemy_detection.tscn" id="12_h6elm"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="12_p3pef"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="13_fkbww"]
 
@@ -24,10 +25,8 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(157, 83)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(218, 186)
-
 [node name="Crawlblin" type="CharacterBody2D" unique_id=484983934]
+y_sort_enabled = true
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_m1brm")
@@ -111,11 +110,7 @@ position = Vector2(-73, -17.00003)
 scale = Vector2(4.2942123, -9.353714)
 rect = Rect2(-10, -8.552755, 55.32, 18.552755)
 
-[node name="EnemyDetection" type="Area2D" parent="." unique_id=1384437557 groups=["Deadly"]]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection" unique_id=133493131]
-position = Vector2(-3, -8)
-shape = SubResource("RectangleShape2D_yf5fn")
+[node name="EnemyDetection" parent="." unique_id=582677321 instance=ExtResource("12_h6elm")]
 
 [connection signal="area_entered" from="EnemyDetection" to="." method="_on_enemy_detection_area_entered"]
 [connection signal="body_entered" from="EnemyDetection" to="." method="_on_enemy_detection_body_entered"]

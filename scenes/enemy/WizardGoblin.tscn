@@ -4,9 +4,17 @@
 [ext_resource type="Script" uid="uid://bwso8lof4hmee" path="res://scripts/enemy/wizard_goblin.gd" id="1_ymwsh"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_ymwsh"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="3_6cqpo"]
+[ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="5_6cqpo"]
+[ext_resource type="Script" uid="uid://0wt1f46g0itu" path="res://scripts/states/wizardgoblingrabbed.gd" id="6_yutkl"]
+[ext_resource type="Script" uid="uid://ch476g5mbcvq1" path="res://scripts/states/wizardgoblinidle.gd" id="7_r5ddy"]
+[ext_resource type="Script" uid="uid://7poi3vlgm7pc" path="res://scripts/states/wizardgoblinshoot.gd" id="8_idxou"]
+[ext_resource type="Script" uid="uid://cy0lyd35luebs" path="res://scripts/states/wizardgoblindead.gd" id="9_r5ddy"]
+[ext_resource type="PackedScene" uid="uid://cxskeewlxc2qf" path="res://scenes/objects/enemy_detection.tscn" id="10_idxou"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="11_1ktnj"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="12_rrvnm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(196, 31)
+size = Vector2(133, 21)
 
 [sub_resource type="Resource" id="Resource_g4v7s"]
 script = ExtResource("3_6cqpo")
@@ -14,24 +22,88 @@ folder = "res://sprites/enemy/wizardgoblin"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
-[node name="WizardGoblin" type="StaticBody2D" unique_id=1290639119]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(160, 11)
+
+[sub_resource type="GDScript" id="GDScript_rrvnm"]
+
+[node name="WizardGoblin" type="CharacterBody2D" unique_id=471430738 groups=["Deadly"]]
+z_as_relative = false
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_ymwsh")
 
 [node name="Floor Collision" type="CollisionShape2D" parent="." unique_id=1203810510]
-position = Vector2(47, 180.5)
+position = Vector2(15.5, 58.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1659049411]
-
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1830644819]
-position = Vector2(-143, -250.00003)
+position = Vector2(-143, -265.00003)
 scale = Vector2(1.3094833, 0.79999936)
-rect = Rect2(-21.38247, -10, 267.28098, 600)
+rect = Rect2(50.40155, 156.2501, 123.71292, 267.49976)
 
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=1464946927]
+position = Vector2(0, -35)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_xksmv")
 symbol_libraries = Array[ExtResource("2_ymwsh")]([SubResource("Resource_g4v7s")])
-symbol = &"wizardgoblin-idle"
+symbol = &"wizardgoblin-shoot"
+frame = 1
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1659049411 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_6cqpo")
+initial_state = NodePath("WizardGoblinIdle")
+
+[node name="WizardGoblinGrabbed" type="Node" parent="StateMachine" unique_id=323272846 node_paths=PackedStringArray("Entity")]
+script = ExtResource("6_yutkl")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://0wt1f46g0itu"
+
+[node name="WizardGoblinIdle" type="Node" parent="StateMachine" unique_id=894784240 node_paths=PackedStringArray("Entity")]
+script = ExtResource("7_r5ddy")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://ch476g5mbcvq1"
+
+[node name="WizardGoblinShoot" type="Node" parent="StateMachine" unique_id=2121215970 node_paths=PackedStringArray("Entity")]
+script = ExtResource("8_idxou")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://7poi3vlgm7pc"
+
+[node name="WizardGoblinDead" type="Node" parent="StateMachine" unique_id=608613932 node_paths=PackedStringArray("Entity")]
+script = ExtResource("9_r5ddy")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://cy0lyd35luebs"
+
+[node name="EnemyDetection" parent="." unique_id=582677321 instance=ExtResource("10_idxou")]
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("11_1ktnj")]
+position = Vector2(2, -20.000002)
+scale = Vector2(7.959999, 8.360002)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1643287153]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=798414120]
+position = Vector2(2, -109)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("12_rrvnm")]
+position = Vector2(0, -106)
+scale = Vector2(1.9787887, 1)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1717133776]
+target_position = Vector2(-236, 1)
+script = SubResource("GDScript_rrvnm")
+
+[node name="RotationNode" type="Node2D" parent="." unique_id=1088306320]
+
+[node name="Marker2D" type="Marker2D" parent="RotationNode" unique_id=1973652326]
+position = Vector2(-74, -14)
+
+[node name="Projectile timer" type="Timer" parent="." unique_id=375627921]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="animation_finished" from="AnimateSymbol2D" to="StateMachine/WizardGoblinShoot" method="_on_animate_symbol_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimateSymbol2D" to="StateMachine/WizardGoblinShoot" method="_on_animate_symbol_2d_frame_changed"]
+[connection signal="area_entered" from="EnemyDetection" to="." method="_on_enemy_detection_area_entered"]
