@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2py68sy1ieay" path="res://scenes/enemy/WizardGoblin.tscn" id="5_l53as"]
 [ext_resource type="PackedScene" uid="uid://debu67e4wvil0" path="res://scenes/objects/breakable_blocks.tscn" id="6_3sk1a"]
 [ext_resource type="PackedScene" uid="uid://btummkkfvvhrq" path="res://scenes/enemy/gobrocket.tscn" id="6_5ot28"]
+[ext_resource type="PackedScene" uid="uid://dsxwcjurw2mj5" path="res://scenes/enemy/mushroom.tscn" id="6_aerfg"]
 [ext_resource type="PackedScene" uid="uid://d3neifcmwb7jn" path="res://scenes/objects/player_elevator.tscn" id="6_btoec"]
 [ext_resource type="PackedScene" uid="uid://omrras7rcm4u" path="res://scenes/music/audio_stream_interactive.tscn" id="6_l53as"]
 [ext_resource type="PackedScene" uid="uid://dvw2ucm3e8jx2" path="res://scenes/level/time_scaling.tscn" id="8_l53as"]
@@ -77,6 +78,7 @@ texture_region_size = Vector2i(128, 128)
 resource_name = "Enemies"
 scenes/1/scene = ExtResource("5_gwceb")
 scenes/2/scene = ExtResource("5_l53as")
+scenes/3/scene = ExtResource("6_aerfg")
 scenes/5/scene = ExtResource("6_5ot28")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_l53as"]

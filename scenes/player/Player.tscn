@@ -82,7 +82,7 @@ grow_vertical = 0
 position = Vector2(22.5, -38)
 shape = SubResource("RectangleShape2D_588ii")
 
-[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231]
+[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231 groups=["Ignorable"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KickingBox" unique_id=455205113]
 position = Vector2(112.5, -59)

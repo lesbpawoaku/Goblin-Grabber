@@ -3,12 +3,12 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-var direction = 0
+var direction = -1
 var explo_timer = 0
 var explo_time = 200
 var explosion = preload("res://scenes/objects/explosion.tscn").instantiate()
-var exploded = false
 var just_grabbed = false
+var just_thrown = false
 
 @onready var animation = $AnimatedSprite2D
 
@@ -22,27 +22,31 @@ func _physics_process(_delta):
 	explo_timer += 1
 	if explo_timer > explo_time:
 		explode()
-		pass
-	if direction == 1:
-		animation.flip_h = true
-		$Area2D.position.x = 60
-	else:
+	if direction == -1:
 		animation.flip_h = false
 		$Area2D.position.x = -60
+	elif direction == 1:
+		animation.flip_h = true
+		$Area2D.position.x = 60
 		
 	if is_in_group("Thrown"):
+		if not just_thrown:
+			velocity.x = 100 * direction
+			explo_timer = 0
+			just_thrown = true
 		if explo_timer == 20:
 			$Area2D/CollisionShape2D.disabled = false
 		if str(animation.animation) != "thrownticking":
 			animation.play("thrown")
 		velocity.y = 0
-		if abs(velocity.x) > 600: velocity.x += 2 * direction
+		if abs(velocity.x) > 600: velocity.x += 15 * direction
+		
 	
 	
 	
 	if not is_in_group("Grabbed"):
 		if velocity.x < 600:
-			velocity.x -= 15
+			velocity.x += 15 * direction
 			velocity.y = 0
 		move_and_slide()
 	else:
@@ -64,13 +68,13 @@ func _physics_process(_delta):
 
 		
 func explode():
-	if not exploded:
-		add_child(explosion)
-		get_node("Explosion").scale = Vector2(0.5, 0.5)
-		get_node("Explosion").reparent(get_tree().current_scene)
-		exploded = true
-		queue_free()
+	add_child(explosion)
+	get_node("Explosion").scale = Vector2(0.5, 0.5)
+	get_node("Explosion").reparent(get_tree().current_scene)
+	if get_parent().is_in_group("Player"):
+		get_parent().holding = false
+	queue_free()
 
 func _on_area_2d_area_entered(area):
-	if area.get_child(0).disabled != true:
+	if not area.is_in_group("Ignorable"):
 		call_deferred("explode")
