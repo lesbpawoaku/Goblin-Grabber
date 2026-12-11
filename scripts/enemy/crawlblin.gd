@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and is_in_group("Thrown"):
 		velocity += get_gravity() * delta
 		move_and_slide()
-	
+		
 #chatgbt how do i codce
 
 

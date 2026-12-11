@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dwha3ke4d5h65"]
+
+[ext_resource type="Script" uid="uid://du2mmd8flur0w" path="res://scripts/enemy/gobsquito.gd" id="1_apfcs"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gjt7m"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="3_wr0b8"]
+[ext_resource type="Script" uid="uid://i3jkfht3tex" path="res://scripts/states/state_machine.gd" id="4_knf5x"]
+[ext_resource type="Script" uid="uid://ctr4okyshj5af" path="res://scripts/states/state.gd" id="5_fhksl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(133, 20)
+
+[node name="Gobsquito" type="CharacterBody2D" unique_id=631314654]
+script = ExtResource("1_apfcs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=46825713]
+texture = ExtResource("2_gjt7m")
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("3_wr0b8")]
+position = Vector2(2.9999995, -1)
+scale = Vector2(4, 4)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=777726585]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=966467185]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="StateMachine" type="Node" parent="." unique_id=431768133]
+script = ExtResource("4_knf5x")
+
+[node name="State" type="Node" parent="StateMachine" unique_id=176006084]
+script = ExtResource("5_fhksl")
+metadata/_custom_type_script = "uid://ctr4okyshj5af"
