@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
+@onready var animate_symbol_2d: AnimateSymbol2D = $"../../RotationNode/AnimateSymbol2D"
 @export var Entity : CharacterBody2D 
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 # Called when the node enters the scene tree for the first time.
@@ -11,7 +11,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if is_in_group("Grabbable"):
-		velocity.y += 75
+		velocity.y += 10
 		move_and_slide()
 	if is_on_floor():
 		velocity = Vector2(0,0)

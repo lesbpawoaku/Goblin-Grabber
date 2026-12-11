@@ -2,11 +2,11 @@ extends State
 class_name WizardGoblinGrabbed
 
 @export var Entity : CharacterBody2D
-@onready var animate_symbol_2d: AnimateSymbol2D = $"../../AnimateSymbol2D"
+@onready var animate_symbol_2d: AnimateSymbol2D = $"../../RotationNode/AnimateSymbol2D"
 @onready var damage_box: Area2D = $"../../DamageBox"
-
 # Called when the node enters the scene tree for the first time.
 func Enter():
+	$"../../CharacterBody2D/CollisionShape2D".disabled = true
 	animate_symbol_2d.play("wizardgoblin-grabbed")
 	animate_symbol_2d.loop = true
 	damage_box.monitoring = false
