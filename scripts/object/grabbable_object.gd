@@ -35,6 +35,7 @@ func _input(_event: InputEvent):
 	# When object ge
 	if Grabbable and _event.is_action_pressed("Grab") and owner.is_in_group("Grabbable"):
 		_pickup_animation()
+		owner.velocity = Vector2(0,0)
 		owner.remove_from_group("Grabbable")
 		owner.add_to_group("Grabbed")
 		rotation_tween = create_tween().set_loops()
@@ -54,7 +55,7 @@ func _input(_event: InputEvent):
 		#rotation_tween.tween_property(owner, "rotation", deg_to_rad(80), 0.8)
 		#rotation_tween.tween_property(owner, "rotation", deg_to_rad(90), 0.8)
 		owner.reparent(get_tree().current_scene)
-		var throw_dir = player.get_direction()
+		var throw_dir = player.get_facing()
 		owner.add_to_group("Thrown")
 		owner.remove_from_group("Grabbed")
 		Grabbed = false

@@ -15,4 +15,4 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		move_and_slide()
 	
-#chatgbt how do i codce
+#chatlgbt how do i codce

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dsxwcjurw2mj5"]
+
+[ext_resource type="Script" uid="uid://dwgsf6chwcpg6" path="res://scripts/enemy/mushroom.gd" id="1_jg55k"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="2_4gvq0"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="3_5rjv2"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_uxf4e"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="5_malq0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
+size = Vector2(70, 41.25)
+
+[sub_resource type="Resource" id="Resource_caw66"]
+script = ExtResource("4_uxf4e")
+folder = "res://sprites/enemy/mushrooms"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
+size = Vector2(876.5, 1276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2atm"]
+size = Vector2(111, 78)
+
+[node name="Mushroom" type="CharacterBody2D" unique_id=223088926]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_jg55k")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1122920869]
+position = Vector2(1, 11.625)
+shape = SubResource("RectangleShape2D_ywu35")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=622882622]
+position = Vector2(8, -43)
+scale = Vector2(0.675, 0.675)
+script = ExtResource("2_4gvq0")
+symbol_libraries = Array[ExtResource("3_5rjv2")]([SubResource("Resource_caw66")])
+symbol = &"mushroomjump"
+frame = 15
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="MushAreaLeft" type="Area2D" parent="." unique_id=1784062405 groups=["Ignorable"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MushAreaLeft" unique_id=1790678094]
+position = Vector2(-517, -514)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="MushAreaRight" type="Area2D" parent="." unique_id=775076276 groups=["Ignorable"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MushAreaRight" unique_id=569899475]
+position = Vector2(568, -512)
+shape = SubResource("RectangleShape2D_caw66")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1398583791]
+position = Vector2(2, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1696819681]
+position = Vector2(6.5, -41)
+shape = SubResource("RectangleShape2D_u2atm")
+one_way_collision = true
+
+[node name="RayLeft" type="RayCast2D" parent="." unique_id=1976771047]
+position = Vector2(-32, 2)
+target_position = Vector2(-26, 0)
+collision_mask = 4
+
+[node name="RayRight" type="RayCast2D" parent="." unique_id=947454599]
+position = Vector2(34, 2)
+target_position = Vector2(22, 0)
+collision_mask = 4
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1703678555]
+rect = Rect2(-71, -121, 156, 166)
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("5_malq0")]
+position = Vector2(7, -97)
+
+[connection signal="body_entered" from="MushAreaLeft" to="." method="_on_area_2d_left_body_entered"]
+[connection signal="body_entered" from="MushAreaRight" to="." method="_on_area_2d_right_body_entered"]

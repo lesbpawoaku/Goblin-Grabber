@@ -47,6 +47,7 @@ var super_jump : bool
 func _ready():
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
+	
 	heart_containers.updateHearts(current_health)
 	healthChanged.connect(heart_containers.updateHearts)
 	kicking_box.disabled = true
@@ -64,7 +65,7 @@ func _physics_process(_delta):
 		frames_since_jump = 0
 		grav_modifier = 1.0
 		# changes facing direction value
-		if direction and not kicking:
+		if direction and not kicking and not crouching:
 			facing = direction
 		# changes kicking hit direction 
 		if facing == -1:
@@ -273,9 +274,8 @@ func pick_up(duration):
 		
 	set_physics_process(true)
 		
-func get_direction():
-	if animate_symbol_2d.flip_h == true: return -1
-	else: return 1
+func get_facing():
+	return facing
 	
 func throw_jump():
 	doing_throw_jump = true
@@ -284,11 +284,12 @@ func throw_jump():
 	grav_modifier = 0.0
 	velocity.y = -900
 	velocity.x += BOOST * direction
+	facing = direction
 
 # Damage
 func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 	if can_take_damage == true:
-		knockback_dir = -get_direction()
+		knockback_dir = -get_facing()
 		knockback = true
 		hurt = true
 		current_health -= 1
@@ -305,7 +306,10 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 0, invincible_time/4.0)
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
 		
-	
+func heal():
+	if current_health > max_health:
+		current_health += 1
+		healthChanged.emit(current_health)
 	
 func start_kick():
 	#play da kicking animation
