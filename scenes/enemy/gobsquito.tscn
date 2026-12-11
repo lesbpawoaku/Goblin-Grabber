@@ -18,7 +18,6 @@ texture = ExtResource("2_gjt7m")
 [node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("3_wr0b8")]
 position = Vector2(2.9999995, -1)
 scale = Vector2(2.87, 2.87)
-collision_layer = 5
 
 [node name="Area2D" type="Area2D" parent="." unique_id=777726585 groups=["Deadly"]]
 

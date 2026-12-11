@@ -9,6 +9,7 @@ var explo_time = 200
 var explosion = preload("res://scenes/objects/explosion.tscn").instantiate()
 var just_grabbed = false
 var just_thrown = false
+var exploded = false
 
 @onready var animation = $AnimatedSprite2D
 
@@ -16,9 +17,13 @@ var just_thrown = false
 func _ready():
 	$GobrocketFall.freeze = true
 	$GobrocketFall/Sprite2D.hide() 
+	$CanvasLayer/DangerWarning.modulate.a = 0.5
+	$CanvasLayer/DangerWarning.position.y -= position.y * 0.6
+	
 	
 	
 func _physics_process(_delta):
+	
 	explo_timer += 1
 	if explo_timer > explo_time:
 		explode()
@@ -68,13 +73,19 @@ func _physics_process(_delta):
 
 		
 func explode():
-	add_child(explosion)
-	get_node("Explosion").scale = Vector2(0.5, 0.5)
-	get_node("Explosion").reparent(get_tree().current_scene)
-	if get_parent().is_in_group("Player"):
-		get_parent().holding = false
-	queue_free()
+	if not exploded:
+		exploded = true
+		add_child(explosion)
+		get_node("Explosion").scale = Vector2(0.5, 0.5)
+		get_node("Explosion").reparent(get_tree().current_scene)
+		if get_parent().is_in_group("Player"):
+			get_parent().holding = false
+		queue_free()
 
 func _on_area_2d_area_entered(area):
-	if not area.is_in_group("Ignorable"):
+	if not area.is_in_group("Ignorable") and not area.is_in_group("Explosion"):
 		call_deferred("explode")
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered():
+	$CanvasLayer/DangerWarning.hide()
