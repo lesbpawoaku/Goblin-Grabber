@@ -21,6 +21,7 @@ script = ExtResource("1_v1u8o")
 script = ExtResource("1_hn58m")
 symbol_libraries = Array[ExtResource("2_v1u8o")]([SubResource("Resource_xcoh0")])
 symbol = &"projectile"
+frame = 1
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
