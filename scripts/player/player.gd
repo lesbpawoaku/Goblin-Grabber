@@ -196,6 +196,8 @@ func _physics_process(_delta):
 		if is_on_floor(): velocity.x += 10
 		else: velocity.x += 6
 		
+	move_and_slide()
+	
 	# Animation code held together by duct tape
 	if holding == true:
 		if is_on_floor():
@@ -235,6 +237,12 @@ func _physics_process(_delta):
 					else:
 						animate_symbol_2d.play("wd-crouchcharged")
 						animate_symbol_2d.loop = true
+				elif Input.is_action_just_pressed("Kick"):
+					animate_symbol_2d.play("wd-kick")
+					animate_symbol_2d.loop = false
+					if animate_symbol_2d.animation_finished:
+						animate_symbol_2d.play("wd-idle")
+						animate_symbol_2d.loop = false
 				else:
 					animate_symbol_2d.loop = true
 					animate_symbol_2d.play("wd-idle")
@@ -246,10 +254,21 @@ func _physics_process(_delta):
 			elif super_jump == true:
 				animate_symbol_2d.play("wd-crouchsuperjump")
 				animate_symbol_2d.loop = false
-			else:
+			elif Input.is_action_just_pressed("Kick"):
+				animate_symbol_2d.play("wd-kick")
+				animate_symbol_2d.loop = false
+				if animate_symbol_2d.animation_finished:
+					animate_symbol_2d.play("wd-jump")
+					animate_symbol_2d.loop = false
+			elif Input.is_action_just_pressed("Jump"):
 				animate_symbol_2d.play("wd-jump")
 				animate_symbol_2d.loop = false
-	move_and_slide()
+				
+	if kicking == true:
+		animate_symbol_2d.loop = false
+		animate_symbol_2d.play("wd-kick")
+	
+
 		
 	if super_jump == true and frames_since_jump > 1 and is_on_floor() :
 		super_jump = false
@@ -307,7 +326,7 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
 		
 func heal():
-	if current_health > max_health:
+	if current_health < max_health:
 		current_health += 1
 		healthChanged.emit(current_health)
 	
@@ -327,6 +346,10 @@ func end_kick():
 	kicking = false
 
 
-func _on_kicking_box_body_entered(body):
+func _on_animate_symbol_2d_animation_finished() -> void:
+	kicking = false
+
+
+func _on_kicking_box_body_entered(body: Node2D) -> void:
 	velocity.x = 1000 * -facing
 	velocity.y = -500

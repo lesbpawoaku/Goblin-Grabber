@@ -36,7 +36,8 @@ scale = Vector2(0.675, 0.675)
 script = ExtResource("2_4gvq0")
 symbol_libraries = Array[ExtResource("3_5rjv2")]([SubResource("Resource_caw66")])
 symbol = &"mushroomjump"
-frame = 15
+frame = 9
+playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 

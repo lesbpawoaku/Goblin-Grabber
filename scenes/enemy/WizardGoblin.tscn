@@ -41,7 +41,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1830644819]
 position = Vector2(-143, -265.00003)
 scale = Vector2(1.3094833, 0.79999936)
-rect = Rect2(50.40155, 156.2501, 123.71292, 267.49976)
+rect = Rect2(31.310059, 156.2501, 161.8959, 270.00024)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1659049411 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_6cqpo")
