@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://blpygymvix0t4"]
+
+[ext_resource type="Script" uid="uid://bx4ugebr8qfu4" path="res://scripts/object/enemy_spawner.gd" id="1_ny7t4"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_pdxa4"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1033607187]
+script = ExtResource("1_ny7t4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=765859014]
+position = Vector2(94, -159)
+scale = Vector2(2.5859375, 3.5937498)
+texture = ExtResource("2_pdxa4")
+
+[node name="Timer" type="Timer" parent="." unique_id=386961552]
+wait_time = 3.0
+autostart = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=564618192]
+position = Vector2(-845, 49)
+rect = Rect2(-164, -594, 595, 604)
+
+[node name="MarkerMiddle" type="Marker2D" parent="." unique_id=1863368847]
+position = Vector2(164, -53)
+
+[node name="MarkerLeft" type="Marker2D" parent="." unique_id=1452327138]
+position = Vector2(32, -188)
+
+[node name="MarkerRight" type="Marker2D" parent="." unique_id=719805115]
+position = Vector2(285, -188)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
