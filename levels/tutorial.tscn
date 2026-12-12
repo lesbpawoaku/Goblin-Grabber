@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://qu6erageywoq" path="res://sounds/music/LabTutorialCooler.ogg" id="7_gdrka"]
 [ext_resource type="Script" uid="uid://b6lseoc4xrj43" path="res://levels/TutorialMusic.gd" id="8_gdrka"]
 [ext_resource type="PackedScene" uid="uid://b3aconhjxc7wn" path="res://scenes/objects/treasure1.tscn" id="9_vvqp3"]
+[ext_resource type="PackedScene" uid="uid://cuoaur7tb5sgb" path="res://scenes/objects/crate.tscn" id="10_bp3yb"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_0fvvq"]
 clip_count = 2
@@ -83,6 +84,9 @@ script = ExtResource("8_gdrka")
 
 [node name="Teasure1" parent="." unique_id=2129444812 instance=ExtResource("9_vvqp3")]
 position = Vector2(5212, 1628)
+
+[node name="Crate" parent="." unique_id=1133117074 instance=ExtResource("10_bp3yb")]
+position = Vector2(5767, 1449)
 
 [connection signal="NormalMusic" from="TimeScaling" to="AudioStreamPlayer" method="_on_time_scaling_normal_music"]
 [connection signal="newScale" from="TimeScaling" to="CanvasLayer/CrankControl/VBoxContainer/Crank" method="_on_time_scaling_new_scale"]
