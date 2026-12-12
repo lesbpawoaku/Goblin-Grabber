@@ -19,7 +19,7 @@ func fade() -> void:
 	tween.tween_property(splash_screen, "modulate:a", 0, fade_out_time)
 	tween.tween_interval(load_time)
 	await tween.finished
-	get_tree().change_scene_to_file("res://menu/menu.tscn")
+	get_tree().change_scene_to_file("res://menu/main_menu.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(129, 109)
 
-[node name="Gobsquito" type="CharacterBody2D" unique_id=631314654]
+[node name="Gobsquito" type="CharacterBody2D" unique_id=631314654 groups=["Enemy"]]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_apfcs")

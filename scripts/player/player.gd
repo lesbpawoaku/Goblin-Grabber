@@ -30,7 +30,8 @@ var doing_throw_jump = false
 var crouching = false
 var holding = false
 var kicking = false
-var can_kick  = false
+var can_kick = false
+var can_fly = false
 var doing_small_jump = false
 var crouch_timer = 0
 var kick_timer = false
@@ -43,6 +44,8 @@ var hurt : bool
 var iframe_timer : int = 100
 var can_take_damage: bool = true
 var super_jump : bool 
+
+# NO PLAYER STATE MACHINE FUCK IT 
 
 func _ready():
 	heart_containers.setMaxHearts(max_health)
@@ -64,6 +67,7 @@ func _physics_process(_delta):
 		doing_throw_jump = false
 		frames_since_jump = 0
 		grav_modifier = 1.0
+		can_fly = true
 		# changes facing direction value
 		if direction and not kicking and not crouching:
 			facing = direction
@@ -109,7 +113,7 @@ func _physics_process(_delta):
 				velocity.y = SMALL_JUMP_SPEED
 
 	# kicking
-	if Input.is_action_just_pressed("Kick") and can_kick and not kicking:
+	if Input.is_action_just_pressed("Kick") and can_kick and not kicking and not is_on_floor():
 		start_kick()
 		
 	if is_on_floor():
@@ -350,7 +354,7 @@ func _on_animate_symbol_2d_animation_finished() -> void:
 	kicking = false
 
 
-func _on_kicking_box_body_entered(body: Node2D) -> void:
+func _on_kicking_box_body_entered(_body: Node2D) -> void:
 	velocity.x = 1000 * -facing
 	velocity.y = -500
 

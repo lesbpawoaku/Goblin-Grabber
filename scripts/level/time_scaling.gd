@@ -1,16 +1,22 @@
 extends Node2D
-var time_scale = 1
-var update_time : int
+@export var timer_toggle : bool
+@export var scale_speed : float
+var current_time : int = 1
+var update_time : int = 1
 signal NormalMusic
 
 signal newScale(time : int)
+func _ready() -> void:
+	$Timer.wait_time = scale_speed
+	if timer_toggle == true:
+		$Timer.start()
+
 
 func _on_timer_timeout() -> void:
-	if time_scale < 11:
-		time_scale += 1
-		update_time = time_scale
+	if update_time < 11:
+		update_time += current_time
 		newScale.emit(update_time)
 	
-	if time_scale == 4:
+	if update_time == 10:
 		NormalMusic.emit()
 		
