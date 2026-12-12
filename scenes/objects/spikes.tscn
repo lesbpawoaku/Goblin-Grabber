@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bllr1lxmvhexq"]
+
+[ext_resource type="Texture2D" uid="uid://ddvlu7agciee4" path="res://sprites/objects/spikes.webp" id="1_tkv1w"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="2_y7a2x"]
+
+[node name="Spikes" type="Node2D" unique_id=478324613]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=975938318]
+texture = ExtResource("1_tkv1w")
+
+[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("2_y7a2x")]
+position = Vector2(-1, 54)
+scale = Vector2(5.5999994, 1)
