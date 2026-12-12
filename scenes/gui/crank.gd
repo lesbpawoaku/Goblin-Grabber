@@ -1,6 +1,6 @@
 extends Control
 
-@onready var label: Label = $AnimatedSprite2D/Label
+@onready var label: RichTextLabel = $AnimatedSprite2D/Label
 
 var new_time
 
@@ -19,7 +19,4 @@ func _process(delta: float) -> void:
 
 func _on_time_scaling_new_scale(time: int) -> void:
 	tween_created = true
-	#new_time = time
-	#shake += 0.2
-	#tween = create_tween().set_loops()
 	label.text = str(time)

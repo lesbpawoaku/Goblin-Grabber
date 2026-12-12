@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c5o8elpp08ech"]
+
+[node name="Button" type="Button" unique_id=473195046]
+custom_minimum_size = Vector2(600, 200)
+text = "Start Game"

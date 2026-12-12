@@ -80,7 +80,7 @@ func explode():
 	if not exploded:
 		exploded = true
 		add_child(explosion)
-		get_node("Explosion").scale = Vector2(0.5, 0.5)
+		#get_node("Explosion").scale = Vector2(0.5, 0.5)
 		get_node("Explosion").reparent(get_tree().current_scene)
 		if get_parent().is_in_group("Player"):
 			get_parent().holding = false

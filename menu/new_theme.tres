@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3 uid="uid://deuvtachk3fur"]
+
+[ext_resource type="FontFile" uid="uid://cjchk7pmts4ys" path="res://menu/Fiction Pixel v5.ttf" id="1_723pw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqkq4"]
+bg_color = Color(0.3229519, 0.7053958, 1.92523e-07, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q4xp"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klma7"]
+bg_color = Color(0.30654976, 0.9283171, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_723pw"]
+bg_color = Color(0.5409817, 0.69399786, 0.6853542, 1)
+
+[resource]
+default_font = ExtResource("1_723pw")
+Button/font_sizes/font_size = 32
+Button/styles/hover = SubResource("StyleBoxFlat_jqkq4")
+Button/styles/normal = SubResource("StyleBoxFlat_5q4xp")
+Button/styles/pressed = SubResource("StyleBoxFlat_klma7")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_723pw")
+RichTextLabelTitle/base_type = &"RichTextLabel"
+VBoxContainer/constants/separation = 50

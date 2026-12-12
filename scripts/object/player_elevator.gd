@@ -3,11 +3,7 @@ extends Node2D
 @onready var texture_rect: TextureRect = $TextureRect
 var can_leave
 var tween
-var start_pos : float
-var end_pos : float
 func _ready():
-	start_pos = global_position.y
-	end_pos = start_pos - 20
 	texture_rect.visible = false
 	$Teleporter.monitoring = false
 	$Sprite2D.modulate.a = 0.5

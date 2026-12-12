@@ -86,7 +86,7 @@ script = ExtResource("9_xf5db")
 Entity = NodePath("../..")
 metadata/_custom_type_script = "uid://bdbx3uxsa3ws1"
 
-[node name="PlayerCollision" type="StaticBody2D" parent="." unique_id=1157901497]
+[node name="PlayerCollision" type="CharacterBody2D" parent="." unique_id=494410175]
 position = Vector2(0, 56)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision" unique_id=1383825899]

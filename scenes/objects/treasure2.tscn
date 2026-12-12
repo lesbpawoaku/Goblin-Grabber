@@ -12,35 +12,16 @@ collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_wvpfa")
 
-[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("2_iy2la")]
-position = Vector2(0.99999857, -72)
-scale = Vector2(1.7717726, 1.0799985)
-
-[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1349090625]
-position = Vector2(3.5, -5)
-shape = SubResource("RectangleShape2D_i4euy")
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=584189600]
-
-[node name="CollisionUp" type="CollisionShape2D" parent="CharacterBody2D" unique_id=861732327]
-position = Vector2(3.5, -5)
-shape = SubResource("RectangleShape2D_i4euy")
-one_way_collision = true
-
-[node name="CollisionRight" type="CollisionShape2D" parent="CharacterBody2D" unique_id=712857506]
-position = Vector2(3.5, -5)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_i4euy")
-one_way_collision = true
-
-[node name="CollisionRight2" type="CollisionShape2D" parent="CharacterBody2D" unique_id=933474248]
-position = Vector2(3.5, -5)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_i4euy")
-one_way_collision = true
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=281246620]
 modulate = Color(0.81, 0.351, 0, 1)
 position = Vector2(4.000002, -4.000002)
 scale = Vector2(1.1467794, 1.1475787)
 texture = ExtResource("3_xudy2")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("2_iy2la")]
+position = Vector2(0.99999857, 66.999985)
+scale = Vector2(1.7717726, 1.0799985)
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1349090625]
+position = Vector2(3.5, -5)
+shape = SubResource("RectangleShape2D_i4euy")

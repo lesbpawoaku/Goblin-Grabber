@@ -1,5 +1,19 @@
 [gd_scene format=3 uid="uid://cla04d4po4o2b"]
 
+[ext_resource type="PackedScene" uid="uid://c5o8elpp08ech" path="res://menu/button.tscn" id="1_chmv6"]
+[ext_resource type="Theme" uid="uid://deuvtachk3fur" path="res://menu/new_theme.tres" id="1_f5okj"]
+[ext_resource type="Script" uid="uid://o7fx6r8ff1u6" path="res://menu/player_menu.gd" id="3_s8mfa"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="4_0tw43"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="5_youj7"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_l5uyn"]
+[ext_resource type="PackedScene" uid="uid://07vrk33qmmbj" path="res://menu/fade.tscn" id="7_0tw43"]
+
+[sub_resource type="Resource" id="Resource_outmg"]
+script = ExtResource("6_l5uyn")
+folder = "res://sprites/player"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
 [node name="MainMenu" type="Control" unique_id=332821377]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +21,54 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_f5okj")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=544668506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=24054816]
+
+[node name="ColorRect" parent="CanvasLayer" unique_id=559157542 instance=ExtResource("7_0tw43")]
+FadeInTime = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=374553579]
+layout_mode = 0
+offset_left = 1146.0
+offset_top = 221.0
+offset_right = 1746.0
+offset_bottom = 950.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Button" parent="VBoxContainer" unique_id=473195046 instance=ExtResource("1_chmv6")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Button2" parent="VBoxContainer" unique_id=1952602703 instance=ExtResource("1_chmv6")]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Options"
+
+[node name="Button3" parent="VBoxContainer" unique_id=1986406033 instance=ExtResource("1_chmv6")]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Exit"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1746481457]
+position = Vector2(400, 500)
+script = ExtResource("3_s8mfa")
+
+[node name="Animation" type="Node2D" parent="Node2D" unique_id=364668181]
+script = ExtResource("4_0tw43")
+symbol_libraries = Array[ExtResource("5_youj7")]([SubResource("Resource_outmg")])
+symbol = &"wd-crouchsuperjump"
+frame = 9
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[connection signal="animation_finished" from="Node2D/Animation" to="Node2D" method="_on_animation_animation_finished"]

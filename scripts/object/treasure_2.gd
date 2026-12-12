@@ -13,7 +13,10 @@ func _physics_process(_delta):
 		add_to_group("Grabbable")
 		velocity = Vector2(0, 0)
 	elif not is_in_group("Grabbed"):
+		$FloorCollision.disabled = false
 		velocity.y += 55
+	if is_in_group("Grabbed"):
+		$FloorCollision.disabled = true
 	move_and_slide()
 	
 func _input(event):
@@ -21,6 +24,6 @@ func _input(event):
 		var player = get_tree().get_first_node_in_group("Player")
 		if player.can_fly:
 			player.can_fly = false
-			player.grav_modifier = 0.8
+			player.grav_modifier = 1
 			player.velocity.y = -2000
 		
