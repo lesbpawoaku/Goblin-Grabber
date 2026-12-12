@@ -12,7 +12,7 @@ scale = Vector2(2.5859375, 3.5937498)
 texture = ExtResource("2_pdxa4")
 
 [node name="Timer" type="Timer" parent="." unique_id=386961552]
-wait_time = 3.0
+wait_time = 5.0
 autostart = true
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=564618192]
