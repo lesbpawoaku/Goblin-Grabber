@@ -3,27 +3,30 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_dr2pc"]
 [ext_resource type="Script" uid="uid://cf1yhp1k3owss" path="res://scripts/object/player_elevator.gd" id="1_j5yg6"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_dr2pc")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(130, 138)
 
-[node name="PlayerElevator" type="Area2D" unique_id=1769557320]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5yg6"]
+size = Vector2(362, 228)
+
+[node name="PlayerElevator" type="Node2D" unique_id=662111416]
 script = ExtResource("1_j5yg6")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=193668078]
-sprite_frames = SubResource("SpriteFrames_g4v7s")
+[node name="Teleporter" type="Area2D" parent="." unique_id=605093397]
+collision_layer = 5
+collision_mask = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1652882589]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleporter" unique_id=1652882589]
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="PowerSwitch" type="Area2D" parent="." unique_id=382478869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PowerSwitch" unique_id=655322603]
+position = Vector2(2, -3)
+shape = SubResource("RectangleShape2D_j5yg6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=798864332]
+texture = ExtResource("1_dr2pc")
+
+[connection signal="body_entered" from="Teleporter" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="PowerSwitch" to="." method="_on_power_switch_body_entered"]
