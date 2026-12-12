@@ -12,13 +12,14 @@ var just_thrown = false
 var exploded = false
 
 @onready var animation = $AnimatedSprite2D
+@onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 
 
 func _ready():
 	$GobrocketFall.freeze = true
-	$GobrocketFall/Sprite2D.hide() 
-	$CanvasLayer/DangerWarning.modulate.a = 0.5
-	$CanvasLayer/DangerWarning.position.y -= position.y * 0.6
+	$GobrocketFall/Gobrocketfall.hide() 
+	$CanvasLayer/Control/Panel/DangerWarning.modulate.a = 0.5
+	$CanvasLayer/Control/Panel/DangerWarning.position.y
 	
 	
 	
@@ -28,10 +29,10 @@ func _physics_process(_delta):
 	if explo_timer > explo_time:
 		explode()
 	if direction == -1:
-		animation.flip_h = false
+		animate_symbol_2d.flip_h = false
 		$Area2D.position.x = -60
 	elif direction == 1:
-		animation.flip_h = true
+		animate_symbol_2d.flip_h = true
 		$Area2D.position.x = 60
 		
 	if is_in_group("Thrown"):
@@ -41,8 +42,8 @@ func _physics_process(_delta):
 			just_thrown = true
 		if explo_timer == 20:
 			$Area2D/CollisionShape2D.disabled = false
-		if str(animation.animation) != "thrownticking":
-			animation.play("thrown")
+		if str(animate_symbol_2d.symbol) != "rocket-flashing":
+			animate_symbol_2d.play("rocket")
 		velocity.y = 0
 		if abs(velocity.x) > 600: velocity.x += 15 * direction
 		
@@ -56,18 +57,21 @@ func _physics_process(_delta):
 		move_and_slide()
 	else:
 		if not just_grabbed:
+			$GobrocketFall.freeze = false
+			$GobrocketFall/Gobrocketfall.visible = true
+			$GobrocketFall.reparent(get_tree().current_scene)
+			
 			explo_timer = 0
 			just_grabbed = true
 		$Area2D/CollisionShape2D.disabled = true
 		var player = get_tree().get_first_node_in_group("Player")
-		if str(animation.animation) != "grabbedticking":
-			animation.play("grabbed")
-		$GobrocketFall.freeze = false
-		$GobrocketFall/Sprite2D.visible = true
+		if str(animate_symbol_2d.symbol) != "rocket-flashing":
+			animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
-	if explo_timer == explo_time - 50 and "ticking" not in animation.animation:
-		animation.play(str(animation.animation) + "ticking")
+	if explo_timer == explo_time - 50 and "ticking" not in animate_symbol_2d.symbol:
+		animate_symbol_2d.play("rocket-flashing")
+		#animate_symbol_2d.play(str(animation.animation) + "-flashing") \ liam needs to add variants
 
 
 
@@ -88,4 +92,4 @@ func _on_area_2d_area_entered(area):
 
 
 func _on_visible_on_screen_notifier_2d_screen_entered():
-	$CanvasLayer/DangerWarning.hide()
+	$CanvasLayer/Control/Panel/DangerWarning.hide()

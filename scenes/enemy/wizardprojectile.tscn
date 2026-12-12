@@ -14,14 +14,13 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="CircleShape2D" id="CircleShape2D_7fons"]
 radius = 86.023254
 
-[node name="WizardProjectile" type="Area2D" unique_id=871848491]
+[node name="WizardProjectile" type="Area2D" unique_id=871848491 groups=["Projectile"]]
 script = ExtResource("1_v1u8o")
 
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2032076718]
 script = ExtResource("1_hn58m")
 symbol_libraries = Array[ExtResource("2_v1u8o")]([SubResource("Resource_xcoh0")])
 symbol = &"projectile"
-frame = 1
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"

@@ -5,7 +5,6 @@ class_name WizardGoblinShoot
 @onready var animate_symbol_2d: AnimateSymbol2D = $"../../RotationNode/AnimateSymbol2D"
 @onready var rotation_node: Node2D = $"../../RotationNode"
 @onready var marker_2d: Marker2D = $"../../RotationNode/Marker2D"
-@onready var projectile_cooldown: Timer = $"../../ProjectileCooldown"
 
 const WIZARDPROJECTILE = preload("uid://dgxsadsvsugui")
 

@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://chyyg4m4k0h6h" path="res://sprites/enemy/gobrocket/gobrocketnogoblinexploding.webp" id="7_i2w6a"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="10_i2w6a"]
 [ext_resource type="Texture2D" uid="uid://chydnd2fq3spi" path="res://sprites/level/gears-tm-placeholder.webp" id="11_d62da"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="12_lfgkp"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="13_81r5k"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="14_50qhv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ppgt3"]
 atlas = ExtResource("2_o2vxh")
@@ -108,6 +111,12 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="Resource" id="Resource_lfgkp"]
+script = ExtResource("14_50qhv")
+folder = "res://sprites/enemy/gobrocket"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(85, 23.5)
 
@@ -138,28 +147,49 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Resource" id="Resource_pn6s4"]
+script = ExtResource("14_50qhv")
+folder = "res://sprites/enemy/gobrocket"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
 [node name="Gobrocket" type="CharacterBody2D" unique_id=1518568391]
-scale = Vector2(2.5, 2.5)
 script = ExtResource("1_5wbh8")
 
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("4_oee0k")]
-position = Vector2(0.99999994, -16.499998)
-scale = Vector2(0.99999994, 0.99999994)
+visible = false
+position = Vector2(19, -0.50000095)
+scale = Vector2(4.02168, 0.7374923)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1969268015]
+visible = false
 position = Vector2(-4, -24)
 sprite_frames = SubResource("SpriteFrames_ywu35")
+animation = &"thrown"
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=7019490]
+position = Vector2(0, 48)
 rect = Rect2(-587.895, -48.895, 1165.14, 60.075)
 
 [node name="GobrocketFall" type="RigidBody2D" parent="." unique_id=707003782]
 
+[node name="Gobrocketfall" type="Node2D" parent="GobrocketFall" unique_id=907746592]
+visible = false
+position = Vector2(-7.495, -11.495)
+script = ExtResource("12_lfgkp")
+symbol_libraries = Array[ExtResource("13_81r5k")]([SubResource("Resource_lfgkp")])
+symbol = &"rocketgobln-dead"
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
 [node name="Sprite2D" type="Sprite2D" parent="GobrocketFall" unique_id=304222137]
+visible = false
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("4_iktid")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=446059026]
+visible = false
+position = Vector2(23, 58.000004)
+scale = Vector2(2.4358373, 2.2732382)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=134364769]
 position = Vector2(-1, -13.25)
@@ -167,6 +197,9 @@ shape = SubResource("RectangleShape2D_ywu35")
 one_way_collision = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=125801756]
+visible = false
+position = Vector2(2, 56)
+scale = Vector2(5.5600014, 1.8256022)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=36075330]
 position = Vector2(0.79999924, -8.8)
@@ -174,15 +207,51 @@ shape = SubResource("RectangleShape2D_iktid")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=897636551]
 
-[node name="DangerWarning" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1618569497]
-position = Vector2(1841.365, 0)
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=976613788]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.5
+offset_top = -17.5
+offset_right = 17.5
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=183774528]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DangerWarning" type="AnimatedSprite2D" parent="CanvasLayer/Control/Panel" unique_id=1618569497]
+position = Vector2(35, 35)
 scale = Vector2(0.545, 0.545)
 sprite_frames = SubResource("SpriteFrames_caw66")
 autoplay = "default"
 frame_progress = 0.9409169
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1966459153]
-position = Vector2(-92.399994, -10.4)
+position = Vector2(-114, 29.999998)
+scale = Vector2(3.0799994, 4.8399997)
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=1889098499]
+position = Vector2(0, -24.11)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("12_lfgkp")
+symbol_libraries = Array[ExtResource("13_81r5k")]([SubResource("Resource_pn6s4")])
+symbol = &"rocketgoblin-fly"
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]

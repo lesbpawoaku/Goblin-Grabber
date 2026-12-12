@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://deq0pqhe5gqfr"]
+
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_dw8kf"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_o0xiv"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="3_kjdwf"]
+
+[sub_resource type="Resource" id="Resource_lfgkp"]
+script = ExtResource("3_kjdwf")
+folder = "res://sprites/enemy/guardblin"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[node name="Node2D" type="Node2D" unique_id=1816228402]
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=63406263]
+script = ExtResource("1_dw8kf")
+symbol_libraries = Array[ExtResource("2_o0xiv")]([SubResource("Resource_lfgkp")])
+symbol = &"guardblin-idle"
+frame = 3
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
