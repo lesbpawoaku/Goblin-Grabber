@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b2lxlcd7h3cav"]
+
+[ext_resource type="Script" uid="uid://bw02646txjna4" path="res://scripts/enemy/the_uncle.gd" id="1_6cqse"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_p755n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ywu35"]
+radius = 76.02631
+
+[node name="TheUncle" type="Node2D" unique_id=327993553]
+script = ExtResource("1_6cqse")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=763569713]
+modulate = Color(0.101960786, 0.50980395, 0.18431373, 1)
+position = Vector2(-630.5, -175.5)
+scale = Vector2(10.8515625, 3.7421873)
+texture = ExtResource("1_p755n")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=904664101]
+modulate = Color(0.101960786, 0.50980395, 0.18431373, 1)
+position = Vector2(-1167, -1187)
+scale = Vector2(2.6914063, 2.6933594)
+texture = ExtResource("1_p755n")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=690992687]
+modulate = Color(0.101960786, 0.50980395, 0.18431373, 1)
+position = Vector2(-999, -693.31256)
+scale = Vector2(5.1455083, 5.182617)
+texture = ExtResource("1_p755n")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=524947021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=327260541]
+position = Vector2(-41, -446)
+shape = SubResource("CircleShape2D_ywu35")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=132980449]
+modulate = Color(0.96862745, 0.14901961, 0.09803922, 1)
+position = Vector2(-35, -443)
+scale = Vector2(0.6796875, 0.734375)
+texture = ExtResource("1_p755n")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1i7xp3mfw4q3"]
+
+[ext_resource type="Script" uid="uid://cxa0acu4lrvsa" path="res://scripts/object/world_bottom.gd" id="1_5awpg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5awpg"]
+size = Vector2(2295, 774.4457)
+
+[node name="WorldBottom" type="Area2D" unique_id=932524281]
+script = ExtResource("1_5awpg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=657073081]
+position = Vector2(206, 368.3952)
+scale = Vector2(1.5072285, 0.98032653)
+shape = SubResource("RectangleShape2D_5awpg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

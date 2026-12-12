@@ -17,6 +17,8 @@ func _ready():
 	enemy_pool.append(mushroom)
 	enemy_pool.append(gobrocket)
 	enemy_pool.append(crawlbin)
+	enemy_pool.append(gobsquito)
+	enemy_pool.append(wizardgob)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):

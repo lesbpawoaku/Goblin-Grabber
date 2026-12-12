@@ -48,7 +48,7 @@ func _physics_process(delta):
 
 func do_movement():
 	var player = get_tree().get_first_node_in_group("Player")
-	direction = global_position.direction_to(player.global_position + Vector2(randf_range(-30, 30),randf_range(-100, -1100)))
+	direction = global_position.direction_to(player.global_position + Vector2(randf_range(-30, 30),randf_range(-100, -900)))
 	movements += 1
 	match movements:
 		1: 
