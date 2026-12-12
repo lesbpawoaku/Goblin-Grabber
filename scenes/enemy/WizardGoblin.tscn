@@ -35,7 +35,7 @@ collision_mask = 4
 script = ExtResource("1_ymwsh")
 
 [node name="Floor Collision" type="CollisionShape2D" parent="." unique_id=1203810510]
-position = Vector2(15.5, 58.5)
+position = Vector2(15.5, 40)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1830644819]
@@ -90,7 +90,7 @@ script = SubResource("GDScript_rrvnm")
 [node name="RotationNode" type="Node2D" parent="." unique_id=1088306320]
 
 [node name="AnimateSymbol2D" type="Node2D" parent="RotationNode" unique_id=1464946927]
-position = Vector2(0, -30)
+position = Vector2(0, -47)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_xksmv")
 symbol_libraries = Array[ExtResource("2_ymwsh")]([SubResource("Resource_g4v7s")])

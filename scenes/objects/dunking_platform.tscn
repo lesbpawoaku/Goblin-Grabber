@@ -53,7 +53,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(143, 21.5)
 
-[node name="DunkingPlatform" type="StaticBody2D" unique_id=2139759294]
+[node name="DunkingPlatform" type="StaticBody2D" unique_id=2139759294 groups=["Ignorable"]]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_2uvo0")
@@ -62,7 +62,7 @@ script = ExtResource("1_2uvo0")
 wait_time = 0.5
 one_shot = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872692880]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872692880 groups=["Ignorable"]]
 position = Vector2(0, -58.5)
 shape = SubResource("RectangleShape2D_caw66")
 one_way_collision = true
@@ -71,7 +71,7 @@ one_way_collision = true
 sprite_frames = SubResource("SpriteFrames_caw66")
 animation = &"normal"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=103769592]
+[node name="Area2D" type="Area2D" parent="." unique_id=103769592 groups=["Ignorable"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1019750321]
 position = Vector2(-0.5, -82)
@@ -79,3 +79,4 @@ shape = SubResource("RectangleShape2D_ywu35")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
