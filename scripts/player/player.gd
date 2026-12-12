@@ -44,6 +44,8 @@ var iframe_timer : int = 100
 var can_take_damage: bool = true
 var super_jump : bool 
 
+# NO PLAYER STATE MACHINE FUCK IT 
+
 func _ready():
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
@@ -109,7 +111,7 @@ func _physics_process(_delta):
 				velocity.y = SMALL_JUMP_SPEED
 
 	# kicking
-	if Input.is_action_just_pressed("Kick") and can_kick and not kicking:
+	if Input.is_action_just_pressed("Kick") and can_kick and not kicking and not is_on_floor():
 		start_kick()
 		
 	if is_on_floor():

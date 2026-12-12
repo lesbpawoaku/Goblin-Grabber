@@ -153,7 +153,7 @@ folder = "res://sprites/enemy/gobrocket"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
-[node name="Gobrocket" type="CharacterBody2D" unique_id=1518568391]
+[node name="Gobrocket" type="CharacterBody2D" unique_id=1518568391 groups=["Enemy"]]
 script = ExtResource("1_5wbh8")
 
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("4_oee0k")]

@@ -4,6 +4,8 @@
 
 [node name="TimeScaling" type="Node2D" unique_id=435370015]
 script = ExtResource("1_kdrow")
+timer_toggle = true
+scale_speed = 1.0
 
 [node name="Timer" type="Timer" parent="." unique_id=2000752133]
 wait_time = 2.0

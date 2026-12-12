@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cuoaur7tb5sgb"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ls5c6"]
+[ext_resource type="Script" uid="uid://d2c6s115falkf" path="res://scripts/object/crate.gd" id="1_xu5n6"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="2_xu5n6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8sg4"]
+size = Vector2(114, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7bfj"]
+size = Vector2(137, 137.5)
+
+[node name="Crate" type="CharacterBody2D" unique_id=1133117074]
+script = ExtResource("1_xu5n6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418389185]
+position = Vector2(-1, -4.5)
+shape = SubResource("RectangleShape2D_m8sg4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728094956]
+position = Vector2(0, -67.000015)
+scale = Vector2(1.0732247, 1.0732247)
+texture = ExtResource("1_ls5c6")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("2_xu5n6")]
+position = Vector2(0, -124)
+scale = Vector2(2.4262223, 6.5200005)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=955356148]
+position = Vector2(-67.99999, 0)
+
+[node name="CollisionUp" type="CollisionShape2D" parent="CharacterBody2D" unique_id=563553392]
+position = Vector2(68.5, -68.25)
+scale = Vector2(1.0109068, 0.9614382)
+shape = SubResource("RectangleShape2D_i7bfj")
+one_way_collision = true
+
+[node name="CollisionRight" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2105294420]
+position = Vector2(68.5, -68.25)
+rotation = 1.5707964
+scale = Vector2(1.0109068, 0.9614382)
+shape = SubResource("RectangleShape2D_i7bfj")
+one_way_collision = true
+
+[node name="CollisionLeft" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1041867350]
+position = Vector2(68.5, -68.25)
+rotation = -1.5707964
+scale = Vector2(1.0109068, 0.9614382)
+shape = SubResource("RectangleShape2D_i7bfj")
+one_way_collision = true

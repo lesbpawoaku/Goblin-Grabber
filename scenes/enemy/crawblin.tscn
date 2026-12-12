@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(157, 83)
 
-[node name="Crawlblin" type="CharacterBody2D" unique_id=484983934]
+[node name="Crawlblin" type="CharacterBody2D" unique_id=484983934 groups=["Enemy"]]
 y_sort_enabled = true
 collision_layer = 4
 collision_mask = 4

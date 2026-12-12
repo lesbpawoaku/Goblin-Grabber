@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dsxwcjurw2mj5" path="res://scenes/enemy/mushroom.tscn" id="5_8m3i7"]
 [ext_resource type="PackedScene" uid="uid://b2py68sy1ieay" path="res://scenes/enemy/WizardGoblin.tscn" id="6_af2dy"]
 [ext_resource type="PackedScene" uid="uid://wghstu12uig4" path="res://scenes/objects/dunking_platform.tscn" id="7_fmidn"]
+[ext_resource type="PackedScene" uid="uid://cuoaur7tb5sgb" path="res://scenes/objects/crate.tscn" id="8_oxv62"]
 [ext_resource type="PackedScene" uid="uid://debu67e4wvil0" path="res://scenes/objects/breakable_blocks.tscn" id="9_yqs6g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbb88"]
@@ -75,6 +76,7 @@ scenes/5/scene = ExtResource("6_af2dy")
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_a7tb1"]
 resource_name = "objects"
 scenes/1/scene = ExtResource("7_fmidn")
+scenes/2/scene = ExtResource("8_oxv62")
 scenes/3/scene = ExtResource("9_yqs6g")
 
 [sub_resource type="TileSet" id="TileSet_5orea"]
