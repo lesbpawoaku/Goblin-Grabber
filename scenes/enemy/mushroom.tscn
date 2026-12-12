@@ -22,7 +22,7 @@ size = Vector2(876.5, 1276)
 size = Vector2(111, 78)
 
 [node name="Mushroom" type="CharacterBody2D" unique_id=223088926]
-collision_layer = 4
+collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_jg55k")
 
@@ -36,7 +36,7 @@ scale = Vector2(0.675, 0.675)
 script = ExtResource("2_4gvq0")
 symbol_libraries = Array[ExtResource("3_5rjv2")]([SubResource("Resource_caw66")])
 symbol = &"mushroomjump"
-frame = 9
+frame = 8
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -64,12 +64,12 @@ one_way_collision = true
 [node name="RayLeft" type="RayCast2D" parent="." unique_id=1976771047]
 position = Vector2(-32, 2)
 target_position = Vector2(-26, 0)
-collision_mask = 4
+collision_mask = 6
 
 [node name="RayRight" type="RayCast2D" parent="." unique_id=947454599]
 position = Vector2(34, 2)
 target_position = Vector2(22, 0)
-collision_mask = 4
+collision_mask = 6
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1703678555]
 rect = Rect2(-71, -121, 156, 166)

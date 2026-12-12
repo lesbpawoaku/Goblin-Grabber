@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://bllr1lxmvhexq"]
 
 [ext_resource type="Texture2D" uid="uid://ddvlu7agciee4" path="res://sprites/objects/spikes.webp" id="1_tkv1w"]
-[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="2_y7a2x"]
+[ext_resource type="Script" uid="uid://c7g5frex1j6xn" path="res://scripts/object/spikes.gd" id="1_y7a2x"]
 
-[node name="Spikes" type="Node2D" unique_id=478324613]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pnicd"]
+size = Vector2(106, 80)
+
+[node name="Spikes" type="Area2D" unique_id=184137982]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_y7a2x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=975938318]
 texture = ExtResource("1_tkv1w")
 
-[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("2_y7a2x")]
-position = Vector2(-1, 54)
-scale = Vector2(5.5999994, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=593358868]
+position = Vector2(1, 24)
+shape = SubResource("RectangleShape2D_pnicd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

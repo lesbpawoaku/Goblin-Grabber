@@ -8,6 +8,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
+	remove_from_group("Dead")
 	if is_on_floor():
 		add_to_group("Grabbable")
 		velocity = Vector2(0, 0)

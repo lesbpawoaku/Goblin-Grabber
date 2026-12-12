@@ -27,7 +27,7 @@ size = Vector2(157, 83)
 
 [node name="Crawlblin" type="CharacterBody2D" unique_id=484983934 groups=["Enemy"]]
 y_sort_enabled = true
-collision_layer = 4
+collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_m1brm")
 
@@ -47,12 +47,12 @@ metadata/_custom_type_script = "uid://c5ju3u657fyae"
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=432249164]
 position = Vector2(9, -1)
 target_position = Vector2(95, -1)
-collision_mask = 4
+collision_mask = 6
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1445766374]
 position = Vector2(8, -1)
 target_position = Vector2(-104, -1)
-collision_mask = 4
+collision_mask = 6
 
 [node name="SpikeTimer" type="Timer" parent="." unique_id=1816530890]
 wait_time = 4.0

@@ -30,7 +30,7 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 [node name="WizardGoblin" type="CharacterBody2D" unique_id=471430738 groups=["Deadly"]]
 z_index = 4
 z_as_relative = false
-collision_layer = 4
+collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_ymwsh")
 

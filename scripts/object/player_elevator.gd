@@ -12,7 +12,7 @@ func _ready():
 	$Teleporter.monitoring = false
 	$Sprite2D.modulate.a = 0.5
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if can_leave == true and Input.is_action_just_pressed("Confirm"):
 		next_level()
 		
@@ -49,7 +49,7 @@ func _on_area_2d_body_entered(body):
 		#var next_level_number = current_scene_file.to_int() + 1
 		#var next_level_path = "res://levels/level_" + str(next_level_number) + ".tscn"
 			
-func _on_teleporter_body_exited(body: Node2D) -> void:
+func _on_teleporter_body_exited(_body: Node2D) -> void:
 	texture_rect.visible = false
 	can_leave = false
 	tween.kill()
