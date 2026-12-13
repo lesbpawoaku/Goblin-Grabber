@@ -22,7 +22,7 @@ const ANCHOR_BOOST = 300
 # @onready var sfx: AudioStreamPlayer = $WalkSFX
 
 
-@export var max_health = 3
+@export var max_health = 5
 @onready var current_health : int = max_health
 
 var frames_since_jump = 0
@@ -52,9 +52,10 @@ var anchored = true
 # NO PLAYER STATE MACHINE FUCK IT 
 
 func _ready():
+	Engine.time_scale = 1
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
-	$CanvasLayer2/DeathScreen.hide()
+	$CanvasLayer2/GameOver.hide()
 	heart_containers.updateHearts(current_health)
 	healthChanged.connect(heart_containers.updateHearts)
 	kicking_box.disabled = true
@@ -408,11 +409,27 @@ func _on_kicking_box_body_entered(_body: Node2D) -> void:
 
 
 func death():
-	get_tree().create_timer(2.5).timeout.connect(get_tree().reload_current_scene)
 	#may why the fuck is this your solution
-	global_position = Vector2(-50000, 50000)
-	$CanvasLayer2/DeathScreen.visible = true
+	#global_position = Vector2(-50000, 50000)
+	# ^ pin of shame
+	
+	set_process(false)
+	set_physics_process(false)
+	Engine.time_scale = 0.5
 	for audio in get_tree().get_nodes_in_group("Audio"):
 		audio.volume_linear = 0.0
-	$DeathSFX.play()
+	for gui in get_tree().get_nodes_in_group("GUI"):
+		gui.hide()
+	$SFX/DeathSFX.play()
+	await get_tree().create_timer(2).timeout
+	$CanvasLayer2/GameOver.show()
 	
+	
+
+
+func _on_try_again_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()

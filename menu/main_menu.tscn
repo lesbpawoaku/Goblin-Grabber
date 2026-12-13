@@ -71,6 +71,7 @@ offset_right = 1746.0
 offset_bottom = 1027.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 50
 
 [node name="Start" parent="VBoxContainer" unique_id=473195046 instance=ExtResource("1_chmv6")]
 layout_mode = 2
@@ -80,7 +81,7 @@ text = "New Game"
 [node name="Continue" parent="VBoxContainer" unique_id=1291463552 instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
-text = "Continue"
+text = "Credits"
 
 [node name="Options" parent="VBoxContainer" unique_id=1952602703 instance=ExtResource("1_chmv6")]
 layout_mode = 2
