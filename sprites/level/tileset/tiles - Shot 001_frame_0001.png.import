@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ebw3lslvdd4j"
-path="res://.godot/imported/tiles - Shot 018_frame_0001.png-ba665deda751cfe380c612a14a67a949.ctex"
+uid="uid://dsduytqgdjiip"
+path="res://.godot/imported/tiles - Shot 001_frame_0001.png-5e285e2263c1a8819851fe08013789e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/level/tileset/tiles - Shot 018_frame_0001.png"
-dest_files=["res://.godot/imported/tiles - Shot 018_frame_0001.png-ba665deda751cfe380c612a14a67a949.ctex"]
+source_file="res://sprites/level/tileset/tiles - Shot 001_frame_0001.png"
+dest_files=["res://.godot/imported/tiles - Shot 001_frame_0001.png-5e285e2263c1a8819851fe08013789e5.ctex"]
 
 [params]
 
