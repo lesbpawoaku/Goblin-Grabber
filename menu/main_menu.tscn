@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://07vrk33qmmbj" path="res://menu/fade.tscn" id="7_0tw43"]
 [ext_resource type="Script" uid="uid://c3xhma3frb0xa" path="res://scripts/menu/color_rect_2.gd" id="9_l5uyn"]
 [ext_resource type="Script" uid="uid://b6pc2u8s8gfy3" path="res://menu/logo.gd" id="11_k5y3h"]
+[ext_resource type="PackedScene" uid="uid://7rhqwfo3c4rv" path="res://scenes/level/bg_goblins.tscn" id="12_k17ts"]
 
 [sub_resource type="Resource" id="Resource_outmg"]
 script = ExtResource("6_l5uyn")
@@ -112,6 +113,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_l5uyn")
+
+[node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("12_k17ts")]
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
