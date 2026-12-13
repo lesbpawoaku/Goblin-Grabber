@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cptjdeje8ibs3"]
+
+[ext_resource type="Script" uid="uid://byngfuo5ll2ot" path="res://scenes/enemy/gaurdblin.gd" id="1_mxdov"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="2_ukvii"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="3_anajt"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_82spd"]
+[ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="5_0rir4"]
+
+[sub_resource type="Resource" id="Resource_28jdx"]
+script = ExtResource("4_82spd")
+folder = "res://sprites/enemy/guardblin"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40ddd"]
+size = Vector2(286, 452)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxdov"]
+size = Vector2(680, 396)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hbdq7"]
+radius = 997.0005
+
+[node name="Gaurdblin" type="Node2D" unique_id=2136709329]
+script = ExtResource("1_mxdov")
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=944261637]
+
+[node name="RotationNode" type="Node2D" parent="Enemy" unique_id=1111401623]
+
+[node name="AnimateSymbol2D" type="Node2D" parent="Enemy/RotationNode" unique_id=1800663313]
+position = Vector2(-3, -226)
+script = ExtResource("2_ukvii")
+symbol_libraries = Array[ExtResource("3_anajt")]([SubResource("Resource_28jdx")])
+symbol = &"guardblin-idle"
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=364379878]
+position = Vector2(35, -231)
+shape = SubResource("RectangleShape2D_40ddd")
+
+[node name="PunchDetection" type="Area2D" parent="Enemy" unique_id=1791692003]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/PunchDetection" unique_id=1829930037]
+position = Vector2(34, -188)
+shape = SubResource("RectangleShape2D_mxdov")
+
+[node name="DamageBox" parent="Enemy" unique_id=1001162543 instance=ExtResource("5_0rir4")]
+position = Vector2(35, -189)
+scale = Vector2(34.50554, 20.243114)
+
+[node name="DetectionRange" type="Area2D" parent="." unique_id=1866818149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=609592224]
+position = Vector2(100, -222)
+shape = SubResource("CircleShape2D_hbdq7")
+
+[connection signal="body_entered" from="Enemy/PunchDetection" to="." method="_on_hurt_body_entered"]
+[connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
+[connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]

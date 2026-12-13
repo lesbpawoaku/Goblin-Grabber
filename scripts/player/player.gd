@@ -14,12 +14,15 @@ const ACCEL = 25
 const DACCEL = 40
 const CACCEL = 10
 const BOOST = 600
+const ANCHOR_SPEED = 600
+const ANCHOR_BOOST = 300
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 @onready var kicking_box = $KickingBox/CollisionShape2D
+# @onready var sfx: AudioStreamPlayer = $WalkSFX
 
 
-@export var max_health = 3
+@export var max_health = 5
 @onready var current_health : int = max_health
 
 var frames_since_jump = 0
@@ -44,13 +47,15 @@ var hurt : bool
 var iframe_timer : int = 100
 var can_take_damage: bool = true
 var super_jump : bool 
+var anchored = true
 
 # NO PLAYER STATE MACHINE FUCK IT 
 
 func _ready():
+	Engine.time_scale = 1
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
-	$CanvasLayer2/DeathScreen.hide()
+	$CanvasLayer2/GameOver.hide()
 	heart_containers.updateHearts(current_health)
 	healthChanged.connect(heart_containers.updateHearts)
 	kicking_box.disabled = true
@@ -94,11 +99,17 @@ func _physics_process(_delta):
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		doing_small_jump = false
-		grav_modifier = 0.0
+		if not anchored:
+			grav_modifier = 0.0
+		else:
+			grav_modifier = 0.4
 		jump_timer = true
 		if direction:
 			if not crouching:
-				velocity.x += BOOST * direction
+				if not anchored:
+					velocity.x += BOOST * direction
+				else:
+					velocity.x += ANCHOR_BOOST * direction
 			else:
 				velocity.x += abs(velocity.x) * 0.2 * direction
 		if not crouching:
@@ -154,6 +165,7 @@ func _physics_process(_delta):
 			grav_modifier = 1.5
 		elif frames_since_jump == 16:
 			if grav_modifier != 1.5: last_jump_type = "high"
+			$SFX/LongJump.play()
 			grav_modifier = 1.5
 	
 	# crouch timer
@@ -193,18 +205,54 @@ func _physics_process(_delta):
 			velocity.x -= DACCEL
 		elif velocity.x < 0:
 			velocity.x += DACCEL
-	if velocity.x > MAX_ACCEL_SPEED:
-		if is_on_floor(): velocity.x -= 10
-		else: velocity.x -= 6
-	elif velocity.x < -MAX_ACCEL_SPEED:
-		if is_on_floor(): velocity.x += 10
-		else: velocity.x += 6
+			
+	
+	if not anchored:
+		if velocity.x > MAX_ACCEL_SPEED:
+			if is_on_floor(): velocity.x -= 10
+			else: velocity.x -= 6
+		elif velocity.x < -MAX_ACCEL_SPEED:
+			if is_on_floor(): velocity.x += 10
+			else: velocity.x += 6
+	else:
+		if velocity.x > ANCHOR_SPEED:
+			if is_on_floor(): velocity.x -= 10
+			else: velocity.x -= 6
+		elif velocity.x < -ANCHOR_SPEED:
+			if is_on_floor(): velocity.x += 10
+			else: velocity.x += 6
 		
+	
 	move_and_slide()
+	
+	#SFX
+	if Input.is_action_just_pressed("Jump"):
+		if last_jump_type == "low":
+			$SFX/QuickJump.play()
+		elif last_jump_type == "medium":
+			$SFX/QuickJump.stop()
+			$SFX/MediumJump.play()
+			
+		elif last_jump_type == "high" and super_jump == false:
+			$SFX/MediumJump.stop()
+			$SFX/LongJump.play()
+			
+		elif last_jump_type == "high" and super_jump == true:
+			$SFX/LongJump.stop()
+			$SFX/SuperJump.play()
+			
+	
+	if animate_symbol_2d.symbol == "wd-walk" or animate_symbol_2d.symbol == "wd-walkhold":
+		match animate_symbol_2d.frame:
+			3:
+				$SFX/WalkSFX.play()
+			9:
+				$SFX/WalkSFX.play()
 	
 	# Animation code held together by duct tape
 	if holding == true:
 		if is_on_floor():
+			animate_symbol_2d.offset.y = -30
 			if direction == 1 and crouching == false:
 				animate_symbol_2d.loop = true
 				animate_symbol_2d.play("wd-walkhold")
@@ -224,6 +272,7 @@ func _physics_process(_delta):
 				animate_symbol_2d.play("wd-jumphold")
 				animate_symbol_2d.loop = false
 	else:
+		animate_symbol_2d.offset.y = 0
 		if is_on_floor():
 			if direction == 1 and crouching == false:
 				animate_symbol_2d.loop = true
@@ -360,10 +409,27 @@ func _on_kicking_box_body_entered(_body: Node2D) -> void:
 
 
 func death():
-	get_tree().create_timer(2.5).timeout.connect(get_tree().reload_current_scene)
-	global_position = Vector2(-50000, 50000)
-	$CanvasLayer2/DeathScreen.visible = true
+	#may why the fuck is this your solution
+	#global_position = Vector2(-50000, 50000)
+	# ^ pin of shame
+	
+	set_process(false)
+	set_physics_process(false)
+	Engine.time_scale = 0.5
 	for audio in get_tree().get_nodes_in_group("Audio"):
 		audio.volume_linear = 0.0
-	$DeathSFX.play()
+	for gui in get_tree().get_nodes_in_group("GUI"):
+		gui.hide()
+	$SFX/DeathSFX.play()
+	await get_tree().create_timer(2).timeout
+	$CanvasLayer2/GameOver.show()
 	
+	
+
+
+func _on_try_again_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()

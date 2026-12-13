@@ -1,18 +1,112 @@
 [gd_scene format=3 uid="uid://x5mgod6ttet6"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_8u2wg"]
 [ext_resource type="Script" uid="uid://782a7adcrat7" path="res://scenes/gui/crank.gd" id="1_m4fnj"]
+[ext_resource type="Texture2D" uid="uid://ianl7ff6g8q0" path="res://sprites/gui/TV/1.png" id="2_220eg"]
+[ext_resource type="Texture2D" uid="uid://7d4qhe7ivxh3" path="res://sprites/gui/TV/TV OVERLAY.png" id="3_g0e3k"]
+[ext_resource type="Texture2D" uid="uid://bhhmqvu6v7des" path="res://sprites/gui/TV/10.png" id="3_jqrx7"]
+[ext_resource type="Texture2D" uid="uid://nfd25yee0g7a" path="res://sprites/gui/TV/11-bg.png" id="4_rr4j8"]
+[ext_resource type="Texture2D" uid="uid://dpoab6daral7s" path="res://sprites/gui/TV/2.png" id="5_j63mk"]
+[ext_resource type="Texture2D" uid="uid://cvk5snhadsnb0" path="res://sprites/gui/TV/3.png" id="6_aigxo"]
+[ext_resource type="Texture2D" uid="uid://ygfd4o0oypcy" path="res://sprites/gui/TV/4.png" id="7_2sx57"]
+[ext_resource type="Texture2D" uid="uid://c7nuumuru7jjc" path="res://sprites/gui/TV/5.png" id="8_7ie36"]
+[ext_resource type="Texture2D" uid="uid://bu2r68xhkwihd" path="res://sprites/gui/TV/6.png" id="9_p886n"]
+[ext_resource type="Texture2D" uid="uid://dsw1dykh2tgjt" path="res://sprites/gui/TV/7.png" id="10_g65d7"]
+[ext_resource type="Texture2D" uid="uid://buacr1fsnmvg6" path="res://sprites/gui/TV/8.png" id="11_kjrft"]
+[ext_resource type="Texture2D" uid="uid://bxpfcfk40g8q8" path="res://sprites/gui/TV/9.png" id="12_lmi6n"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u2wg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_8u2wg")
+"texture": ExtResource("2_220eg")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jqrx7")
+}],
+"loop": 1,
+"name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rr4j8")
+}],
+"loop": 1,
+"name": &"11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_j63mk")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_aigxo")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_2sx57")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_7ie36")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_p886n")
+}],
+"loop": 1,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_g65d7")
+}],
+"loop": 1,
+"name": &"7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_kjrft")
+}],
+"loop": 1,
+"name": &"8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_lmi6n")
+}],
+"loop": 1,
+"name": &"9",
 "speed": 5.0
 }]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bp3yb"]
+load_path = "res://.godot/imported/11-number.png-a632347b8474300f81fc0adf926bc930.ctex"
 
 [node name="Crank" type="Control" unique_id=1607275659]
 layout_mode = 3
@@ -21,16 +115,17 @@ offset_right = 66.0
 offset_bottom = 65.0
 script = ExtResource("1_m4fnj")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=460869620]
+[node name="TV" type="AnimatedSprite2D" parent="." unique_id=460869620]
+position = Vector2(-130.67546, 23.242262)
+scale = Vector2(0.7631411, 0.7332855)
 sprite_frames = SubResource("SpriteFrames_8u2wg")
+animation = &"1"
 
-[node name="Label" type="RichTextLabel" parent="AnimatedSprite2D" unique_id=696608879]
-offset_left = -79.0
-offset_top = -41.0
-offset_right = 76.0
-offset_bottom = 47.0
-theme_override_font_sizes/normal_font_size = 64
-bbcode_enabled = true
-text = "[shake rate=30.0 level=5 connected=1]1"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="11" type="Sprite2D" parent="." unique_id=2054234858]
+position = Vector2(-131, 20)
+texture = SubResource("CompressedTexture2D_bp3yb")
+
+[node name="Overlay" type="Sprite2D" parent="." unique_id=1691082573]
+position = Vector2(-128, 33.999992)
+scale = Vector2(0.7751092, 0.7751092)
+texture = ExtResource("3_g0e3k")

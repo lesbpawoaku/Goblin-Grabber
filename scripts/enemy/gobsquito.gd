@@ -52,6 +52,7 @@ func do_movement():
 	movements += 1
 	match movements:
 		1: 
+			$AnimateSymbol2D.play("gobsquito-idle")
 			moving = true
 		2:
 			moving = false
@@ -73,10 +74,12 @@ func do_movement():
 			moving = true
 			direction = global_position.direction_to(player.global_position + Vector2(randf_range(-30, 30),randf_range(-1000, -1100)))
 		9:
+			$AnimateSymbol2D.play("gobsquito-shoot")
 			moving = false
 			movements = 0
 			timer = 0
 			state = "shooting"
+			
 		
 func shoot():
 	var projectileNode = BLOOD.instantiate()
@@ -88,6 +91,7 @@ func shoot():
 	projectileNode.direction = global_position.direction_to(player.global_position + Vector2(randf_range(-400, 400), 0))
 
 func die():
+	$AnimateSymbol2D.play("gobsquito-death")
 	state = "dead"
 	velocity.y = -800
 	$VisibleOnScreenEnabler2D.queue_free()

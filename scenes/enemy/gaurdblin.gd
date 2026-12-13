@@ -1,0 +1,73 @@
+extends Node2D
+@onready var rotation_node = $Enemy/RotationNode
+@onready var enemy = $Enemy
+@onready var animate_symbol_2d = $Enemy/RotationNode/AnimateSymbol2D
+
+
+var state = "idle"
+var detected = false
+var direction = Vector2(0, 0)
+var attack_timer = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	$Enemy/DamageBox.monitoring = false
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(_delta):
+	var player = get_tree().get_first_node_in_group("Player")
+	
+	if direction.x > 0:
+		rotation_node.scale.x = -1
+	elif direction.x < 0:
+		rotation_node.scale.x = 1
+	
+	
+	if detected and state != "attacking":
+		state = "gaurding"
+	match state:
+		"idle":
+			pass
+		"gaurding":
+			direction = enemy.global_position.direction_to(player.global_position)
+			enemy.velocity.x = 500 * direction.x
+			enemy.move_and_slide()
+			if not detected:
+				state = "giving up"
+		"giving up":
+			direction = enemy.global_position.direction_to(position)
+			enemy.velocity.x = 300 * direction.x
+			if int(enemy.global_position.x) in range(global_position.x, global_position.x + 20):
+				state = "idle"
+			enemy.move_and_slide()
+		"attacking":
+			attack_timer += 1
+			match attack_timer:
+				1:
+					animate_symbol_2d.play("guardblin-punch")
+				3:
+					$Enemy/DamageBox.monitoring = true
+				20:
+					$Enemy/DamageBox.monitoring = false
+					animate_symbol_2d.play("guardblin-idle")
+					state = "giving up"
+					attack_timer = 0
+
+
+func _on_detection_range_body_entered(body):
+	if body.is_in_group("Player"):
+		detected = true
+
+
+
+func _on_detection_range_body_exited(body):
+	if body.is_in_group("Player"):
+		detected = false
+		
+
+
+
+func _on_hurt_body_entered(body):
+	if body.is_in_group("Player"):
+		state = "attacking"

@@ -7,8 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://7h3kun4ix167" path="res://scenes/gui/heart_containers.tscn" id="6_c3xxp"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="6_npwbq"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="7_v42im"]
-[ext_resource type="Texture2D" uid="uid://ds76wxwubwxp3" path="res://sprites/player/gameover.png" id="8_v42im"]
+[ext_resource type="Theme" uid="uid://deuvtachk3fur" path="res://menu/new_theme.tres" id="8_ejd4k"]
+[ext_resource type="PackedScene" uid="uid://c5o8elpp08ech" path="res://menu/button.tscn" id="9_2xrq6"]
 [ext_resource type="AudioStream" uid="uid://c60wcuuub8t7u" path="res://sounds/music/vivaldi-s-four-seasons-spring.ogg" id="9_pn6s4"]
+[ext_resource type="AudioStream" uid="uid://c5vofjdckrrum" path="res://sounds/SFX/playerstep1.wav" id="13_v5i4m"]
+[ext_resource type="AudioStream" uid="uid://n5nrdwa5eanq" path="res://sounds/SFX/superjump.wav" id="14_ejd4k"]
+[ext_resource type="AudioStream" uid="uid://bxs3bhhy1b2oe" path="res://sounds/SFX/playerstep2.wav" id="14_p1lr0"]
+[ext_resource type="AudioStream" uid="uid://cyedhd44byy1q" path="res://sounds/SFX/quickjump.wav" id="15_2xrq6"]
+[ext_resource type="AudioStream" uid="uid://coo1qf0ylcy01" path="res://sounds/SFX/playerstep3.wav" id="15_ro0t8"]
+[ext_resource type="AudioStream" uid="uid://gohr2t0ojw0d" path="res://sounds/SFX/playerstep4.wav" id="16_8nn5r"]
+[ext_resource type="AudioStream" uid="uid://dmlqdcm7rjyb4" path="res://sounds/SFX/longjump.wav" id="16_pi3ps"]
+[ext_resource type="AudioStream" uid="uid://bgslpe2gy2t0y" path="res://sounds/SFX/mediumjump.wav" id="17_kswpp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(109, 135)
@@ -22,13 +31,25 @@ folder = "res://sprites/player"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2xrq6"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_588ii"]
 size = Vector2(109, 74)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywu35"]
 size = Vector2(29, 96)
 
-[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_vjtdm"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jfmsd"]
+streams_count = 4
+stream_0/stream = ExtResource("13_v5i4m")
+stream_1/stream = ExtResource("14_p1lr0")
+stream_2/stream = ExtResource("15_ro0t8")
+stream_3/stream = ExtResource("16_8nn5r")
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1659136104]
 z_index = 5
@@ -68,10 +89,8 @@ position = Vector2(22.635, -88.385)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
-symbol = &"wd-jump"
-frame = 7
-playing = true
-loop = true
+symbol = &"wd-walk"
+frame = 11
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=529884919]
@@ -82,29 +101,108 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
 
-[node name="DeathScreen" type="Sprite2D" parent="CanvasLayer2" unique_id=1102640386]
+[node name="GameOver" type="ColorRect" parent="CanvasLayer2" unique_id=1891523993]
 visible = false
-z_index = 10
-position = Vector2(960, 439)
-texture = ExtResource("8_v42im")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer2/GameOver" unique_id=46931678]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -463.0
+offset_right = 860.0
+offset_bottom = 463.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_ejd4k")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2xrq6")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer2/GameOver/PanelContainer" unique_id=2070175156]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer" unique_id=611422649]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 100
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer" unique_id=927038718]
+custom_minimum_size = Vector2(1208.345, 161.97)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("8_ejd4k")
+theme_override_font_sizes/normal_font_size = 150
+bbcode_enabled = true
+text = "[shake shake rate=10.0]YOU DIED"
+
+[node name="Try Again?" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer" unique_id=473195046 instance=ExtResource("9_2xrq6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("8_ejd4k")
+text = "Try Again?"
+
+[node name="Exit" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer" unique_id=1561382858 instance=ExtResource("9_2xrq6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("8_ejd4k")
+text = "Exit"
 
 [node name="CrouchCollision" type="CollisionShape2D" parent="." unique_id=1389871094]
 position = Vector2(22.5, -38)
 shape = SubResource("RectangleShape2D_588ii")
 
-[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231 groups=["Ignorable"]]
+[node name="KickingBox" type="Area2D" parent="." unique_id=2093157231 groups=["Ignorable", "KickingBox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KickingBox" unique_id=455205113]
 position = Vector2(112.5, -59)
 shape = SubResource("RectangleShape2D_ywu35")
 
-[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=1375872545]
+[node name="SFX" type="Node" parent="." unique_id=450117298]
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="SFX" unique_id=1375872545]
 stream = ExtResource("9_pn6s4")
 volume_db = 10.263
+bus = &"Music"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1314378122]
-stream = SubResource("AudioStreamPolyphonic_vjtdm")
+[node name="WalkSFX" type="AudioStreamPlayer" parent="SFX" unique_id=1314378122]
+stream = SubResource("AudioStreamRandomizer_jfmsd")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="SuperJump" type="AudioStreamPlayer" parent="SFX" unique_id=1372208719]
+stream = ExtResource("14_ejd4k")
+bus = &"SFX"
+
+[node name="QuickJump" type="AudioStreamPlayer" parent="SFX" unique_id=913863248]
+stream = ExtResource("15_2xrq6")
+bus = &"SFX"
+
+[node name="LongJump" type="AudioStreamPlayer" parent="SFX" unique_id=2095157761]
+stream = ExtResource("16_pi3ps")
+bus = &"SFX"
+
+[node name="MediumJump" type="AudioStreamPlayer" parent="SFX" unique_id=1167816531]
+stream = ExtResource("17_kswpp")
+bus = &"SFX"
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="animation_finished" from="AnimateSymbol2D" to="." method="_on_animate_symbol_2d_animation_finished"]
+[connection signal="pressed" from="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer/Try Again?" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
 [connection signal="body_entered" from="KickingBox" to="." method="_on_kicking_box_body_entered"]

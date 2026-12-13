@@ -17,6 +17,4 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func break_object():
-	$CollisionShape2D.disabled = true
-	get_tree().create_timer(4)
 	queue_free()

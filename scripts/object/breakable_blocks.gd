@@ -1,17 +1,15 @@
 extends StaticBody2D
 
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@onready var sprite_2d: Sprite2D = $Sprite2D
-var active : bool
+var collision : bool
+var sprite : bool
 
-
-func _on_thrown_detection_area_entered(area: Area2D) -> void:
-	if not area.is_in_group("Projectile"):
-		if area.owner.is_in_group("Thrown"):
-			if area.owner.is_in_group("Enemy"):
-				area.owner.add_to_group("Dead")
-				queue_free()
-			elif area.owner.is_in_group("Breakable"):
-				area.owner.break_object()
-				area.owner.add_to_group("Broken")
-				queue_free()
+func break_object():
+	if collision:
+		$CollisionShape2D.queue_free()
+		collision = false
+	if sprite:
+		$Sprite2D.queue_free()
+		sprite = false
+	$CPUParticles2D.emitting = true
+	await $CPUParticles2D.finished
+	queue_free()

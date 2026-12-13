@@ -10,14 +10,36 @@
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_l5uyn"]
 [ext_resource type="PackedScene" uid="uid://07vrk33qmmbj" path="res://menu/fade.tscn" id="7_0tw43"]
 [ext_resource type="Script" uid="uid://c3xhma3frb0xa" path="res://scripts/menu/color_rect_2.gd" id="9_l5uyn"]
+[ext_resource type="AudioStream" uid="uid://ciqj1e5bxen38" path="res://sounds/music/TitleScreen.ogg" id="11_23ste"]
 [ext_resource type="Script" uid="uid://b6pc2u8s8gfy3" path="res://menu/logo.gd" id="11_k5y3h"]
+[ext_resource type="AudioStream" uid="uid://icd10m276bs0" path="res://sounds/music/TitleScreenIntro.ogg" id="12_b06p2"]
 [ext_resource type="PackedScene" uid="uid://7rhqwfo3c4rv" path="res://scenes/level/bg_goblins.tscn" id="12_k17ts"]
+[ext_resource type="Script" uid="uid://cqdmsjvip01cd" path="res://menu/audio_stream_player.gd" id="13_b06p2"]
 
 [sub_resource type="Resource" id="Resource_outmg"]
 script = ExtResource("6_l5uyn")
 folder = "res://sprites/player"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_1jhl0"]
+clip_count = 2
+clip_0/name = &"Title Screen"
+clip_0/stream = ExtResource("11_23ste")
+clip_0/auto_advance = 0
+clip_1/name = &"Title Screen Intro"
+clip_1/stream = ExtResource("12_b06p2")
+clip_1/auto_advance = 1
+clip_1/next_clip = 0
+initial_clip = 1
+_transitions = {
+Vector2i(1, 0): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 3,
+"to_time": 1
+}
+}
 
 [node name="MainMenu" type="Control" unique_id=332821377]
 layout_mode = 3
@@ -38,6 +60,9 @@ offset_left = -6.1035156e-05
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("12_k17ts")]
+position = Vector2(0, 944.765)
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=374553579]
 layout_mode = 0
 offset_left = 1146.0
@@ -46,6 +71,7 @@ offset_right = 1746.0
 offset_bottom = 1027.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 50
 
 [node name="Start" parent="VBoxContainer" unique_id=473195046 instance=ExtResource("1_chmv6")]
 layout_mode = 2
@@ -55,7 +81,7 @@ text = "New Game"
 [node name="Continue" parent="VBoxContainer" unique_id=1291463552 instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
-text = "Continue"
+text = "Credits"
 
 [node name="Options" parent="VBoxContainer" unique_id=1952602703 instance=ExtResource("1_chmv6")]
 layout_mode = 2
@@ -68,6 +94,7 @@ size_flags_vertical = 4
 text = "Exit"
 
 [node name="BlackScreen" parent="." unique_id=559157542 instance=ExtResource("7_0tw43")]
+visible = false
 visibility_layer = 2
 z_index = 2
 layout_mode = 1
@@ -78,9 +105,10 @@ WaitTime = 1.0
 custom_minimum_size = Vector2(900, 300)
 layout_mode = 0
 offset_left = 64.21
-offset_top = 108.9
+offset_top = 156.9
 offset_right = 964.21
-offset_bottom = 421.33
+offset_bottom = 469.33
+pivot_offset = Vector2(440.79, 147.1)
 texture = ExtResource("5_k5y3h")
 expand_mode = 1
 script = ExtResource("11_k5y3h")
@@ -104,7 +132,13 @@ wait_time = 0.5
 one_shot = true
 autostart = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1300872239]
+stream = SubResource("AudioStreamInteractive_1jhl0")
+bus = &"Music"
+script = ExtResource("13_b06p2")
+
 [node name="WhiteFlash" type="ColorRect" parent="." unique_id=658829585]
+visible = false
 z_index = 6
 layout_mode = 1
 anchors_preset = 15
@@ -114,8 +148,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_l5uyn")
 
-[node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("12_k17ts")]
-
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
@@ -123,4 +155,6 @@ script = ExtResource("9_l5uyn")
 [connection signal="animation_finished" from="Player/Animation" to="Player" method="_on_animation_animation_finished"]
 [connection signal="symbol_changed" from="Player/Animation" to="BlackScreen" method="_on_animation_symbol_changed"]
 [connection signal="symbol_changed" from="Player/Animation" to="WhiteFlash" method="_on_animation_symbol_changed"]
+[connection signal="timeout" from="Timer" to="Logo" method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer" to="Player" method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="AudioStreamPlayer" method="_on_timer_timeout"]
