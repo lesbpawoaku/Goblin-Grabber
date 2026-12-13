@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://debu67e4wvil0"]
 
-[ext_resource type="Script" uid="uid://dkf5nugockwum" path="res://scripts/object/breakable_blocks.gd" id="1_ihata"]
+[ext_resource type="Script" uid="uid://bt06qchcowk5g" path="res://scripts/object/breakable_blocks.gd" id="1_ihata"]
 [ext_resource type="Texture2D" uid="uid://bskbxlnxwa608" path="res://sprites/objects/brick.webp" id="1_jjisp"]
+[ext_resource type="PackedScene" uid="uid://bpese76k7qjjq" path="res://scenes/objects/object_detection.tscn" id="3_0nu62"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(136, 138)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(148, 150)
-
-[node name="StaticBody2D" type="StaticBody2D" unique_id=417830522]
+[node name="StaticBody2D" type="StaticBody2D" unique_id=417830522 groups=["BreakableObjectTag"]]
 script = ExtResource("1_ihata")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=254112293]
@@ -17,13 +15,9 @@ scale = Vector2(0.68, 0.68)
 texture = ExtResource("1_jjisp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96932895]
+scale = Vector2(0.97164863, 0.9751036)
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="ThrownDetection" type="Area2D" parent="." unique_id=1086139775]
-collision_layer = 5
-collision_mask = 7
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ThrownDetection" unique_id=1676296108]
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[connection signal="area_entered" from="ThrownDetection" to="." method="_on_thrown_detection_area_entered"]
+[node name="ObjectDetection" parent="." unique_id=347304752 instance=ExtResource("3_0nu62")]
+scale = Vector2(0.9830251, 0.9462127)
+collision_mask = 5

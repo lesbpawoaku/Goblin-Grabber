@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://b3aconhjxc7wn"]
 
 [ext_resource type="Script" uid="uid://bqriky22naviy" path="res://scripts/object/teasure_1.gd" id="1_r6xlg"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_g71pv"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="3_qrdxm"]
+[ext_resource type="Texture2D" uid="uid://l7nlxthvbsp2" path="res://sprites/objects/treasure/treasure-stone.png" id="3_r6xlg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kt0vp"]
 size = Vector2(114, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cgjx"]
-size = Vector2(137, 137.5)
+size = Vector2(148.38162, 95.53279)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6xlg"]
+size = Vector2(94.83584, 97.052155)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g71pv"]
+size = Vector2(149.5, 90.75)
 
 [node name="Teasure1" type="CharacterBody2D" unique_id=2129444812]
 collision_layer = 2
@@ -21,33 +27,31 @@ shape = SubResource("RectangleShape2D_kt0vp")
 
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("3_qrdxm")]
 position = Vector2(7.6293945e-06, -14)
-scale = Vector2(1.4000431, 5.7194443)
+scale = Vector2(2.250481, 3.8135688)
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=731753977]
 position = Vector2(-67.99999, 0)
 
 [node name="CollisionUp" type="CollisionShape2D" parent="CharacterBody2D" unique_id=160570077]
-position = Vector2(68.5, -68.25)
+position = Vector2(71.99999, -45.000004)
 scale = Vector2(1.0109068, 0.9614382)
 shape = SubResource("RectangleShape2D_0cgjx")
 one_way_collision = true
 
-[node name="CollisionRight" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1509344105]
-position = Vector2(68.5, -68.25)
+[node name="CollisionLeft" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1582549010]
+position = Vector2(72.68804, -44.350838)
 rotation = 1.5707964
-scale = Vector2(1.0109068, 0.9614382)
-shape = SubResource("RectangleShape2D_0cgjx")
+scale = Vector2(0.9416094, 1.5107743)
+shape = SubResource("RectangleShape2D_r6xlg")
 one_way_collision = true
 
-[node name="CollisionLeft" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1892221944]
-position = Vector2(68.5, -68.25)
-rotation = -1.5707964
-scale = Vector2(1.0109068, 0.9614382)
-shape = SubResource("RectangleShape2D_0cgjx")
+[node name="CollisionRight" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1221508943]
+position = Vector2(72.24999, -45.375)
+shape = SubResource("RectangleShape2D_g71pv")
 one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=187683567]
-modulate = Color(1, 0.9713334, 0.13999999, 1)
-position = Vector2(0, -67.000015)
-scale = Vector2(1.0732247, 1.0732247)
-texture = ExtResource("2_g71pv")
+position = Vector2(9, -70)
+scale = Vector2(0.4746972, 0.47469726)
+texture = ExtResource("3_r6xlg")

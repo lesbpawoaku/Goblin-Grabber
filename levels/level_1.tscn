@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dk0pwi3g46lvl"]
 
 [ext_resource type="Texture2D" uid="uid://chydnd2fq3spi" path="res://sprites/level/gears-tm-placeholder.webp" id="1_4w0vo"]
+[ext_resource type="PackedScene" uid="uid://7rhqwfo3c4rv" path="res://scenes/level/bg_goblins.tscn" id="1_jkxa6"]
 [ext_resource type="Texture2D" uid="uid://c1rchdfmh1a4d" path="res://sprites/objects/a_tile.png" id="1_k0mgt"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://scenes/player/Player.tscn" id="2_btoec"]
 [ext_resource type="PackedScene" uid="uid://6cwqlqvngm3q" path="res://scenes/enemy/crawblin.tscn" id="5_gwceb"]
@@ -107,6 +108,8 @@ sources/3 = SubResource("TileSetScenesCollectionSource_l53as")
 
 [node name="Level1" type="Node" unique_id=467907007]
 
+[node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("1_jkxa6")]
+
 [node name="CharacterBody2D" parent="." unique_id=1659136104 instance=ExtResource("2_btoec")]
 position = Vector2(290, -74)
 
@@ -144,8 +147,9 @@ grow_horizontal = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=971403925]
 layout_mode = 0
+offset_top = 37.885
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 77.88503
 
 [node name="Crank" parent="CanvasLayer/Control/VBoxContainer" unique_id=1607275659 instance=ExtResource("10_08mmt")]
 layout_mode = 2
@@ -159,5 +163,35 @@ position = Vector2(198, -66)
 [node name="Crate" parent="." unique_id=1133117074 instance=ExtResource("19_7nvrk")]
 position = Vector2(1182, -958)
 
+[connection signal="area_entered" from="TileMapLayer/Spikes" to="TileMapLayer/Spikes" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/Spikes" to="TileMapLayer/Spikes" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240553" to="TileMapLayer/@Area2D@240553" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240553" to="TileMapLayer/@Area2D@240553" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240554" to="TileMapLayer/@Area2D@240554" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240554" to="TileMapLayer/@Area2D@240554" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240555" to="TileMapLayer/@Area2D@240555" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240555" to="TileMapLayer/@Area2D@240555" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240557" to="TileMapLayer/@Area2D@240557" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240557" to="TileMapLayer/@Area2D@240557" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240558" to="TileMapLayer/@Area2D@240558" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240558" to="TileMapLayer/@Area2D@240558" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240559" to="TileMapLayer/@Area2D@240559" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240559" to="TileMapLayer/@Area2D@240559" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240560" to="TileMapLayer/@Area2D@240560" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240560" to="TileMapLayer/@Area2D@240560" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240561" to="TileMapLayer/@Area2D@240561" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240561" to="TileMapLayer/@Area2D@240561" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240562" to="TileMapLayer/@Area2D@240562" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240562" to="TileMapLayer/@Area2D@240562" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240564" to="TileMapLayer/@Area2D@240564" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240564" to="TileMapLayer/@Area2D@240564" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240567" to="TileMapLayer/@Area2D@240567" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240567" to="TileMapLayer/@Area2D@240567" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240568" to="TileMapLayer/@Area2D@240568" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240568" to="TileMapLayer/@Area2D@240568" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240569" to="TileMapLayer/@Area2D@240569" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240569" to="TileMapLayer/@Area2D@240569" method="_on_body_entered"]
+[connection signal="area_entered" from="TileMapLayer/@Area2D@240570" to="TileMapLayer/@Area2D@240570" method="_on_area_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@240570" to="TileMapLayer/@Area2D@240570" method="_on_body_entered"]
 [connection signal="NormalMusic" from="TimeScaling" to="AudioStreamInteractive" method="_on_time_scaling_normal_music"]
 [connection signal="newScale" from="TimeScaling" to="CanvasLayer/Control/VBoxContainer/Crank" method="_on_time_scaling_new_scale"]

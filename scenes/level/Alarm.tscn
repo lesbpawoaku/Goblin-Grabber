@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfbh0buddaeje"]
+
+[ext_resource type="Script" uid="uid://04k35e6x6mbv" path="res://scripts/level/alarm.gd" id="1_cl7uc"]
+
+[node name="CanvasModulate" type="CanvasModulate" unique_id=1898537743]
+color = Color(1, 0.05882353, 0.03137255, 1)
+script = ExtResource("1_cl7uc")
+
+[node name="Showtimer" type="Timer" parent="." unique_id=44563498]
+wait_time = 0.3
+one_shot = true
+
+[node name="Hidetimer" type="Timer" parent="." unique_id=1676431024]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="Showtimer" to="." method="_on_showtimer_timeout"]
+[connection signal="timeout" from="Hidetimer" to="." method="_on_hidetimer_timeout"]

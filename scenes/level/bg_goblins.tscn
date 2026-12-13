@@ -16,17 +16,19 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 script = ExtResource("1_1jhl0")
 
 [node name="Anim" type="Node2D" parent="." unique_id=296978100]
+position = Vector2(1, 0)
 script = ExtResource("1_r64p7")
 symbol_libraries = Array[ExtResource("2_1jhl0")]([SubResource("Resource_g4v7s")])
 symbol = &"backgroundgoblin1"
-frame = 1
+frame = 2
 playing = true
 loop = true
 offset = Vector2(22.49, -11.31)
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="Timer" type="Timer" parent="." unique_id=837619462]
-wait_time = 10.0
+wait_time = 4.0
 autostart = true
+ignore_time_scale = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
