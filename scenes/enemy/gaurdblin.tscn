@@ -35,6 +35,11 @@ symbol_libraries = Array[ExtResource("3_anajt")]([SubResource("Resource_28jdx")]
 symbol = &"guardblin-idle"
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
+[node name="RayCast2D" type="RayCast2D" parent="Enemy/RotationNode" unique_id=310695838]
+position = Vector2(-104, -101)
+target_position = Vector2(-83, 0)
+collision_mask = 4
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=364379878]
 position = Vector2(35, -231)
 shape = SubResource("RectangleShape2D_40ddd")
@@ -50,6 +55,7 @@ position = Vector2(35, -189)
 scale = Vector2(34.50554, 20.243114)
 
 [node name="DetectionRange" type="Area2D" parent="." unique_id=1866818149]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=609592224]
 position = Vector2(100, -222)
