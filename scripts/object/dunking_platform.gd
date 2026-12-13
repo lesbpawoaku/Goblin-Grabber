@@ -12,7 +12,7 @@ var in_area = false
 #		queued = false
 
 func _on_area_2d_body_entered(body):
-	if body.is_in_group("Player") and body.is_on_floor():
+	if body.is_in_group("Player"):
 		in_area = true
 		if enabled:
 			$Timer.start()

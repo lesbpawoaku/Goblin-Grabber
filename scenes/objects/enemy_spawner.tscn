@@ -15,17 +15,18 @@ texture = ExtResource("2_pdxa4")
 wait_time = 5.0
 autostart = true
 
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=564618192]
-position = Vector2(-46, 99)
-rect = Rect2(-157, -584, 588, 594)
-
 [node name="MarkerMiddle" type="Marker2D" parent="." unique_id=1863368847]
-position = Vector2(164, -53)
+position = Vector2(93, -80)
 
 [node name="MarkerLeft" type="Marker2D" parent="." unique_id=1452327138]
-position = Vector2(32, -188)
+position = Vector2(-22, -189)
 
 [node name="MarkerRight" type="Marker2D" parent="." unique_id=719805115]
-position = Vector2(285, -188)
+position = Vector2(210, -188)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1870567623]
+rect = Rect2(-77, -388, 336, 469)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
