@@ -14,10 +14,12 @@ const ACCEL = 25
 const DACCEL = 40
 const CACCEL = 10
 const BOOST = 600
+const ANCHOR_SPEED = 600
+const ANCHOR_BOOST = 300
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 @onready var kicking_box = $KickingBox/CollisionShape2D
-@onready var sfx: AudioStreamPlayer = $WalkSFX
+# @onready var sfx: AudioStreamPlayer = $WalkSFX
 
 
 @export var max_health = 3
@@ -45,6 +47,7 @@ var hurt : bool
 var iframe_timer : int = 100
 var can_take_damage: bool = true
 var super_jump : bool 
+var anchored = true
 
 # NO PLAYER STATE MACHINE FUCK IT 
 
@@ -95,11 +98,17 @@ func _physics_process(_delta):
 	# jump
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		doing_small_jump = false
-		grav_modifier = 0.0
+		if not anchored:
+			grav_modifier = 0.0
+		else:
+			grav_modifier = 0.4
 		jump_timer = true
 		if direction:
 			if not crouching:
-				velocity.x += BOOST * direction
+				if not anchored:
+					velocity.x += BOOST * direction
+				else:
+					velocity.x += ANCHOR_BOOST * direction
 			else:
 				velocity.x += abs(velocity.x) * 0.2 * direction
 		if not crouching:
@@ -195,13 +204,24 @@ func _physics_process(_delta):
 			velocity.x -= DACCEL
 		elif velocity.x < 0:
 			velocity.x += DACCEL
-	if velocity.x > MAX_ACCEL_SPEED:
-		if is_on_floor(): velocity.x -= 10
-		else: velocity.x -= 6
-	elif velocity.x < -MAX_ACCEL_SPEED:
-		if is_on_floor(): velocity.x += 10
-		else: velocity.x += 6
+			
+	
+	if not anchored:
+		if velocity.x > MAX_ACCEL_SPEED:
+			if is_on_floor(): velocity.x -= 10
+			else: velocity.x -= 6
+		elif velocity.x < -MAX_ACCEL_SPEED:
+			if is_on_floor(): velocity.x += 10
+			else: velocity.x += 6
+	else:
+		if velocity.x > ANCHOR_SPEED:
+			if is_on_floor(): velocity.x -= 10
+			else: velocity.x -= 6
+		elif velocity.x < -ANCHOR_SPEED:
+			if is_on_floor(): velocity.x += 10
+			else: velocity.x += 6
 		
+	
 	move_and_slide()
 	
 	#SFX
