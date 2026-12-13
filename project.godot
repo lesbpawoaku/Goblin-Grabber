@@ -17,10 +17,6 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
-[autoload]
-
-Fade="*uid://07vrk33qmmbj"
-
 [display]
 
 window/size/viewport_width=1920
@@ -43,6 +39,7 @@ Broken="Dead state for objects"
 Fragile="For objects that break upon impact"
 Enemy=""
 BreakableObjectTag=""
+KickingBox=""
 
 [input]
 

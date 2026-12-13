@@ -16,7 +16,7 @@ size = Vector2(94.83584, 97.052155)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g71pv"]
 size = Vector2(149.5, 90.75)
 
-[node name="Teasure1" type="CharacterBody2D" unique_id=2129444812]
+[node name="Teasure1" type="CharacterBody2D" unique_id=2129444812 groups=["Treasure"]]
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_r6xlg")

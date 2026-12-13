@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bltuc5pyexybt"]
+
+[sub_resource type="Curve" id="Curve_m8sg4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=892383573]
+emitting = false
+amount = 15
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(15.32, 13.865)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 72.73
+initial_velocity_max = 176.7
+scale_amount_min = 15.0
+scale_amount_max = 30.0
+scale_amount_curve = SubResource("Curve_m8sg4")

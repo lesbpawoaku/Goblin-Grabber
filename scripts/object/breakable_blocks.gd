@@ -1,6 +1,15 @@
 extends StaticBody2D
 
+var collision : bool
+var sprite : bool
 
 func break_object():
-	# particle code stuff yea
+	if collision:
+		$CollisionShape2D.queue_free()
+		collision = false
+	if sprite:
+		$Sprite2D.queue_free()
+		sprite = false
+	$CPUParticles2D.emitting = true
+	await $CPUParticles2D.finished
 	queue_free()

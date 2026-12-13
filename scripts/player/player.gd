@@ -17,6 +17,7 @@ const BOOST = 600
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 @onready var kicking_box = $KickingBox/CollisionShape2D
+@onready var sfx: AudioStreamPlayer = $WalkSFX
 
 
 @export var max_health = 3
@@ -154,6 +155,7 @@ func _physics_process(_delta):
 			grav_modifier = 1.5
 		elif frames_since_jump == 16:
 			if grav_modifier != 1.5: last_jump_type = "high"
+			$SFX/LongJump.play()
 			grav_modifier = 1.5
 	
 	# crouch timer
@@ -202,9 +204,34 @@ func _physics_process(_delta):
 		
 	move_and_slide()
 	
+	#SFX
+	if Input.is_action_just_pressed("Jump"):
+		if last_jump_type == "low":
+			$SFX/QuickJump.play()
+		elif last_jump_type == "medium":
+			$SFX/QuickJump.stop()
+			$SFX/MediumJump.play()
+			
+		elif last_jump_type == "high" and super_jump == false:
+			$SFX/MediumJump.stop()
+			$SFX/LongJump.play()
+			
+		elif last_jump_type == "high" and super_jump == true:
+			$SFX/LongJump.stop()
+			$SFX/SuperJump.play()
+			
+	
+	if animate_symbol_2d.symbol == "wd-walk" or animate_symbol_2d.symbol == "wd-walkhold":
+		match animate_symbol_2d.frame:
+			3:
+				$SFX/WalkSFX.play()
+			9:
+				$SFX/WalkSFX.play()
+	
 	# Animation code held together by duct tape
 	if holding == true:
 		if is_on_floor():
+			animate_symbol_2d.offset.y = -30
 			if direction == 1 and crouching == false:
 				animate_symbol_2d.loop = true
 				animate_symbol_2d.play("wd-walkhold")
@@ -224,6 +251,7 @@ func _physics_process(_delta):
 				animate_symbol_2d.play("wd-jumphold")
 				animate_symbol_2d.loop = false
 	else:
+		animate_symbol_2d.offset.y = 0
 		if is_on_floor():
 			if direction == 1 and crouching == false:
 				animate_symbol_2d.loop = true
@@ -361,6 +389,7 @@ func _on_kicking_box_body_entered(_body: Node2D) -> void:
 
 func death():
 	get_tree().create_timer(2.5).timeout.connect(get_tree().reload_current_scene)
+	#may why the fuck is this your solution
 	global_position = Vector2(-50000, 50000)
 	$CanvasLayer2/DeathScreen.visible = true
 	for audio in get_tree().get_nodes_in_group("Audio"):
