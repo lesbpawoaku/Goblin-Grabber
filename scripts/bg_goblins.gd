@@ -1,6 +1,8 @@
 extends Node2D
 var starting_position
 var rand_position
+var final_position
+var goblin
 @onready var anim: AnimateSymbol2D = $Anim
 
 # Called when the node enters the scene tree for the first time.
@@ -10,21 +12,26 @@ func _ready() -> void:
 	reposition()
 	
 func _on_timer_timeout() -> void:
-	$Timer.wait_time = randf_range(10, 30)
+	$Timer.wait_time = randf_range(1, 2)
 	run()
-	reposition()
-
-
+	
 func reposition():
 	anim.loop = true
 	rand_position = randf()
 	if rand_position > 0.5:
 		global_position.x = 2100
+		final_position = -200
+		anim.flip_h = false
 	else:
-		global_position.x = -40
+		anim.flip_h = true
+		global_position.x = -200
+		final_position = 2100
 		
-	var goblin = round((randf_range(1, 2)))
+	goblin = int(round((randf_range(1, 2))))
 	anim.play("backgroundgoblin" + str(goblin))
-	print(anim.symbol)
+	
 func run():
-	pass
+	var tween = create_tween()
+	tween.tween_property(self,"global_position:x", final_position, 0.8)
+	await tween.finished
+	reposition()

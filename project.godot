@@ -42,6 +42,7 @@ Breakable=""
 Broken="Dead state for objects"
 Fragile="For objects that break upon impact"
 Enemy=""
+BreakableObjectTag=""
 
 [input]
 

@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/TitleScreen.ogg-9c40949d7a2e6df78f9a36eb8ca6a
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
-bpm=0
+bpm=155.0
 beat_count=0
 bar_beats=4

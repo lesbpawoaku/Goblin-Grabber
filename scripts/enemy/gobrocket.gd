@@ -10,6 +10,7 @@ var explosion = preload("res://scenes/objects/explosion.tscn").instantiate()
 var just_grabbed = false
 var just_thrown = false
 var exploded = false
+var anim_state
 
 @onready var animation = $AnimatedSprite2D
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
@@ -58,6 +59,7 @@ func _physics_process(_delta):
 		move_and_slide()
 	else:
 		if not just_grabbed:
+			anim_state = "rocket"
 			$GobrocketFall.freeze = false
 			$GobrocketFall/Gobrocketfall.visible = true
 			$GobrocketFall.reparent(get_tree().current_scene)
@@ -70,9 +72,8 @@ func _physics_process(_delta):
 			animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
-	if explo_timer == explo_time - 50 and "ticking" not in animate_symbol_2d.symbol:
-		animate_symbol_2d.play("rocket-flashing")
-		#animate_symbol_2d.play(str(animation.animation) + "-flashing") \ liam needs to add variants
+	if explo_timer == explo_time - 50 and "ticking":
+		
 
 
 
