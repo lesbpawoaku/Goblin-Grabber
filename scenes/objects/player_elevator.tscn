@@ -83,7 +83,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/normal_font_size = 64
-text = "J"
+text = "I"
 scroll_active = false
 
 [connection signal="body_entered" from="Teleporter" to="." method="_on_area_2d_body_entered"]
