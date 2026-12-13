@@ -1,0 +1,1009 @@
+{
+"AN":{
+"N":"goblins",
+"STI":{
+"SI":{
+"SN":"gobskeeper-walk",
+"FF":0,
+"ST":"G",
+"TRP":{"x":0,"y":0},
+"LP":"PO",
+"MX":[1,0,0,1,639.95,360]
+}},
+"SN":"gobskeeper-walk",
+"TL":{
+"L":[
+{
+"LN":"gobkeeper upper leg",
+"FR":[
+{
+"I":0,
+"DU":7,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[1,0,0,1,17,-470]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0,1,-18.55,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1,0,0.541,1,9.05,-152]
+}}]},{
+"I":7,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[1,0,0.048,0.844,-44.1,-412.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.05},
+"MX":[1,0,0.721,1,-37.75,-150]
+}}]},{
+"I":9,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.5},
+"MX":[0.983,0,0.039,0.855,-35.3,-421.15]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.85},
+"MX":[0.983,0,0.069,1.014,-26.2,69.35]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.1},
+"MX":[0.983,0,0.7,1.014,-31.55,-154.95]
+}}]},{
+"I":10,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.1,"y":355.1},
+"MX":[1,0,0.132,0.922,-25.2,-456.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":24.75,"y":262},
+"MX":[1,0,0.518,1.046,15.5,-162]
+}}]},{
+"I":12,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.1,"y":355.1},
+"MX":[1,0,0.132,0.922,-25.2,-456.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":24.75,"y":262},
+"MX":[1,0,0.518,1.046,15.5,-162]
+}}]},{
+"I":15,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.1,"y":355.1},
+"MX":[1,0,0.132,0.922,-25.2,-456.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":24.75,"y":262},
+"MX":[1,0,0.518,1.046,15.5,-162]
+}}]},{
+"I":17,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.4},
+"MX":[1.034,0,0.068,0.809,-62.9,-387.15]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1.034,0,0.105,0.959,-37.85,77.15]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1.034,0,0.768,0.959,-50.65,-135.15]
+}}]},{
+"I":19,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[1,0,0.048,0.844,-44.1,-412.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.05},
+"MX":[1,0,0.721,1,-37.75,-150]
+}}]},{
+"I":20,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.85,"y":172.45},
+"MX":[0.988,0,-0.002,1.006,24.1,-473.8]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.9,"y":71.8},
+"MX":[0.988,0,-0.002,1.006,-12.05,70.5]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.1},
+"MX":[0.988,0,0.533,1.006,15.7,-154.05]
+}}]},{
+"I":22,
+"DU":5,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[1,0,0,1,17,-470]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0,1,-18.55,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1,0,0.541,1,9.05,-152]
+}}]},{
+"I":27,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[1,0,0.048,0.844,-44.1,-412.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1,0,0.081,1,-30.1,71.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.05},
+"MX":[1,0,0.721,1,-37.75,-150]
+}}]},{
+"I":29,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":280.45,"y":-3.9},
+"MX":[0.991,0,0.049,0.733,-54.85,-417.6]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.85},
+"MX":[0.966,-0.246,0.252,0.971,-19.6,82.8]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":40.8,"y":261},
+"MX":[0.991,-0.022,0.717,0.998,-44.75,-182.8]
+}}]},{
+"I":30,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":241.65,"y":6.4},
+"MX":[0.858,0.541,-0.391,0.736,-35.85,-579.4]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.9,"y":71.75},
+"MX":[0.939,-0.304,0.336,0.956,-219.45,-22.1]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.45,"y":-0.05},
+"MX":[0.984,0.209,0.533,1.129,-174.05,-343.3]
+}}]},{
+"I":32,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":241.65,"y":6.45},
+"MX":[0.858,0.513,-0.391,0.749,-35.85,-571.8]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.7},
+"MX":[0.966,-0.259,0.336,0.945,-231.65,-22.05]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.5,"y":-0.1},
+"MX":[0.984,0.177,0.533,1.112,-174.05,-331.15]
+}}]},{
+"I":35,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":241.7,"y":6.45},
+"MX":[0.907,0.421,-0.311,0.785,-52.3,-557.7]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.75},
+"MX":[1.013,-0.158,0.382,0.928,-215.1,-16.8]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.55,"y":-0.1},
+"MX":[0.992,0.129,0.586,1.085,-163.05,-305.45]
+}}]},{
+"I":37,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[1.035,0,0.068,0.829,-62.9,-401.75]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1.035,0,0.105,0.982,-37.75,73.7]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.05},
+"MX":[1.035,0,0.768,0.982,-50.5,-143.7]
+}}]},{
+"I":39,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.5},
+"MX":[1,0,0.056,0.863,-50,-427.25]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.09,1.023,-31.45,67.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.05},
+"MX":[1,0,0.731,1.023,-41.15,-158.5]
+}}]},{
+"I":40,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[0.976,0,-0.004,1.007,23.25,-475.1]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[0.976,0,-0.004,1.007,-13.45,70.25]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[0.976,0,0.525,1.007,14.3,-154.75]
+}}]}
+]},{
+"LN":"gobkeeper head",
+"FR":[
+{
+"I":0,
+"DU":7,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.85,"y":244.35},
+"MX":[1,0,0,1,-161,-864.6]
+}}]},{
+"I":7,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.3},
+"MX":[0.996,0.09,-0.09,0.996,-191.5,-819.5]
+}}]},{
+"I":9,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.8,"y":244.25},
+"MX":[0.978,0.092,-0.099,1.009,-176.25,-833.5]
+}}]},{
+"I":10,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.35},
+"MX":[0.947,0.32,-0.32,0.947,-58.65,-949.5]
+}}]},{
+"I":12,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.35},
+"MX":[0.947,0.32,-0.32,0.947,-58.65,-949.5]
+}}]},{
+"I":15,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.7,"y":244.4},
+"MX":[0.947,0.291,-0.32,0.957,-58.65,-930.75]
+}}]},{
+"I":17,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.3},
+"MX":[1.032,0.087,-0.072,0.955,-224.25,-777.5]
+}}]},{
+"I":19,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.3},
+"MX":[0.996,0.09,-0.09,0.996,-191.5,-819.5]
+}}]},{
+"I":20,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.85,"y":244.3},
+"MX":[0.988,0,-0.002,1.006,-151,-870.6]
+}}]},{
+"I":22,
+"DU":5,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.85,"y":244.35},
+"MX":[1,0,0,1,-161,-864.6]
+}}]},{
+"I":27,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.75,"y":244.3},
+"MX":[0.996,0.09,-0.09,0.996,-191.5,-819.5]
+}}]},{
+"I":29,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.8,"y":244.3},
+"MX":[0.989,0.091,-0.073,1.004,-207.95,-827.5]
+}}]},{
+"I":30,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":394.9,"y":330.85},
+"MX":[0.988,-0.156,0.156,0.988,-293.85,-787.55]
+}}]},{
+"I":32,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":394.9,"y":330.85},
+"MX":[0.988,-0.156,0.156,0.988,-293.85,-787.55]
+}}]},{
+"I":35,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":223.45,"y":69},
+"MX":[0.998,-0.076,0.105,0.994,-278.5,-791.6]
+}}]},{
+"I":37,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.85,"y":244.3},
+"MX":[1.032,0.089,-0.072,0.978,-224.35,-801.5]
+}}]},{
+"I":39,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.85,"y":244.25},
+"MX":[0.997,0.093,-0.081,1.019,-201.2,-843.5]
+}}]},{
+"I":40,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper head",
+"ST":"MC",
+"TRP":{"x":330.8,"y":244.3},
+"MX":[0.976,0,-0.004,1.007,-148.95,-872.6]
+}}]}
+]},{
+"LN":"gobkeeper upper leg",
+"FR":[
+{
+"I":0,
+"DU":7,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[1,0,0,1,-45.45,-500]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0,1,-107,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.05},
+"MX":[1,0,0.441,1,-51,-182]
+}}]},{
+"I":7,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.45},
+"MX":[1,0,0.048,0.844,-107.95,-437.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1,0,0.621,1,-103.25,-180]
+}}]},{
+"I":9,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":272.7,"y":4.15},
+"MX":[0.973,0.171,-0.025,0.86,-94.75,-493.45]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.85},
+"MX":[0.983,0,0.069,1.014,-133.35,6.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.1},
+"MX":[0.983,0,0.601,1.014,-113.8,-217.35]
+}}]},{
+"I":10,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.7,"y":172.4},
+"MX":[0.732,0.682,-0.54,0.65,-30.2,-639]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":172.25,"y":4.2},
+"MX":[0.994,0.109,-0.029,1.003,-293.75,-200.6]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[0.984,0.178,0.433,1.095,-219,-433.1]
+}}]},{
+"I":12,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.4},
+"MX":[0.746,0.666,-0.526,0.661,-30.55,-634.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":172.3,"y":4.15},
+"MX":[0.992,0.127,-0.047,1.002,-293.75,-194.4]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.1},
+"MX":[0.981,0.195,0.414,1.102,-214.9,-425.6]
+}}]},{
+"I":15,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[0.746,0.644,-0.526,0.677,-30.55,-616.75]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":279.5,"y":-19},
+"MX":[0.997,0.203,0.006,1.005,-326.65,-188.1]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.1},
+"MX":[0.959,0.263,0.303,1.126,-214.25,-402.8]
+}}]},{
+"I":17,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[1.034,0,0.068,0.809,-129.5,-411.45]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.8,"y":71.8},
+"MX":[1.034,0,0.105,0.959,-132.55,48.05]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.1},
+"MX":[1.034,0,0.664,0.959,-118.95,-163.95]
+}}]},{
+"I":19,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.45},
+"MX":[1,0,0.048,0.844,-107.95,-437.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1,0,0.621,1,-103.25,-180]
+}}]},{
+"I":20,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.55},
+"MX":[0.988,0,-0.002,1.006,-37.5,-504]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.75,"y":71.85},
+"MX":[0.988,0,-0.002,1.006,-99.3,40.05]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.1},
+"MX":[0.988,0,0.434,1.006,-43.6,-184.2]
+}}]},{
+"I":22,
+"DU":5,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.5},
+"MX":[1,0,0,1,-45.45,-500]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0,1,-107,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.6,"y":-0.05},
+"MX":[1,0,0.441,1,-51,-182]
+}}]},{
+"I":27,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.45},
+"MX":[1,0,0.048,0.844,-107.95,-437.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.7,"y":-0.05},
+"MX":[1,0,0.621,1,-103.25,-180]
+}}]},{
+"I":29,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.7,"y":172.45},
+"MX":[0.991,0,0.062,0.851,-118.55,-442.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.1},
+"MX":[0.991,0,0.633,1.009,-109.45,-182.5]
+}}]},{
+"I":30,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":131.75,"y":338.5},
+"MX":[1,0,0.095,0.844,-121,-465.9]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":46.05,"y":259.95},
+"MX":[1,0,0.602,1.062,-98.25,-196]
+}}]},{
+"I":32,
+"DU":3,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":131.75,"y":338.5},
+"MX":[1,0,0.095,0.844,-121,-465.9]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":46.05,"y":259.95},
+"MX":[1,0,0.602,1.062,-98.25,-196]
+}}]},{
+"I":35,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":131.75,"y":338.5},
+"MX":[1,0,0.095,0.844,-121,-465.9]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.081,1,-121,41]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":45.85,"y":259.95},
+"MX":[1,0,0.602,1.062,-98.25,-196]
+}}]},{
+"I":37,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.5},
+"MX":[1.035,0,0.068,0.829,-129.45,-426.65]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.9,"y":71.8},
+"MX":[1.035,0,0.105,0.982,-132.45,43.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.55,"y":-0.1},
+"MX":[1.035,0,0.665,0.982,-118.95,-173.2]
+}}]},{
+"I":39,
+"DU":1,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.75,"y":172.45},
+"MX":[1,0,0.056,0.863,-114.05,-453.1]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[1,0,0.09,1.023,-122.65,36.95]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.05},
+"MX":[1,0,0.631,1.023,-106.95,-189.2]
+}}]},{
+"I":40,
+"DU":2,
+"E":[
+{"SI":{
+"SN":"gobskeeper/gobkeeper upper leg",
+"ST":"MC",
+"TRP":{"x":135.8,"y":172.45},
+"MX":[0.976,0,-0.004,1.007,-37.6,-505.3]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper foot",
+"ST":"MC",
+"TRP":{"x":155.85,"y":71.8},
+"MX":[0.976,0,-0.004,1.007,-99.65,39.7]
+}},
+{"SI":{
+"SN":"gobskeeper/gobskeeper leg 2",
+"ST":"MC",
+"TRP":{"x":3.65,"y":-0.1},
+"MX":[0.976,0,0.427,1.007,-44.2,-184.95]
+}}]}
+]}
+]}},
+"SD":{
+"S":[
+{
+"SN":"gobskeeper/gobkeeper upper leg",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.967,0,0,0.993,0,0],
+"N":"0"
+}}]}]}]}},{
+"SN":"gobskeeper/gobskeeper foot",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.967,0,0,0.974,0,0],
+"N":"1"
+}}]}]}]}},{
+"SN":"gobskeeper/gobskeeper leg 2",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.967,0,0,0.795,0,-0.1],
+"N":"2"
+}}]}]}]}},{
+"SN":"gobskeeper/gobkeeper head",
+"TL":{
+"L":[
+{"LN":"Layer 1",
+"FR":[
+{"I":0,
+"DU":1,
+"E":[
+{"ASI":{
+"MX":[0.965,0,0,0.978,0,0],
+"N":"3"
+}}]}]}]}}
+]},
+"MD":{
+"V":"BTA 1.3.0",
+"FLV":"Adobe Animate 22 (WIN 22.0.2.168)",
+"N":"goblins",
+"BGC":"#999999",
+"W":1280,
+"H":720,
+"ASV":3,
+"FRT":24
+}}
