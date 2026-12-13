@@ -7,7 +7,7 @@ extends Node2D
 var state = "idle"
 var detected = false
 var direction = Vector2(0, 0)
-var attack_timer = 0
+var timer = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -24,7 +24,7 @@ func _physics_process(_delta):
 		rotation_node.scale.x = 1
 	
 	
-	if detected and state != "attacking":
+	if detected and state != "attacking" and state != "stunned":
 		state = "gaurding"
 	match state:
 		"idle":
@@ -42,8 +42,8 @@ func _physics_process(_delta):
 				state = "idle"
 			enemy.move_and_slide()
 		"attacking":
-			attack_timer += 1
-			match attack_timer:
+			timer += 1
+			match timer:
 				1:
 					animate_symbol_2d.play("guardblin-punch")
 				3:
@@ -52,7 +52,22 @@ func _physics_process(_delta):
 					$Enemy/DamageBox.monitoring = false
 					animate_symbol_2d.play("guardblin-idle")
 					state = "giving up"
-					attack_timer = 0
+					timer = 0
+		"stunned":
+			$Enemy/DamageBox.monitoring = false
+			timer += 1
+			match timer:
+				8:
+					animate_symbol_2d.flip_h = true
+				16:
+					animate_symbol_2d.flip_h = false
+				24:
+					animate_symbol_2d.flip_h = true
+				32:
+					animate_symbol_2d.flip_h = true
+					$Enemy/DamageBox.monitoring = true
+					state = "giving up"
+		
 
 
 func _on_detection_range_body_entered(body):
@@ -71,3 +86,18 @@ func _on_detection_range_body_exited(body):
 func _on_hurt_body_entered(body):
 	if body.is_in_group("Player"):
 		state = "attacking"
+		
+		
+	
+
+
+func _on_punch_detection_area_entered(area):
+	if area.is_in_group("Deadly") and is_in_group("Thrown") and not is_in_group("Dead"):
+		area.owner.add_to_group("Dead")
+		state = "stunned"
+		timer = 0
+	if area.is_in_group("Explosion") and not is_in_group("Dead"):
+		area.owner.remove_from_group("Deadly")
+		remove_from_group("Deadly")
+		state = "stunned"
+		timer = 0

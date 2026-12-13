@@ -393,4 +393,4 @@ Confirm={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.65122765, 0.7804188, 0.77654487, 1)
+environment/defaults/default_clear_color=Color(0.13475257, 0.20192182, 0.20192891, 1)

@@ -17,12 +17,16 @@ func _physics_process(_delta):
 		player.anchored = true
 	else:
 		if is_in_group("Thrown"):
-			player.anchored = true
+			player.anchored = false
 			add_to_group("Deadly")
 		else:
 			remove_from_group("Deadly")
 
-		
-	
 
-		
+
+func _on_enemy_detection_area_area_entered(area):
+	if area.is_in_group("Deadly") and is_in_group("Thrown") and not is_in_group("Dead"):
+		area.owner.add_to_group("Dead")
+	if area.is_in_group("Explosion") and not is_in_group("Dead"):
+		area.owner.remove_from_group("Deadly")
+		remove_from_group("Deadly")
