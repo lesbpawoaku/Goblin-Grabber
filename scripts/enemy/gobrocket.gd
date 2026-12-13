@@ -72,8 +72,8 @@ func _physics_process(_delta):
 			animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
-	if explo_timer == explo_time - 50 and "ticking":
-		
+	#if explo_timer == explo_time - 50 and "ticking":
+		#
 
 
 

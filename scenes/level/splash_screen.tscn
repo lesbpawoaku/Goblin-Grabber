@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0j68m3yugj8g"]
 
 [ext_resource type="Script" uid="uid://7g8pedm3ghym" path="res://scenes/level/splash_screen.gd" id="1_v1koc"]
-[ext_resource type="Texture2D" uid="uid://7dqc458dsdsk" path="res://sprites/gui/Man.webp" id="2_1yie1"]
+[ext_resource type="Texture2D" uid="uid://y8jtyy2tb74d" path="res://menu/placeholderintro.png" id="2_1yie1"]
 
 [node name="SplashScreen" type="Control" unique_id=1307851209]
 layout_mode = 3
