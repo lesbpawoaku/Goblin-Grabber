@@ -372,9 +372,9 @@ Confirm={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 74,
+"physical_keycode": 73,
 "key_label": 0,
-"unicode": 106,
+"unicode": 105,
 "location": 0,
 "echo": false,
 "script": null

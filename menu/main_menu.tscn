@@ -96,11 +96,18 @@ texture = ExtResource("5_bnl5v")
 position = Vector2(0, 944.765)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=374553579]
-layout_mode = 0
-offset_left = 1146.0
-offset_top = 77.0
-offset_right = 1746.0
-offset_bottom = 1027.0
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -821.0
+offset_top = -200.0
+offset_right = -221.0
+offset_bottom = 750.0
+grow_horizontal = 0
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 50
@@ -109,16 +116,6 @@ theme_override_constants/separation = 50
 layout_mode = 2
 size_flags_vertical = 4
 text = "New Game"
-
-[node name="Continue" parent="VBoxContainer" unique_id=1291463552 instance=ExtResource("1_chmv6")]
-layout_mode = 2
-size_flags_vertical = 4
-text = "Credits"
-
-[node name="Options" parent="VBoxContainer" unique_id=1952602703 instance=ExtResource("1_chmv6")]
-layout_mode = 2
-size_flags_vertical = 4
-text = "Options"
 
 [node name="Quit" parent="VBoxContainer" unique_id=1986406033 instance=ExtResource("1_chmv6")]
 layout_mode = 2
@@ -166,7 +163,6 @@ autostart = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1300872239]
 stream = SubResource("AudioStreamInteractive_1jhl0")
-bus = &"Music"
 script = ExtResource("13_b06p2")
 
 [node name="WhiteFlash" type="ColorRect" parent="." unique_id=658829585]
@@ -181,12 +177,10 @@ grow_vertical = 2
 script = ExtResource("9_l5uyn")
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="animation_finished" from="Player/Animation" to="Player" method="_on_animation_animation_finished"]
 [connection signal="symbol_changed" from="Player/Animation" to="BlackScreen" method="_on_animation_symbol_changed"]
 [connection signal="symbol_changed" from="Player/Animation" to="WhiteFlash" method="_on_animation_symbol_changed"]
-[connection signal="timeout" from="Timer" to="Logo" method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer" to="Player" method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="Logo" method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer" to="AudioStreamPlayer" method="_on_timer_timeout"]

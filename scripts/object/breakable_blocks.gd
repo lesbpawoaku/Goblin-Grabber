@@ -1,7 +1,7 @@
 extends StaticBody2D
 
 var collision : bool
-var sprite : bool
+var sprite : bool = true
 
 func break_object():
 	if collision:

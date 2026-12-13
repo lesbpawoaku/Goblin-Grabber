@@ -228,17 +228,7 @@ func _physics_process(_delta):
 	
 	#SFX
 	if Input.is_action_just_pressed("Jump"):
-		if last_jump_type == "low":
-			$SFX/QuickJump.play()
-		elif last_jump_type == "medium":
-			$SFX/QuickJump.stop()
-			$SFX/MediumJump.play()
-			
-		elif last_jump_type == "high" and super_jump == false:
-			$SFX/MediumJump.stop()
-			$SFX/LongJump.play()
-			
-		elif last_jump_type == "high" and super_jump == true:
+		if last_jump_type == "high" and super_jump == true:
 			$SFX/LongJump.stop()
 			$SFX/SuperJump.play()
 			
@@ -386,6 +376,8 @@ func instakill():
 func heal():
 	if current_health < max_health:
 		current_health += 3
+		if current_health > max_health:
+			current_health = 5
 		healthChanged.emit(current_health)
 	
 func start_kick():
