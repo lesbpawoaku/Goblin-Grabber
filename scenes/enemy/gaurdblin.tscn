@@ -12,11 +12,14 @@ folder = "res://sprites/enemy/guardblin"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxdov"]
+size = Vector2(680, 396)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_40ddd"]
 size = Vector2(286, 452)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxdov"]
-size = Vector2(680, 396)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rir4"]
+size = Vector2(323, 56)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hbdq7"]
 radius = 997.0005
@@ -25,6 +28,8 @@ radius = 997.0005
 script = ExtResource("1_mxdov")
 
 [node name="Enemy" type="CharacterBody2D" parent="." unique_id=944261637]
+collision_layer = 2
+collision_mask = 4
 
 [node name="RotationNode" type="Node2D" parent="Enemy" unique_id=1111401623]
 
@@ -34,10 +39,6 @@ script = ExtResource("2_ukvii")
 symbol_libraries = Array[ExtResource("3_anajt")]([SubResource("Resource_28jdx")])
 symbol = &"guardblin-idle"
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=364379878]
-position = Vector2(35, -231)
-shape = SubResource("RectangleShape2D_40ddd")
 
 [node name="PunchDetection" type="Area2D" parent="Enemy" unique_id=1791692003]
 
@@ -49,12 +50,22 @@ shape = SubResource("RectangleShape2D_mxdov")
 position = Vector2(35, -189)
 scale = Vector2(34.50554, 20.243114)
 
+[node name="FloorCollision" type="CollisionShape2D" parent="Enemy" unique_id=364379878]
+position = Vector2(35, -231)
+shape = SubResource("RectangleShape2D_40ddd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=126005010]
+position = Vector2(31, -433)
+shape = SubResource("RectangleShape2D_0rir4")
+one_way_collision = true
+
 [node name="DetectionRange" type="Area2D" parent="." unique_id=1866818149]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=609592224]
 position = Vector2(100, -222)
 shape = SubResource("CircleShape2D_hbdq7")
 
+[connection signal="area_entered" from="Enemy/PunchDetection" to="." method="_on_punch_detection_area_entered"]
 [connection signal="body_entered" from="Enemy/PunchDetection" to="." method="_on_hurt_body_entered"]
 [connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
 [connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]
