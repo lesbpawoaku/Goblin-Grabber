@@ -1,5 +1,5 @@
 extends CharacterBody2D	
-
+var player
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
 	remove_from_group("Dead")
@@ -12,12 +12,17 @@ func _physics_process(_delta):
 	if is_in_group("Grabbed"):
 		$FloorCollision.disabled = true
 	move_and_slide()
+	if is_in_group("Grabbed"):
+		player = get_tree().get_first_node_in_group("Player")
+		player.anchored = true
+	else:
+		if is_in_group("Thrown"):
+			player.anchored = true
+			add_to_group("Deadly")
+		else:
+			remove_from_group("Deadly")
+
+		
 	
-func _input(event):
-	if event.is_action_pressed("Jump") and is_in_group("Grabbed"):
-		var player = get_tree().get_first_node_in_group("Player")
-		if player.can_fly:
-			player.can_fly = false
-			player.grav_modifier = 1
-			player.velocity.y = -2000
+
 		

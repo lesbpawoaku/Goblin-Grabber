@@ -18,19 +18,21 @@ func _ready():
 	enemy_pool.append(crawlbin)
 	enemy_pool.append(crawlbin)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta):
-	pass
 	
 func spawn(list, pos):
+	$AnimateSymbol2D.play("elevator2-open")
 	var enemy = list.pick_random().instantiate()
 	get_tree().current_scene.add_child(enemy)
 	enemy.global_position = pos
+	await $AnimateSymbol2D.animation_finished
+	$AnimateSymbol2D.play("elevator2-halfopen")
+	await $AnimateSymbol2D.animation_finished
+	$AnimateSymbol2D.play("elevator2")
 	
 func _on_timer_timeout():
 	cycles += 1
 	if active:
-		if cycles <= spawn_rate:
+		if cycles >= spawn_rate:
 			cycles = 0
 			match spawn_amount:
 				1:
