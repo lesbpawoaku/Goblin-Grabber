@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ditde0tyn410v"]
+
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_icbw7"]
+[ext_resource type="Script" uid="uid://crkvrcvwr8kks" path="res://scripts/enemy/gobskeeper.gd" id="1_qh0ew"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh0ew"]
+
+[node name="Gobskeeper" type="CharacterBody2D" unique_id=191541497]
+script = ExtResource("1_qh0ew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1360583414]
+shape = SubResource("RectangleShape2D_qh0ew")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=1257956370]
+script = ExtResource("1_icbw7")
+metadata/_custom_type_script = "uid://c5ju3u657fyae"

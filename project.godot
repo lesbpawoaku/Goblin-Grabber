@@ -40,7 +40,6 @@ Fragile="For objects that break upon impact"
 Enemy=""
 BreakableObjectTag=""
 KickingBox=""
-GUI=""
 
 [input]
 

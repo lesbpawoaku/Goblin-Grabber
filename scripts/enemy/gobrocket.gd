@@ -42,8 +42,8 @@ func _physics_process(_delta):
 			velocity.x = 100 * direction
 			explo_timer = 0
 			just_thrown = true
-		if str(animate_symbol_2d.symbol) != "rocket-flashing":
-			animate_symbol_2d.play("rocket")
+		if animate_symbol_2d.symbol != "rocket-flashing":
+			animate_symbol_2d.play("rocket-flame")
 		velocity.y = 0
 		if abs(velocity.x) > 600: velocity.x += 15 * direction
 		
@@ -72,11 +72,7 @@ func _physics_process(_delta):
 			animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
-	#if explo_timer == explo_time - 50 and "ticking":
-		#
-
-
-
+#	if explo_timer == explo_time - 50:
 		
 func explode():
 	if not exploded:

@@ -102,6 +102,7 @@ anchor_bottom = 1.0
 grow_vertical = 0
 
 [node name="GameOver" type="ColorRect" parent="CanvasLayer2" unique_id=1891523993]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -145,17 +146,20 @@ size_flags_vertical = 0
 theme = ExtResource("8_ejd4k")
 theme_override_font_sizes/normal_font_size = 150
 bbcode_enabled = true
-text = "[shake]YOU DIED"
+text = "[shake shake rate=10.0]YOU DIED"
 
 [node name="Try Again?" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer" unique_id=473195046 instance=ExtResource("9_2xrq6")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme = ExtResource("8_ejd4k")
 text = "Try Again?"
 
 [node name="Exit" parent="CanvasLayer2/GameOver/PanelContainer/MarginContainer/VBoxContainer" unique_id=1561382858 instance=ExtResource("9_2xrq6")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("8_ejd4k")
 text = "Exit"
 
