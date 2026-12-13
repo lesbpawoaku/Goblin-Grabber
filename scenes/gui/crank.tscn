@@ -129,8 +129,8 @@ position = Vector2(-647.995, -300.445)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("14_j63mk")
 symbol_libraries = Array[ExtResource("15_aigxo")]([SubResource("Resource_220eg")])
-symbol = &"crankgoblin-crank"
-frame = 6
+symbol = &"crankgoblin-rise"
+frame = 9
 offset = Vector2(30, 100)
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 

@@ -2,34 +2,45 @@
 
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_icbw7"]
 [ext_resource type="Script" uid="uid://crkvrcvwr8kks" path="res://scripts/enemy/gobskeeper.gd" id="1_qh0ew"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="3_b43yd"]
 [ext_resource type="Script" uid="uid://obfhyy6801c" path="res://scripts/object/insta_kill.gd" id="3_tb3l6"]
-[ext_resource type="Texture2D" uid="uid://7dqc458dsdsk" path="res://sprites/gui/Man.webp" id="3_wjeai"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_rcqlv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qh0ew"]
-size = Vector2(46, 208)
+size = Vector2(414, 276)
+
+[sub_resource type="Resource" id="Resource_2xrq6"]
+script = ExtResource("4_rcqlv")
+folder = "res://sprites/enemy/gobskeeper"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wjeai"]
-size = Vector2(93, 76)
+size = Vector2(414, 178)
 
 [node name="Gobskeeper" type="CharacterBody2D" unique_id=191541497]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_qh0ew")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1360583414]
+position = Vector2(-28, 441)
 shape = SubResource("RectangleShape2D_qh0ew")
 
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=1257956370]
 script = ExtResource("1_icbw7")
+symbol_libraries = Array[ExtResource("3_b43yd")]([SubResource("Resource_2xrq6")])
+symbol = &"gobskeeper-walk"
+frame = 26
+playing = true
+loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="InstaKill" type="Area2D" parent="." unique_id=2015048044]
 script = ExtResource("3_tb3l6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InstaKill" unique_id=695449490]
-position = Vector2(1.5, 64)
+position = Vector2(-28, 471)
 shape = SubResource("RectangleShape2D_wjeai")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1971791526]
-scale = Vector2(0.1285347, 0.44176707)
-texture = ExtResource("3_wjeai")
 
 [connection signal="body_entered" from="InstaKill" to="InstaKill" method="_on_body_entered"]

@@ -6,7 +6,6 @@ var tween
 func _ready():
 	texture_rect.visible = false
 	$Teleporter.monitoring = false
-	$Sprite2D.modulate.a = 0.5
 
 func _input(_event: InputEvent) -> void:
 	if can_leave == true and Input.is_action_just_pressed("Confirm"):
@@ -17,7 +16,6 @@ func _input(_event: InputEvent) -> void:
 func _on_power_switch_body_entered(body):
 	if body.is_in_group("Treasure") and body.is_in_group("Thrown"):
 		$Teleporter.monitoring = true
-		$Sprite2D.modulate.a = 1.0
 		body.queue_free()
 
 
@@ -48,10 +46,11 @@ func _on_area_2d_body_entered(body):
 		#var next_level_path = "res://levels/level_" + str(next_level_number) + ".tscn"
 			
 func _on_teleporter_body_exited(_body: Node2D) -> void:
-	texture_rect.visible = false
-	can_leave = false
-	tween.kill()
-	$AnimateSymbol2D.play("elevator1")
+	if _body.is_in_group("Player"):
+		texture_rect.visible = false
+		can_leave = false
+		tween.kill()
+		$AnimateSymbol2D.play("elevator1")
 
 func next_level():
 	var player = get_tree().get_first_node_in_group("Player")

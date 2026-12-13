@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cuoaur7tb5sgb"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ls5c6"]
 [ext_resource type="Script" uid="uid://d2c6s115falkf" path="res://scripts/object/crate.gd" id="1_xu5n6"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="2_xu5n6"]
+[ext_resource type="Texture2D" uid="uid://d0whqst22dh68" path="res://sprites/objects/wood.png" id="4_i7bfj"]
 [ext_resource type="PackedScene" uid="uid://bpese76k7qjjq" path="res://scenes/objects/object_detection.tscn" id="4_m8sg4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m8sg4"]
@@ -53,6 +53,6 @@ collision_mask = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728094956]
 modulate = Color(0.2819858, 0.1431911, 0.020049779, 0.60784316)
-position = Vector2(0, -67.000015)
-scale = Vector2(1.0732247, 1.0732247)
-texture = ExtResource("1_ls5c6")
+position = Vector2(0, -70.000015)
+scale = Vector2(0.13737373, 0.14285718)
+texture = ExtResource("4_i7bfj")

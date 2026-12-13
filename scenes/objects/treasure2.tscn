@@ -2,21 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dhpk2igoviouu" path="res://scripts/object/treasure_2.gd" id="1_wvpfa"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="2_iy2la"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_xudy2"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="4_fx13i"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="5_ywf2s"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_3k2j1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4euy"]
 size = Vector2(145, 144)
+
+[sub_resource type="Resource" id="Resource_w75he"]
+script = ExtResource("6_3k2j1")
+folder = "res://sprites/objects/treasure/propeller"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
 [node name="Treasure2" type="CharacterBody2D" unique_id=1926355532 groups=["Treasure"]]
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_wvpfa")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=281246620]
-modulate = Color(0.81, 0.351, 0, 1)
-position = Vector2(4.000002, -4.000002)
-scale = Vector2(1.1467794, 1.1475787)
-texture = ExtResource("3_xudy2")
 
 [node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("2_iy2la")]
 position = Vector2(0.99999857, 66.999985)
@@ -25,3 +27,11 @@ scale = Vector2(1.7717726, 1.0799985)
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1349090625]
 position = Vector2(3.5, -5)
 shape = SubResource("RectangleShape2D_i4euy")
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2019447580]
+position = Vector2(3.85, -12.7)
+scale = Vector2(0.61, 0.61)
+script = ExtResource("4_fx13i")
+symbol_libraries = Array[ExtResource("5_ywf2s")]([SubResource("Resource_w75he")])
+symbol = &"propeller"
+metadata/_custom_type_script = "uid://c5ju3u657fyae"

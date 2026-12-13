@@ -6,6 +6,7 @@ extends Control
 @export var tutorial : bool
 var cranktimes = 0
 var infcrank = false
+var crankspeed : float = 1.0
 
 var random_position : Vector2
 func _ready():
@@ -22,6 +23,7 @@ func _on_time_scaling_new_scale(time: int) -> void:
 		infcrank = true
 
 func crank_fall():
+	crankspeed += 0.3
 	crank_goblin.offset.x = 0
 	crank_goblin.offset.y = 0
 	crank_goblin.loop = false
@@ -43,8 +45,8 @@ func _on_crank_goblin_animation_finished() -> void:
 		crank_goblin.play("crankgoblin-crank")
 	if crank_goblin.symbol == "crankgoblin-crank":
 		if infcrank == true:
-			return
+			crank_goblin.speed_scale = 5
 		else:
-			crank_goblin.speed_scale = 2
-			await get_tree().create_timer(4.5).timeout
+			crank_goblin.speed_scale = crankspeed
+			await get_tree().create_timer(3).timeout
 			crank_rise()

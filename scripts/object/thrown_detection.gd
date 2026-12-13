@@ -4,9 +4,6 @@ func _ready() -> void:
 	pass
 
 
-func check():
-	if owner.is_in_group("BreakableObjectTag"):
-		owner.break_object()
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -20,3 +17,6 @@ func _on_area_entered(area: Area2D) -> void:
 				check()
 			else:
 				check()
+func check():
+	if owner.is_in_group("BreakableObjectTag"):
+		owner.break_object()

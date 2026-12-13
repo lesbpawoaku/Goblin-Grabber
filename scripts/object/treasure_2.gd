@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +16,9 @@ func _physics_process(_delta):
 	elif not is_in_group("Grabbed"):
 		$FloorCollision.disabled = false
 		velocity.y += 55
+		animate_symbol_2d.playing = false
+	else:
+		animate_symbol_2d.playing = true
 	if is_in_group("Grabbed"):
 		$FloorCollision.disabled = true
 	move_and_slide()
