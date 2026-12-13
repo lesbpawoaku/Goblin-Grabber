@@ -69,7 +69,6 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
 symbol = &"wd-jump"
-frame = 7
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -107,4 +106,4 @@ stream = SubResource("AudioStreamPolyphonic_vjtdm")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="animation_finished" from="AnimateSymbol2D" to="." method="_on_animate_symbol_2d_animation_finished"]
-[connection signal="body_entered" from="KickingBox" to="." method="_on_kicking_box_body_entered"]
+[connection signal="area_entered" from="KickingBox" to="." method="_on_kicking_box_area_entered"]

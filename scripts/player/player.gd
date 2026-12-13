@@ -48,6 +48,7 @@ var super_jump : bool
 # NO PLAYER STATE MACHINE FUCK IT 
 
 func _ready():
+	print("you can do it casey. indie games make better life make.")
 	heart_containers.setMaxHearts(max_health)
 	add_to_group("Player")
 	$CanvasLayer2/DeathScreen.hide()
@@ -354,9 +355,7 @@ func _on_animate_symbol_2d_animation_finished() -> void:
 	kicking = false
 
 
-func _on_kicking_box_body_entered(_body: Node2D) -> void:
-	velocity.x = 1000 * -facing
-	velocity.y = -500
+
 
 
 func death():
@@ -367,3 +366,8 @@ func death():
 		audio.volume_linear = 0.0
 	$DeathSFX.play()
 	
+
+
+func _on_kicking_box_area_entered(_area):
+	velocity.x = 1000 * -facing
+	velocity.y = -500
