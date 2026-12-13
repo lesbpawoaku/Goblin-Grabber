@@ -40,7 +40,7 @@ Vector2i(0, -1): {
 [node name="CharacterBody2D" parent="." unique_id=1659136104 instance=ExtResource("1_ilhis")]
 position = Vector2(742, -7)
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=559799092]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=559799092 groups=["Camera"]]
 position = Vector2(0, -277)
 zoom = Vector2(0.5, 0.5)
 drag_horizontal_enabled = true
@@ -86,7 +86,7 @@ stream = SubResource("AudioStreamInteractive_0fvvq")
 bus = &"Music"
 script = ExtResource("8_gdrka")
 
-[node name="Teasure1" parent="." unique_id=2129444812 instance=ExtResource("9_vvqp3")]
+[node name="Teasure1" parent="." unique_id=2129444812 groups=["Treasure"] instance=ExtResource("9_vvqp3")]
 position = Vector2(5212, 1628)
 
 [node name="Crate" parent="." unique_id=1133117074 instance=ExtResource("10_bp3yb")]

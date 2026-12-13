@@ -81,8 +81,15 @@ position = Vector2(22.635, -88.385)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("5_c3xxp")
 symbol_libraries = Array[ExtResource("6_npwbq")]([SubResource("Resource_g4v7s")])
+<<<<<<< Updated upstream
 symbol = &"wd-walk"
 frame = 11
+=======
+symbol = &"wd-jump"
+frame = 5
+playing = true
+loop = true
+>>>>>>> Stashed changes
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=529884919]

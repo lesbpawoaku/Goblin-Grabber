@@ -2,16 +2,10 @@
 
 [ext_resource type="FontFile" uid="uid://cm3knnm6im5bj" path="res://fonts/Fiction Pixel v5 (Improved Spacing).ttf" id="1_5q4xp"]
 [ext_resource type="FontFile" uid="uid://cjchk7pmts4ys" path="res://menu/Fiction Pixel v5.ttf" id="1_723pw"]
+[ext_resource type="StyleBox" uid="uid://bw4niadh460hf" path="res://menu/default_style.tres" id="2_klma7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqkq4"]
 bg_color = Color(0.3229519, 0.7053958, 1.92523e-07, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q4xp"]
-bg_color = Color(0, 0, 0, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
@@ -32,7 +26,7 @@ default_font = ExtResource("1_723pw")
 Button/font_sizes/font_size = 55
 Button/fonts/font = ExtResource("1_5q4xp")
 Button/styles/hover = SubResource("StyleBoxFlat_jqkq4")
-Button/styles/normal = SubResource("StyleBoxFlat_5q4xp")
+Button/styles/normal = ExtResource("2_klma7")
 Button/styles/pressed = SubResource("StyleBoxFlat_klma7")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_723pw")
 RichTextLabelTitle/base_type = &"RichTextLabel"

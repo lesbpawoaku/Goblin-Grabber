@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://o7fx6r8ff1u6" path="res://menu/player_menu.gd" id="3_s8mfa"]
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="4_0tw43"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="5_k5y3h"]
+[ext_resource type="Script" path="res://menu/button.gd" id="5_lb3k0"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="5_youj7"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_l5uyn"]
 [ext_resource type="PackedScene" uid="uid://07vrk33qmmbj" path="res://menu/fade.tscn" id="7_0tw43"]
@@ -76,21 +77,25 @@ size_flags_vertical = 4
 layout_mode = 2
 size_flags_vertical = 4
 text = "New Game"
+script = ExtResource("5_lb3k0")
 
 [node name="Continue" parent="VBoxContainer" unique_id=1291463552 instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
-text = "Continue"
+text = "Credits"
+script = ExtResource("5_lb3k0")
 
 [node name="Options" parent="VBoxContainer" unique_id=1952602703 instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
 text = "Options"
+script = ExtResource("5_lb3k0")
 
 [node name="Quit" parent="VBoxContainer" unique_id=1986406033 instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
 text = "Exit"
+script = ExtResource("5_lb3k0")
 
 [node name="BlackScreen" parent="." unique_id=559157542 instance=ExtResource("7_0tw43")]
 visible = false
@@ -147,9 +152,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_l5uyn")
 
+[connection signal="mouse_entered" from="VBoxContainer/Start" to="VBoxContainer/Start" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Start" to="VBoxContainer/Start" method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Continue" to="VBoxContainer/Continue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Continue" to="VBoxContainer/Continue" method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Options" to="VBoxContainer/Options" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Options" to="VBoxContainer/Options" method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Quit" to="VBoxContainer/Quit" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Quit" to="VBoxContainer/Quit" method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="animation_finished" from="Player/Animation" to="Player" method="_on_animation_animation_finished"]
 [connection signal="symbol_changed" from="Player/Animation" to="BlackScreen" method="_on_animation_symbol_changed"]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c48pwp4lhfnfr"]
+
+[ext_resource type="Script" uid="uid://bs3jjidwymdeh" path="res://scripts/bg_goblinslevel.gd" id="1_ob61p"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="2_qmuyg"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="3_wu36j"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_ag7e1"]
+
+[sub_resource type="Resource" id="Resource_g4v7s"]
+script = ExtResource("4_ag7e1")
+folder = "res://sprites/level/BGgoblins"
+movie_clips_play = true
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[node name="Node2D" type="Node2D" unique_id=799362194]
+script = ExtResource("1_ob61p")
+
+[node name="Anim" type="Node2D" parent="." unique_id=296978100]
+position = Vector2(1, 0)
+script = ExtResource("2_qmuyg")
+symbol_libraries = Array[ExtResource("3_wu36j")]([SubResource("Resource_g4v7s")])
+symbol = &"backgroundgoblin1"
+frame = 3
+playing = true
+loop = true
+offset = Vector2(22.49, -11.31)
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+[node name="Timer" type="Timer" parent="." unique_id=837619462]
+wait_time = 4.0
+autostart = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
