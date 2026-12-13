@@ -1,9 +1,23 @@
 [gd_scene format=3 uid="uid://bityedkak2ra8"]
 
-[ext_resource type="Script" uid="uid://dk8ghubevv2jc" path="res://scripts/menu/main_menu.gd" id="1_j0t7f"]
+[sub_resource type="GDScript" id="GDScript_jc4t8"]
+script/source = "extends Node2D
+
+
+func _on_start_game_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://levels/level_1.tscn\")
+
+
+func _on_options_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
+"
 
 [node name="Main Menu" type="Node2D" unique_id=930089085]
-script = ExtResource("1_j0t7f")
+script = SubResource("GDScript_jc4t8")
 
 [node name="Control" type="Control" parent="." unique_id=271620872]
 layout_mode = 3
