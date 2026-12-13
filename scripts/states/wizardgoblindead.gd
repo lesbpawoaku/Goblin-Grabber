@@ -11,6 +11,7 @@ var knockback : bool
 # Called when the node enters the scene tree for the first time.
 func Enter():
 	$"../../CharacterBody2D/CollisionShape2D".disabled = true
+	$"../../AudioStreamPlayer2D".play()
 	owner.velocity = Vector2(0, 0)
 	animate_symbol_2d.play("wizardgoblin-dead")
 	floor_collision.disabled = true

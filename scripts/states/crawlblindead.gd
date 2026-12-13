@@ -12,6 +12,7 @@ var knockback : bool
 
 # Called when the node enters the scene tree for the first time.
 func Enter():
+	$"../../AudioStreamPlayer2D".play()
 	Entity.velocity = Vector2(0, 0)
 	animate_symbol_2d.play("crawlblin-dead")
 	floor_collision.disabled = true

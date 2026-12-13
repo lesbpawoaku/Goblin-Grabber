@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://balbl6usnv51x"
+path="res://.godot/imported/Wizard Death 4(1).mp3-3cd3e289ab58429441eae2d3ade0b295.mp3str"
+
+[deps]
+
+source_file="res://sounds/SFX/Wizard Death 4(1).mp3"
+dest_files=["res://.godot/imported/Wizard Death 4(1).mp3-3cd3e289ab58429441eae2d3ade0b295.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cd5shy76h5fwk"
+path="res://.godot/imported/Goblin 4.wav-fd66024058c991e01120a800da59f8fa.sample"
+
+[deps]
+
+source_file="res://sounds/SFX/Goblin 4.wav"
+dest_files=["res://.godot/imported/Goblin 4.wav-fd66024058c991e01120a800da59f8fa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

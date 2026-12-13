@@ -148,7 +148,7 @@ layout_mode = 2
 
 [node name="PlayerElevator" parent="." unique_id=1769557320 instance=ExtResource("6_vm7no")]
 position = Vector2(810, -57)
-next_level_path = "level_2"
+next_level_path = "level_1"
 
 [node name="TimeScaling" parent="." unique_id=435370015 instance=ExtResource("7_ep78u")]
 timer_toggle = false

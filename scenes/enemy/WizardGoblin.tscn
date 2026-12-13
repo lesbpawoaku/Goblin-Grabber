@@ -12,6 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://cxskeewlxc2qf" path="res://scenes/objects/enemy_detection.tscn" id="10_idxou"]
 [ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="11_1ktnj"]
 [ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="12_rrvnm"]
+[ext_resource type="AudioStream" uid="uid://c7jwiiojgf52h" path="res://sounds/SFX/Wizard 1.wav" id="13_i08kl"]
+[ext_resource type="AudioStream" uid="uid://dautef0u604e1" path="res://sounds/SFX/Wizard 2.wav" id="14_n6ehv"]
+[ext_resource type="AudioStream" uid="uid://cqlyo3lnwwgie" path="res://sounds/SFX/Wizard 3.wav" id="15_3ujfd"]
+[ext_resource type="AudioStream" uid="uid://bwhip763warf8" path="res://sounds/SFX/Wizard 4.wav" id="16_2xbgw"]
+[ext_resource type="AudioStream" uid="uid://br0fcd46tkb53" path="res://sounds/SFX/Wizard 5.wav" id="17_024h3"]
+[ext_resource type="AudioStream" uid="uid://balbl6usnv51x" path="res://sounds/SFX/Wizard Death 4(1).mp3" id="18_midn5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(133, 21)
@@ -26,6 +32,15 @@ script = ExtResource("3_6cqpo")
 folder = "res://sprites/enemy/wizardgoblin"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g81cc"]
+streams_count = 6
+stream_0/stream = ExtResource("13_i08kl")
+stream_1/stream = ExtResource("14_n6ehv")
+stream_2/stream = ExtResource("15_3ujfd")
+stream_3/stream = ExtResource("16_2xbgw")
+stream_4/stream = ExtResource("17_024h3")
+stream_5/stream = ExtResource("18_midn5")
 
 [node name="WizardGoblin" type="CharacterBody2D" unique_id=471430738 groups=["Deadly"]]
 z_index = 4
@@ -104,6 +119,9 @@ position = Vector2(-72, -7)
 [node name="Projectile timer" type="Timer" parent="." unique_id=375627921]
 wait_time = 2.0
 one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1786207332]
+stream = SubResource("AudioStreamRandomizer_g81cc")
 
 [connection signal="area_entered" from="EnemyDetection" to="." method="_on_enemy_detection_area_entered"]
 [connection signal="animation_finished" from="RotationNode/AnimateSymbol2D" to="StateMachine/WizardGoblinShoot" method="_on_animate_symbol_2d_animation_finished"]
