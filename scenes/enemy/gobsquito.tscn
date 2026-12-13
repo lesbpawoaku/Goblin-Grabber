@@ -1,19 +1,24 @@
 [gd_scene format=3 uid="uid://dwha3ke4d5h65"]
 
 [ext_resource type="Script" uid="uid://du2mmd8flur0w" path="res://scripts/enemy/gobsquito.gd" id="1_apfcs"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gjt7m"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="3_u4m57"]
 [ext_resource type="PackedScene" uid="uid://dytfsupynmjio" path="res://scenes/objects/damage_box.tscn" id="3_wr0b8"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="4_apfcs"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="5_gjt7m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caw66"]
 size = Vector2(129, 109)
+
+[sub_resource type="Resource" id="Resource_eayl8"]
+script = ExtResource("5_gjt7m")
+folder = "res://sprites/enemy/gobsquito"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
 [node name="Gobsquito" type="CharacterBody2D" unique_id=631314654 groups=["Enemy"]]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_apfcs")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=46825713]
-texture = ExtResource("2_gjt7m")
 
 [node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("3_wr0b8")]
 position = Vector2(2.9999995, -1)
@@ -31,5 +36,15 @@ shape = SubResource("RectangleShape2D_caw66")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=217882350]
 scale = Vector2(18.160002, 16.52)
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=191876634]
+scale = Vector2(0.45474502, 0.45474502)
+script = ExtResource("3_u4m57")
+symbol_libraries = Array[ExtResource("4_apfcs")]([SubResource("Resource_eayl8")])
+symbol = &"gobsquito-idle"
+frame = 1
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
