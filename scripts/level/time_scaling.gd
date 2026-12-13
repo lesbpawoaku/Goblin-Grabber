@@ -17,6 +17,15 @@ func _on_timer_timeout() -> void:
 		update_time += current_time
 		newScale.emit(update_time)
 	
-	if update_time == 10:
-		NormalMusic.emit()
+	
+	else:
+		if update_time == 5:
+			NormalMusic.emit()
 		
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		update_time += 1
+		newScale.emit(update_time)
+		NormalMusic.emit()
