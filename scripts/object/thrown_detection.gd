@@ -11,7 +11,7 @@ func check():
 
 func _on_area_entered(area: Area2D) -> void:
 	if not area.is_in_group("Projectile"):
-		if area.owner.is_in_group("Thrown"):
+		if area.is_in_group("Thrown"):
 			if area.owner.is_in_group("Enemy"):
 				area.owner.add_to_group("Dead")
 				check()

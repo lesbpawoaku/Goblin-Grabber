@@ -13,6 +13,15 @@
 [ext_resource type="Texture2D" uid="uid://dsw1dykh2tgjt" path="res://sprites/gui/TV/7.png" id="10_g65d7"]
 [ext_resource type="Texture2D" uid="uid://buacr1fsnmvg6" path="res://sprites/gui/TV/8.png" id="11_kjrft"]
 [ext_resource type="Texture2D" uid="uid://bxpfcfk40g8q8" path="res://sprites/gui/TV/9.png" id="12_lmi6n"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="14_j63mk"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="15_aigxo"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="16_2sx57"]
+
+[sub_resource type="Resource" id="Resource_220eg"]
+script = ExtResource("16_2sx57")
+folder = "res://sprites/gui/goblin crank"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u2wg"]
 animations = [{
@@ -115,6 +124,16 @@ offset_right = 66.0
 offset_bottom = 65.0
 script = ExtResource("1_m4fnj")
 
+[node name="CrankGoblin" type="Node2D" parent="." unique_id=1375365849]
+position = Vector2(-647.995, -300.445)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("14_j63mk")
+symbol_libraries = Array[ExtResource("15_aigxo")]([SubResource("Resource_220eg")])
+symbol = &"crankgoblin-crank"
+frame = 6
+offset = Vector2(30, 100)
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
 [node name="TV" type="AnimatedSprite2D" parent="." unique_id=460869620]
 position = Vector2(-130.67546, 23.242262)
 scale = Vector2(0.7631411, 0.7332855)
@@ -126,6 +145,8 @@ position = Vector2(-131, 20)
 texture = SubResource("CompressedTexture2D_bp3yb")
 
 [node name="Overlay" type="Sprite2D" parent="." unique_id=1691082573]
-position = Vector2(-128, 33.999992)
-scale = Vector2(0.7751092, 0.7751092)
+position = Vector2(-139, 34.502167)
+scale = Vector2(0.20222978, 0.19832163)
 texture = ExtResource("3_g0e3k")
+
+[connection signal="animation_finished" from="CrankGoblin" to="." method="_on_crank_goblin_animation_finished"]

@@ -27,8 +27,11 @@ func reposition():
 		global_position.x = -200
 		final_position = 2100
 		
-	goblin = int(round((randf_range(1, 2))))
-	anim.play("backgroundgoblin" + str(goblin))
+	goblin = int(round((randf_range(1, 3))))
+	if goblin == 3:
+		anim.play("backgroundgoblinyosoy")
+	else:
+		anim.play("backgroundgoblin" + str(goblin))
 	
 func run():
 	var tween = create_tween()

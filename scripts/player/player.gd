@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal healthChanged
+signal Death
 
 const JUMP_SPEED = -1200.0
 const HIGH_JUMP_SPEED = -1600
@@ -47,7 +48,7 @@ var hurt : bool
 var iframe_timer : int = 100
 var can_take_damage: bool = true
 var super_jump : bool 
-var anchored = true
+var anchored = false
 
 # NO PLAYER STATE MACHINE FUCK IT 
 
@@ -368,8 +369,8 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		
 		if current_health <= 0:
 			death()
-		
-		healthChanged.emit(current_health)
+		if current_health >= 0:
+			healthChanged.emit(current_health)
 	if invincible_time > 0.0:
 		can_take_damage = false
 		var invincible_tween = create_tween().set_trans(Tween.TRANS_SINE)
@@ -377,10 +378,13 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0)
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 0, invincible_time/4.0)
 		invincible_tween.chain().tween_property($AnimateSymbol2D, "modulate:a", 1, invincible_time/4.0).finished.connect(func(): can_take_damage = true)
-		
+
+func instakill():
+	current_health = 0
+
 func heal():
 	if current_health < max_health:
-		current_health += 1
+		current_health += 3
 		healthChanged.emit(current_health)
 	
 func start_kick():
@@ -412,7 +416,7 @@ func death():
 	#may why the fuck is this your solution
 	#global_position = Vector2(-50000, 50000)
 	# ^ pin of shame
-	
+	Death.emit()
 	set_process(false)
 	set_physics_process(false)
 	Engine.time_scale = 0.5
@@ -420,6 +424,7 @@ func death():
 		audio.volume_linear = 0.0
 	for gui in get_tree().get_nodes_in_group("GUI"):
 		gui.hide()
+	#$Hitbox/CollisionShape2D.call_deferred()
 	$SFX/DeathSFX.play()
 	await get_tree().create_timer(2).timeout
 	$CanvasLayer2/GameOver.show()

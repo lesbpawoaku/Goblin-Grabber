@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgrbd6h1a0oi1"]
+
+[ext_resource type="Script" uid="uid://cgd5upss3n168" path="res://scripts/object/treasure_anchor.gd" id="1_t7dmh"]
+[ext_resource type="Texture2D" uid="uid://bjnjipqf4w6qc" path="res://sprites/objects/treasure/treasure-anchor.png" id="2_yh75x"]
+[ext_resource type="PackedScene" uid="uid://d3vg2gvupyyij" path="res://scenes/objects/grabbable-object.tscn" id="3_vffk6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3bnl"]
+size = Vector2(166, 156)
+
+[node name="TreasureAnchor" type="CharacterBody2D" unique_id=420933630 groups=["Treasure"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_t7dmh")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=362049254]
+shape = SubResource("RectangleShape2D_x3bnl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=757928774]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_yh75x")
+
+[node name="GrabbableObject" parent="." unique_id=427930390 instance=ExtResource("3_vffk6")]
+position = Vector2(-2, 77)

@@ -9,7 +9,7 @@ func _ready():
 func _on_body_entered(body: Node2D) -> void:
 		if body.is_in_group("Player"):
 			if body.velocity.y > 0:
-				body.take_damage(1, false)
+				body.take_damage(2, false)
 
 
 

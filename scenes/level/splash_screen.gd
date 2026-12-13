@@ -5,7 +5,7 @@ extends Control
 @export var fade_in_time : float = 1.5
 @export var pause_time : float = 1
 @export var fade_out_time : float = 0.5
-@onready var splash_screen: TextureRect = $CenterContainer/TextureRect
+@onready var splash_screen: TextureRect = $TextureRect
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	fade()

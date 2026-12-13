@@ -7,9 +7,9 @@ signal NormalMusic
 
 signal newScale(time : int)
 func _ready() -> void:
-	$Timer.wait_time = scale_speed
 	if timer_toggle == true:
 		$Timer.start()
+		$Timer.wait_time = scale_speed
 
 
 func _on_timer_timeout() -> void:

@@ -1,6 +1,6 @@
 extends Node2D
 @export var next_level_path : String
-@onready var texture_rect: TextureRect = $TextureRect
+@onready var texture_rect: Control = $Control
 var can_leave
 var tween
 func _ready():
@@ -27,6 +27,8 @@ func _on_area_2d_body_entered(body):
 	
 	if body.is_in_group("Player"):
 		tween = create_tween().set_loops()
+		$AnimateSymbol2D.play("elevator1-openanim")
+
 		texture_rect.visible = true
 		get_tree().create_timer(2)
 		can_leave = true
@@ -49,7 +51,7 @@ func _on_teleporter_body_exited(_body: Node2D) -> void:
 	texture_rect.visible = false
 	can_leave = false
 	tween.kill()
-	
+	$AnimateSymbol2D.play("elevator1")
 
 func next_level():
 	var player = get_tree().get_first_node_in_group("Player")
