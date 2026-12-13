@@ -4,6 +4,7 @@ extends Node2D
 var current_time : int = 1
 var update_time : int = 1
 signal NormalMusic
+signal HardMusic
 
 signal newScale(time : int)
 func _ready() -> void:
@@ -17,10 +18,14 @@ func _on_timer_timeout() -> void:
 		update_time += current_time
 		newScale.emit(update_time)
 	
-	
-	else:
-		if update_time == 5:
+	if timer_toggle == true:
+		if update_time == 2:
 			NormalMusic.emit()
+	else:
+		if update_time == 3:
+			NormalMusic.emit()
+		if update_time == 11:
+			HardMusic.emit()
 		
 
 

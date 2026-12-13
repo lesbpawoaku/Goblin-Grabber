@@ -11,6 +11,9 @@ const mushroom = preload("uid://dsxwcjurw2mj5")
 const gobsquito = preload("uid://dwha3ke4d5h65")
 const wizardgob = preload("uid://b2py68sy1ieay")
 const gobrocket = preload("uid://btummkkfvvhrq")
+const guardbian = preload("uid://bgjbg000s5jld")
+const gobskeeper = preload("uid://ditde0tyn410v")
+
 var enemy_pool = []
 
 # Called when the node enters the scene tree for the first time.
@@ -46,9 +49,17 @@ func _on_timer_timeout():
 					spawn(enemy_pool, $MarkerRight.global_position)
 
 
-func new_level():
-	level += 1
-	match level:
+
+func _on_visible_on_screen_notifier_2d_screen_entered():
+	active = true
+	
+
+func _on_visible_on_screen_notifier_2d_screen_exited():
+	active = false
+
+
+func _on_time_scaling_new_scale(time: int) -> void:
+	match time:
 			1:
 				enemy_pool.append(crawlbin)
 			2:
@@ -61,8 +72,7 @@ func new_level():
 			5:
 				spawn_amount += 1
 			6: 
-				pass
-				# append gobgaurd
+				enemy_pool.append(guardbian)
 			7:
 				enemy_pool.append(gobsquito) 
 			8:
@@ -71,15 +81,6 @@ func new_level():
 				spawn_rate -= 1
 			10:
 				enemy_pool.append(gobsquito) 
-				# append gob gaurd
+				spawn_rate -= 1
 			11:
-				pass
-				# the dude comes OUT
-
-
-func _on_visible_on_screen_notifier_2d_screen_entered():
-	active = true
-	
-
-func _on_visible_on_screen_notifier_2d_screen_exited():
-	active = false
+				enemy_pool.append(gobskeeper)
