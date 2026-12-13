@@ -73,10 +73,7 @@ func _physics_process(_delta):
 		direction = player.facing
 		
 	#if explo_timer == explo_time - 50 and "ticking":
-<<<<<<< Updated upstream
 		#
-=======
->>>>>>> Stashed changes
 
 
 
