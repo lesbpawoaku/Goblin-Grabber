@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://deq0pqhe5gqfr"]
+[gd_scene format=3 uid="uid://bgjbg000s5jld"]
 
 [ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="1_dw8kf"]
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="2_o0xiv"]
@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 script = ExtResource("1_dw8kf")
 symbol_libraries = Array[ExtResource("2_o0xiv")]([SubResource("Resource_lfgkp")])
 symbol = &"guardblin-idle"
-frame = 3
+frame = 1
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"

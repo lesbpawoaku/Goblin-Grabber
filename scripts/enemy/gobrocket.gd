@@ -19,6 +19,7 @@ func _ready():
 	$GobrocketFall.freeze = true
 	$GobrocketFall/Gobrocketfall.hide() 
 	$CanvasLayer/Control/Panel/DangerWarning.modulate.a = 0.5
+	$Area2D/CollisionShape2D.disabled = true
 	$CanvasLayer/Control/Panel/DangerWarning.position.y
 	
 	
@@ -40,8 +41,6 @@ func _physics_process(_delta):
 			velocity.x = 100 * direction
 			explo_timer = 0
 			just_thrown = true
-		if explo_timer == 20:
-			$Area2D/CollisionShape2D.disabled = false
 		if str(animate_symbol_2d.symbol) != "rocket-flashing":
 			animate_symbol_2d.play("rocket")
 		velocity.y = 0
@@ -54,6 +53,8 @@ func _physics_process(_delta):
 		if velocity.x < 600:
 			velocity.x += 15 * direction
 			velocity.y = 0
+		if explo_timer == 20:
+			$Area2D/CollisionShape2D.disabled = false
 		move_and_slide()
 	else:
 		if not just_grabbed:

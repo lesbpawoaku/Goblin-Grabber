@@ -3,6 +3,7 @@ var level = 0
 var spawn_rate = 3
 var cycles = 0
 var spawn_amount = 1
+var active = false
 
 
 const crawlbin = preload("uid://6cwqlqvngm3q")
@@ -14,8 +15,8 @@ var enemy_pool = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	enemy_pool.append(mushroom)
-
+	enemy_pool.append(crawlbin)
+	enemy_pool.append(crawlbin)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta):
@@ -28,42 +29,55 @@ func spawn(list, pos):
 	
 func _on_timer_timeout():
 	cycles += 1
-	if cycles <= spawn_rate:
-		cycles = 0
-		match spawn_amount:
-			1:
-				spawn(enemy_pool, $MarkerMiddle.global_position)
-			2:
-				spawn(enemy_pool, $MarkerLeft.global_position)
-				spawn(enemy_pool, $MarkerRight.global_position)
-			3:
-				spawn(enemy_pool, $MarkerLeft.global_position)
-				spawn(enemy_pool, $MarkerMiddle.global_position)
-				spawn(enemy_pool, $MarkerRight.global_position)
+	if active:
+		if cycles <= spawn_rate:
+			cycles = 0
+			match spawn_amount:
+				1:
+					spawn(enemy_pool, $MarkerMiddle.global_position)
+				2:
+					spawn(enemy_pool, $MarkerLeft.global_position)
+					spawn(enemy_pool, $MarkerRight.global_position)
+				3:
+					spawn(enemy_pool, $MarkerLeft.global_position)
+					spawn(enemy_pool, $MarkerMiddle.global_position)
+					spawn(enemy_pool, $MarkerRight.global_position)
 
-	
+
 func new_level():
 	level += 1
 	match level:
 			1:
-				pass
+				enemy_pool.append(crawlbin)
 			2:
-				pass
+				enemy_pool.append(gobrocket)
 			3:
-				spawn_amount += 1
+				enemy_pool.append(wizardgob) 
 			4:
-				pass
+				enemy_pool.append(gobrocket)
+				enemy_pool.append(wizardgob) 
 			5:
-				spawn_rate -= 1
-			6:
+				spawn_amount += 1
+			6: 
 				pass
+				# append gobgaurd
 			7:
-				pass
+				enemy_pool.append(gobsquito) 
 			8:
 				spawn_amount += 1
 			9:
 				spawn_rate -= 1
 			10:
-				pass
+				enemy_pool.append(gobsquito) 
+				# append gob gaurd
 			11:
 				pass
+				# the dude comes OUT
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered():
+	active = true
+	
+
+func _on_visible_on_screen_notifier_2d_screen_exited():
+	active = false
