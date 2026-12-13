@@ -17,7 +17,7 @@ const BOOST = 600
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
 @onready var heart_containers: HBoxContainer = $CanvasLayer2/HeartContainers
 @onready var kicking_box = $KickingBox/CollisionShape2D
-@onready var sfx: AudioStreamPlayer = $WalkSFX
+
 
 
 @export var max_health = 3
@@ -209,15 +209,12 @@ func _physics_process(_delta):
 		if last_jump_type == "low":
 			$SFX/QuickJump.play()
 		elif last_jump_type == "medium":
-			$SFX/QuickJump.stop()
 			$SFX/MediumJump.play()
 			
 		elif last_jump_type == "high" and super_jump == false:
-			$SFX/MediumJump.stop()
 			$SFX/LongJump.play()
 			
 		elif last_jump_type == "high" and super_jump == true:
-			$SFX/LongJump.stop()
 			$SFX/SuperJump.play()
 			
 	
@@ -393,6 +390,5 @@ func death():
 	global_position = Vector2(-50000, 50000)
 	$CanvasLayer2/DeathScreen.visible = true
 	for audio in get_tree().get_nodes_in_group("Audio"):
-		audio.volume_linear = 0.0
-	$DeathSFX.play()
+		audio.volume_linear = 0.0	
 	

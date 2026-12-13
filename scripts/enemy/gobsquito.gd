@@ -93,11 +93,11 @@ func die():
 	$VisibleOnScreenEnabler2D.queue_free()
 
 func _on_area_2d_area_entered(area):
-	if area.is_in_group("Deadly") and not is_in_group("Dead"):
+	if area.is_in_group("Deadly") and not is_in_group("Dead") and not area.is_in_group("Gobsquito"):
 		add_to_group("Dead")
 		area.owner.add_to_group("Dead")
 		die()
-	if area.is_in_group("Explosion") and not is_in_group("Dead"):
+	if area.is_in_group("Explosion") and not is_in_group("Dead") and not area.is_in_group("Gobsquito"):
 		area.owner.remove_from_group("Deadly")
 		remove_from_group("Deadly")
 		add_to_group("Dead")

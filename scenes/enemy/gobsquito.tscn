@@ -19,7 +19,7 @@ texture = ExtResource("2_gjt7m")
 position = Vector2(2.9999995, -1)
 scale = Vector2(2.87, 2.87)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=777726585 groups=["Deadly"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=777726585 groups=["Deadly", "Gobsquito"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=966467185]
 position = Vector2(1.5, -1.5)
@@ -32,4 +32,16 @@ shape = SubResource("RectangleShape2D_caw66")
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=217882350]
 scale = Vector2(18.160002, 16.52)
 
+<<<<<<< Updated upstream
+=======
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=191876634]
+scale = Vector2(0.45474502, 0.45474502)
+script = ExtResource("3_u4m57")
+symbol_libraries = Array[ExtResource("4_apfcs")]([SubResource("Resource_eayl8")])
+symbol = &"gobsquito-idle"
+playing = true
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"
+
+>>>>>>> Stashed changes
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

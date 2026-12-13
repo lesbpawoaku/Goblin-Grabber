@@ -12,6 +12,7 @@ var knockback : bool
 func Enter():
 	$"../../CharacterBody2D/CollisionShape2D".disabled = true
 	owner.velocity = Vector2(0, 0)
+	$"../../AudioStreamPlayer2D".play()
 	animate_symbol_2d.play("wizardgoblin-dead")
 	floor_collision.disabled = true
 	if animate_symbol_2d.flip_h == true:
