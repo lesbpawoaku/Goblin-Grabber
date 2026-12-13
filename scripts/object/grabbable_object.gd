@@ -5,6 +5,8 @@ var Grabbed = 0
 var AnimationTime = 0.2
 var ItemWeight = 1.0
 var rotation_tween
+var Kickable
+var Kicked
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -21,10 +23,13 @@ func _on_body_exited(body):
 
 
 func _physics_process(_delta: float) -> void:
-	if owner.is_in_group("Thrown") and owner.is_on_floor():
-		owner.add_to_group("Grabbable")
-		owner.remove_from_group("Thrown")
-		
+	if owner.is_in_group("Thrown"):
+		if owner.is_on_floor():
+			owner.add_to_group("Grabbable")
+			owner.remove_from_group("Thrown")
+		if Kickable and owner.is_in_group("Kicked"):
+			Kickable = false
+			Kicked = true
 	if owner.is_in_group("Dead"):
 		var player = get_tree().get_first_node_in_group("Player")
 		owner.add_to_group("Thrown")
@@ -76,8 +81,7 @@ func _input(_event: InputEvent):
 		Grabbed = false
 		if owner.is_in_group("Dead"):
 			pass
-		else:	
-			print("thrown")
+		else:
 			if Input.is_action_pressed("Up"):
 				owner.velocity.x = 600 * throw_dir
 				owner.velocity.y = -900 
@@ -104,3 +108,8 @@ func _pickup_animation():
 	await tween.finished
 	
 	owner.reparent(player)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if owner.is_in_group("Thrown") and area.is_in_group("KickingBox"):
+		print("KICKED!!!!")

@@ -133,6 +133,7 @@ autostart = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1300872239]
 stream = SubResource("AudioStreamInteractive_1jhl0")
+bus = &"Music"
 script = ExtResource("13_b06p2")
 
 [node name="WhiteFlash" type="ColorRect" parent="." unique_id=658829585]
