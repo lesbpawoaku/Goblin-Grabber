@@ -12,5 +12,5 @@ func _process(_delta: float) -> void:
 	pass
 
 func update(whole: bool):
-	if whole: animated_sprite_2d.play("heart")
-	else: animated_sprite_2d.play("no_heart")
+	if whole: $AnimateSymbol2D.play("mushroom-UI")
+	else: $AnimateSymbol2D.play("mushroom-UI-empty")

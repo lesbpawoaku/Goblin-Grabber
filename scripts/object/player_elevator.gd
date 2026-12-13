@@ -53,7 +53,4 @@ func _on_teleporter_body_exited(_body: Node2D) -> void:
 		$AnimateSymbol2D.play("elevator1")
 
 func next_level():
-	var player = get_tree().get_first_node_in_group("Player")
-	
-	
 	get_tree().change_scene_to_file("res://levels/" + str(next_level_path) + str(".tscn"))

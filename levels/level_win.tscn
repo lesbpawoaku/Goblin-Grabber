@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqw2udjudfnol"]
 
 [ext_resource type="PackedScene" uid="uid://7rhqwfo3c4rv" path="res://scenes/level/bg_goblins.tscn" id="1_g81cc"]
+[ext_resource type="AudioStream" uid="uid://ciqj1e5bxen38" path="res://sounds/music/TitleScreen.ogg" id="2_c0nmy"]
 
 [sub_resource type="Curve" id="Curve_g81cc"]
 _data = [Vector2(0.012448132, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -22,7 +23,7 @@ text = "thank you a so much for playing our goblin game
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2010192640]
-position = Vector2(1005, 546)
+position = Vector2(998, 547)
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=916618137]
 position = Vector2(943, 536)
@@ -37,3 +38,7 @@ scale_amount_curve = SubResource("Curve_g81cc")
 
 [node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("1_g81cc")]
 position = Vector2(0, 960)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=531980948]
+stream = ExtResource("2_c0nmy")
+autoplay = true

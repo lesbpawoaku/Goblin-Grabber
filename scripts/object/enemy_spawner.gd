@@ -11,8 +11,8 @@ const mushroom = preload("uid://dsxwcjurw2mj5")
 const gobsquito = preload("uid://dwha3ke4d5h65")
 const wizardgob = preload("uid://b2py68sy1ieay")
 const gobrocket = preload("uid://btummkkfvvhrq")
-const guardbian = preload("uid://bgjbg000s5jld")
 const gobskeeper = preload("uid://ditde0tyn410v")
+const gaurdblin = preload("uid://cptjdeje8ibs3")
 
 var enemy_pool = []
 
@@ -72,9 +72,9 @@ func _on_time_scaling_new_scale(time: int) -> void:
 			5:
 				spawn_amount += 1
 			6: 
-				enemy_pool.append(guardbian)
+				enemy_pool.append(gaurdblin)
 			7:
-				enemy_pool.append(gobsquito) 
+				enemy_pool.append(gobsquito)
 			8:
 				spawn_amount += 1
 			9:

@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://csuw0qhf07vwb" path="res://sprites/gui/mushroom-placeholder.webp" id="1_2jwwj"]
 [ext_resource type="Script" uid="uid://cdcb2w7u0edgp" path="res://scripts/gui/heart_gui.gd" id="1_xy7lr"]
 [ext_resource type="Texture2D" uid="uid://dqq281mj2iopo" path="res://sprites/gui/blank-mushroom-placeholder.webp" id="2_d0r25"]
+[ext_resource type="Script" uid="uid://c5ju3u657fyae" path="res://addons/gdanimate/animate_symbol_2d.gd" id="4_0iplg"]
+[ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="5_nrwjm"]
+[ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_fb4sb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -23,16 +26,33 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="Resource_hi7gy"]
+script = ExtResource("6_fb4sb")
+folder = "res://sprites/gui/mushrooms"
+override_enable = false
+metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
+
 [node name="heartGui" type="Panel" unique_id=1812245558]
 self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(115, 125)
-offset_right = 115.0
+offset_right = 119.0
 offset_bottom = 125.0
 script = ExtResource("1_xy7lr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=314425169]
+visible = false
 position = Vector2(-3, 0)
 scale = Vector2(0.9921875, 1)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"heart"
 centered = false
+
+[node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=2142921746]
+position = Vector2(59.555, 62.295002)
+scale = Vector2(0.225, 0.225)
+script = ExtResource("4_0iplg")
+symbol_libraries = Array[ExtResource("5_nrwjm")]([SubResource("Resource_hi7gy")])
+symbol = &"mushroom-UI"
+frame = 3
+loop = true
+metadata/_custom_type_script = "uid://c5ju3u657fyae"

@@ -21,7 +21,8 @@ func _ready():
 	$GobrocketFall/Gobrocketfall.hide() 
 	$CanvasLayer/Control/Panel/DangerWarning.modulate.a = 0.5
 	$Area2D/CollisionShape2D.disabled = true
-	$CanvasLayer/Control/Panel/DangerWarning.position.y
+	$CanvasLayer/Control/Panel/DangerWarning.position.y -= position.y * 0.6
+	
 	
 	
 	
@@ -54,6 +55,7 @@ func _physics_process(_delta):
 		if velocity.x < 600:
 			velocity.x += 15 * direction
 			velocity.y = 0
+			animate_symbol_2d.play("rocketgoblin-fly")
 		if explo_timer == 20:
 			$Area2D/CollisionShape2D.disabled = false
 		move_and_slide()

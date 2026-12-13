@@ -372,6 +372,7 @@ func take_damage(invincible_time: float = 0.0, ingore_invincible: bool = false):
 func instakill():
 	current_health = 0
 	healthChanged.emit(current_health)
+	death()
 
 func heal():
 	if current_health < max_health:
@@ -413,10 +414,10 @@ func death():
 	set_process(false)
 	set_physics_process(false)
 	Engine.time_scale = 0.5
-	for gui in get_tree().get_nodes_in_group("GUI"):
-		gui.hide()
 	#$Hitbox/CollisionShape2D.call_deferred()
 	await get_tree().create_timer(2).timeout
+	for gui in get_tree().get_nodes_in_group("GUI"):
+		gui.hide()
 	$CanvasLayer2/GameOver.show()
 	
 	
