@@ -13,7 +13,7 @@ script = ExtResource("1_5vkfl")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=687889525]
 texture = ExtResource("2_b6p1f")
 
-[node name="DamageBox" parent="." unique_id=1001162543 instance=ExtResource("3_7087c")]
+[node name="DamageBox" parent="." unique_id=1001162543 groups=["Explosion"] instance=ExtResource("3_7087c")]
 scale = Vector2(27, 27)
 
 [node name="ExplosionBox" type="Area2D" parent="." unique_id=1262171004 groups=["Explosion"]]

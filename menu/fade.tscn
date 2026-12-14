@@ -2,14 +2,11 @@
 
 [ext_resource type="Script" uid="uid://blq54phdttadm" path="res://menu/control.gd" id="1_da72h"]
 
-[node name="Control" type="CanvasLayer" unique_id=1975329979]
-script = ExtResource("1_da72h")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1706448392]
+[node name="Control" type="ColorRect" unique_id=466130419]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 color = Color(0, 0, 0, 1)
+script = ExtResource("1_da72h")

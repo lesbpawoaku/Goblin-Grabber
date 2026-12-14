@@ -6,6 +6,9 @@ var started
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$"../PanelContainer2".show()
+	for noded in get_tree().get_nodes_in_group("HideMenu"):
+			noded.hide()
 	animation.offset.x = 0
 	animation.loop = false
 	animation.visible = false
@@ -22,7 +25,10 @@ func _on_animation_animation_finished() -> void:
 	if animation.symbol == "wd-jump":
 		grabanim()
 	if animation.symbol == "wd-pickup":
+		for noded in get_tree().get_nodes_in_group("HideMenu"):
+			noded.show()
 		animation.play("wd-idlehold")
+		$"../PanelContainer2".hide()
 		animation.loop = true
 	
 func grabanim():

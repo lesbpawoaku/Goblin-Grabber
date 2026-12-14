@@ -21,10 +21,6 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://ba3dj0clq6vmf"
 
-[autoload]
-
-Fade="*uid://07vrk33qmmbj"
-
 [display]
 
 window/size/viewport_width=1920
@@ -48,6 +44,8 @@ Fragile="For objects that break upon impact"
 Enemy=""
 BreakableObjectTag=""
 KickingBox=""
+HideMenu=""
+GUI=""
 
 [input]
 

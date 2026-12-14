@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://dy4vnmv4435ty" path="res://addons/gdanimate/formats/animate_symbol_library.gd" id="5_youj7"]
 [ext_resource type="Texture2D" uid="uid://1lnvmynvw0m" path="res://sprites/title/logo.png" id="6_b06p2"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="6_l5uyn"]
-[ext_resource type="PackedScene" uid="uid://07vrk33qmmbj" path="res://menu/fade.tscn" id="7_0tw43"]
 [ext_resource type="Script" uid="uid://c3xhma3frb0xa" path="res://scripts/menu/color_rect_2.gd" id="9_l5uyn"]
 [ext_resource type="AudioStream" uid="uid://ciqj1e5bxen38" path="res://sounds/music/TitleScreen.ogg" id="11_23ste"]
 [ext_resource type="Script" uid="uid://b6pc2u8s8gfy3" path="res://menu/logo.gd" id="11_k5y3h"]
@@ -20,7 +19,10 @@
 [ext_resource type="Script" uid="uid://cqdmsjvip01cd" path="res://menu/audio_stream_player.gd" id="13_b06p2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b06p2"]
-bg_color = Color(0.5230418, 0.5731843, 0.5733541, 1)
+bg_color = Color(0.52156866, 0.57254905, 0.57254905, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnl5v"]
+bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Resource" id="Resource_outmg"]
 script = ExtResource("6_l5uyn")
@@ -57,7 +59,7 @@ grow_vertical = 2
 theme = ExtResource("1_f5okj")
 script = ExtResource("2_youj7")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=544668506]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=544668506 groups=["HideMenu"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,32 +69,43 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_b06p2")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=812358360]
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1123192019]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bnl5v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=812358360 groups=["HideMenu"]]
 position = Vector2(1030, 540)
 scale = Vector2(1.4821959, 1.4821957)
 texture = ExtResource("4_lb3k0")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1688274735]
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1688274735 groups=["HideMenu"]]
 position = Vector2(260, 761)
 scale = Vector2(1.4821959, 1.4821957)
 texture = ExtResource("5_5urqu")
 
-[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1247520789]
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1247520789 groups=["HideMenu"]]
 position = Vector2(1779, 963.00006)
 scale = Vector2(0.27422863, 0.27422857)
 texture = ExtResource("5_bnl5v")
 
-[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=771450678]
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=771450678 groups=["HideMenu"]]
 position = Vector2(1501, 966.00006)
 scale = Vector2(0.27422863, 0.27422857)
 texture = ExtResource("5_bnl5v")
 
-[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=568361351]
-position = Vector2(1636, 727)
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=568361351 groups=["HideMenu"]]
+position = Vector2(1638.0001, 715.00006)
 scale = Vector2(0.27422863, 0.27422857)
 texture = ExtResource("5_bnl5v")
 
-[node name="Node2D" parent="." unique_id=799362194 instance=ExtResource("12_k17ts")]
+[node name="Node2D" parent="." unique_id=799362194 groups=["HideMenu"] instance=ExtResource("12_k17ts")]
 position = Vector2(0, 944.765)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=374553579]
@@ -112,17 +125,15 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 50
 
-[node name="Start" parent="VBoxContainer" unique_id=473195046 instance=ExtResource("1_chmv6")]
+[node name="Start" parent="VBoxContainer" unique_id=473195046 groups=["HideMenu"] instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
 text = "New Game"
 
-[node name="Quit" parent="VBoxContainer" unique_id=1986406033 instance=ExtResource("1_chmv6")]
+[node name="Quit" parent="VBoxContainer" unique_id=1986406033 groups=["HideMenu"] instance=ExtResource("1_chmv6")]
 layout_mode = 2
 size_flags_vertical = 4
 text = "Exit"
-
-[node name="ColorRect" parent="." unique_id=559157542 instance=ExtResource("7_0tw43")]
 
 [node name="Player" type="Node2D" parent="." unique_id=1746481457]
 visibility_layer = 2
@@ -138,7 +149,7 @@ symbol = &"wd-pickup"
 frame = 6
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
-[node name="Logo" type="TextureRect" parent="." unique_id=750763184]
+[node name="Logo" type="TextureRect" parent="." unique_id=750763184 groups=["HideMenu"]]
 z_index = 2
 layout_mode = 0
 offset_left = 141.0

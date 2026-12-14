@@ -11,6 +11,7 @@ var just_grabbed = false
 var just_thrown = false
 var exploded = false
 var anim_state
+var goblindead = false
 
 @onready var animation = $AnimatedSprite2D
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
@@ -19,9 +20,7 @@ var anim_state
 func _ready():
 	$GobrocketFall.freeze = true
 	$GobrocketFall/Gobrocketfall.hide() 
-	$CanvasLayer/Control/Panel/DangerWarning.modulate.a = 0.5
 	$Area2D/CollisionShape2D.disabled = true
-	$CanvasLayer/Control/Panel/DangerWarning.position.y -= position.y * 0.6
 	
 	
 	
@@ -55,13 +54,17 @@ func _physics_process(_delta):
 		if velocity.x < 600:
 			velocity.x += 15 * direction
 			velocity.y = 0
-			animate_symbol_2d.play("rocketgoblin-fly")
+			if goblindead == false:
+				animate_symbol_2d.play("rocketgoblin-fly")
+			else:
+				animate_symbol_2d.play("rocket-flame")
 		if explo_timer == 20:
 			$Area2D/CollisionShape2D.disabled = false
 		move_and_slide()
 	else:
 		if not just_grabbed:
-			anim_state = "rocket"
+			animate_symbol_2d.play("rocket-flame")
+			goblindead = true
 			$GobrocketFall.freeze = false
 			$GobrocketFall/Gobrocketfall.visible = true
 			$GobrocketFall.reparent(get_tree().current_scene)
@@ -70,12 +73,15 @@ func _physics_process(_delta):
 			just_grabbed = true
 		$Area2D/CollisionShape2D.disabled = true
 		var player = get_tree().get_first_node_in_group("Player")
-		if str(animate_symbol_2d.symbol) != "rocket-flashing":
-			animate_symbol_2d.play("rocket-flashing")
+		#if str(animate_symbol_2d.symbol) != "rocket-flashing":
+			#animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
-#	if explo_timer == explo_time - 50:
-		
+	if explo_timer == explo_time - 50:
+		if animate_symbol_2d.symbol == "rocket-flame":
+			animate_symbol_2d.play("rocket-flashing")
+		else:
+			animate_symbol_2d.play("rocketgoblin-fly-flashing")
 func explode():
 	if not exploded:
 		exploded = true
@@ -89,7 +95,3 @@ func explode():
 func _on_area_2d_area_entered(area):
 	if not area.is_in_group("Ignorable") and not area.is_in_group("Explosion"):
 		call_deferred("explode")
-
-
-func _on_visible_on_screen_notifier_2d_screen_entered():
-	$CanvasLayer/Control/Panel/DangerWarning.hide()
