@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="New Game Project"
+config/name="Goblin Grabber"
+config/version="1.0.1"
 run/main_scene="uid://b0j68m3yugj8g"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -25,6 +26,7 @@ buses/default_bus_layout="uid://ba3dj0clq6vmf"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -46,6 +48,8 @@ BreakableObjectTag=""
 KickingBox=""
 HideMenu=""
 GUI=""
+Deadly=""
+Crate=""
 
 [input]
 

@@ -37,7 +37,8 @@ func _physics_process(_delta: float) -> void:
 		owner.remove_from_group("Grabbed")
 		if Grabbed:
 			player.holding = false
-			rotation_tween.kill()
+			if rotation_tween:
+				rotation_tween.kill()
 			Grabbable = false
 			Grabbed = false
 			

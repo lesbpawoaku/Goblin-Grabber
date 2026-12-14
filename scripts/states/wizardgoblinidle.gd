@@ -7,6 +7,7 @@ class_name WizardGoblinIdle
 
 # Called when the node enters the scene tree for the first time.
 func Enter():
+	$"../../Floor Collision".disabled = false
 	$"../../DamageBox".monitoring = true
 	$"../../CharacterBody2D/CollisionShape2D".disabled = false
 	animate_symbol_2d.play("wizardgoblin-idle")

@@ -23,10 +23,18 @@ func _process(delta: float) -> void:
 	
 
 func _on_enemy_detection_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Deadly") and is_in_group("Thrown") and not is_in_group("Dead"):
-		add_to_group("Dead")
-		area.owner.add_to_group("Dead")
-	if area.is_in_group("Explosion") and not is_in_group("Dead"):
-		area.owner.remove_from_group("Deadly")
-		remove_from_group("Deadly")
-		add_to_group("Dead")
+	if not area.is_in_group("Projectile"):
+		
+		# Enemy on Enemy
+		if area.is_in_group("Deadly") and is_in_group("Thrown") and not is_in_group("Dead"):
+			add_to_group("Dead")
+			area.owner.add_to_group("Dead")
+			
+		# Explosion on Enemy
+		if area.is_in_group("Explosion") and not is_in_group("Dead"):
+			area.owner.remove_from_group("Deadly")
+			remove_from_group("Deadly")
+			add_to_group("Dead")
+		
+		if area.is_in_group("Deadly") and area.owner.is_in_group("Thrown") and not is_in_group("Dead"):
+			add_to_group("Dead")

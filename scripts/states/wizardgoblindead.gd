@@ -10,8 +10,8 @@ var knockback : bool
 
 # Called when the node enters the scene tree for the first time.
 func Enter():
-	$"../../CharacterBody2D/CollisionShape2D".disabled = true
 	$"../../AudioStreamPlayer2D".play()
+	$"../../DamageBox".queue_free()
 	owner.velocity = Vector2(0, 0)
 	animate_symbol_2d.play("wizardgoblin-dead")
 	floor_collision.disabled = true
@@ -19,7 +19,9 @@ func Enter():
 		animate_symbol_2d.flip_h = false
 	else:
 		animate_symbol_2d.flip_h = true
-		
+	
+	
+	
 	# Knockback
 	knockback_dir = -get_direction()
 	knockback = true
@@ -28,9 +30,15 @@ func Enter():
 		owner.velocity.y = -500
 		owner.velocity.x = 700 * knockback_dir
 		knockback = false
+	
+	deathqueue()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func Physics_Update(_delta: float):
 	pass
 func get_direction():
 	if animate_symbol_2d.flip_h == true: return 1
 	else: return -1
+
+func deathqueue():
+	await get_tree().create_timer(5).timeout
+	Entity.queue_free()

@@ -9,12 +9,10 @@ func _process(delta: float) -> void:
 	if direction:
 		global_position += direction * 200 * delta
 	
-	#if direction > 1:
-	#	animate_symbol_2d.flip_h = false
-	#else:
-		#animate_symbol_2d.flip_h = true
-	
-	velocity.y += 10
+	if direction.x > 1:
+		animate_symbol_2d.flip_h = true
+	elif direction.x < 0:
+		animate_symbol_2d.flip_h = false
 	
 	move_and_slide()
 

@@ -43,6 +43,9 @@ func _physics_process(delta):
 			rotate(1)
 			move_and_slide()
 			
+			await get_tree().create_timer(5).timeout
+			queue_free()
+			
 
 	
 
@@ -95,14 +98,17 @@ func die():
 	state = "dead"
 	velocity.y = -800
 	$VisibleOnScreenEnabler2D.queue_free()
-
+	
 func _on_area_2d_area_entered(area):
-	if area.is_in_group("Deadly") and not is_in_group("Dead"):
-		add_to_group("Dead")
-		area.owner.add_to_group("Dead")
-		die()
-	if area.is_in_group("Explosion") and not is_in_group("Dead"):
-		area.owner.remove_from_group("Deadly")
-		remove_from_group("Deadly")
-		add_to_group("Dead")
-		die()
+	if not area.is_in_group("Projectile"):
+		if area.is_in_group("Deadly") and not is_in_group("Dead") and not area.owner.is_in_group("Gobsquito"):
+			add_to_group("Dead")
+			area.owner.add_to_group("Dead")
+			die()
+		if area.is_in_group("Explosion") and not is_in_group("Dead"):
+			area.owner.remove_from_group("Deadly")
+			remove_from_group("Deadly")
+			add_to_group("Dead")
+			die()
+		if area.is_in_group("Deadly") and area.owner.is_in_group("Thrown") and not is_in_group("Dead"):
+			add_to_group("Dead")

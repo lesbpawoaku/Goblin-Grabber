@@ -14,13 +14,16 @@ func _ready() -> void:
 	if timer_toggle == true:
 		$Timer.start()
 
+func _process(delta: float) -> void:
+	if update_time == 11:
+		finalsong()
+
 
 func _on_timer_timeout() -> void:
 	if update_time < 11:
 		update_time += current_time
 		newScale.emit(update_time)
-	else:
-		finalsong()
+		
 	if timer_toggle == true:
 		if update_time == 3:
 			NormalMusic.emit()

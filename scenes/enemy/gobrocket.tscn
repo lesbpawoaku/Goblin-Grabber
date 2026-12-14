@@ -125,6 +125,7 @@ metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 size = Vector2(85, 23.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iktid"]
+size = Vector2(1.7985611, 34.101635)
 
 [node name="Gobrocket" type="CharacterBody2D" unique_id=1518568391 groups=["Enemy"]]
 script = ExtResource("1_5wbh8")
@@ -135,6 +136,7 @@ scale = Vector2(0.9, 0.9)
 script = ExtResource("12_lfgkp")
 symbol_libraries = Array[ExtResource("13_81r5k")]([SubResource("Resource_pn6s4")])
 symbol = &"rocket-flame"
+frame = 1
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
@@ -181,7 +183,7 @@ position = Vector2(-38, 4)
 scale = Vector2(5.5600014, 1.8256022)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=36075330]
-position = Vector2(0.79999924, -8.8)
+position = Vector2(-26.798563, -18.553871)
 shape = SubResource("RectangleShape2D_iktid")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1966459153]

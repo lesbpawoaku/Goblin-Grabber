@@ -6,9 +6,6 @@
 [ext_resource type="Script" uid="uid://obfhyy6801c" path="res://scripts/object/insta_kill.gd" id="3_tb3l6"]
 [ext_resource type="Script" uid="uid://dkyyuwqo0dy7q" path="res://addons/gdanimate/formats/texture_atlas/atlas.gd" id="4_rcqlv"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh0ew"]
-size = Vector2(414, 276)
-
 [sub_resource type="Resource" id="Resource_2xrq6"]
 script = ExtResource("4_rcqlv")
 folder = "res://sprites/enemy/gobskeeper"
@@ -23,15 +20,11 @@ collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_qh0ew")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1360583414]
-position = Vector2(-28, 441)
-shape = SubResource("RectangleShape2D_qh0ew")
-
 [node name="AnimateSymbol2D" type="Node2D" parent="." unique_id=1257956370]
 script = ExtResource("1_icbw7")
 symbol_libraries = Array[ExtResource("3_b43yd")]([SubResource("Resource_2xrq6")])
 symbol = &"gobskeeper-walk"
-frame = 3
+frame = 40
 playing = true
 loop = true
 metadata/_custom_type_script = "uid://c5ju3u657fyae"

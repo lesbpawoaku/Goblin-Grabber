@@ -410,7 +410,6 @@ func death():
 	#may why the fuck is this your solution
 	#global_position = Vector2(-50000, 50000)
 	# ^ pin of shame
-	Death.emit()
 	set_process(false)
 	set_physics_process(false)
 	Engine.time_scale = 0.5

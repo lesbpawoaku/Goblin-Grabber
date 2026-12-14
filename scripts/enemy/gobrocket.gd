@@ -10,8 +10,8 @@ var explosion = preload("res://scenes/objects/explosion.tscn").instantiate()
 var just_grabbed = false
 var just_thrown = false
 var exploded = false
-var anim_state
 var goblindead = false
+var explodesoon = false
 
 @onready var animation = $AnimatedSprite2D
 @onready var animate_symbol_2d: AnimateSymbol2D = $AnimateSymbol2D
@@ -42,8 +42,8 @@ func _physics_process(_delta):
 			velocity.x = 100 * direction
 			explo_timer = 0
 			just_thrown = true
-		if animate_symbol_2d.symbol != "rocket-flashing":
-			animate_symbol_2d.play("rocket-flame")
+		#if animate_symbol_2d.symbol != "rocket-flashing":
+			#animate_symbol_2d.play("rocket-flame")
 		velocity.y = 0
 		if abs(velocity.x) > 600: velocity.x += 15 * direction
 		
@@ -55,9 +55,15 @@ func _physics_process(_delta):
 			velocity.x += 15 * direction
 			velocity.y = 0
 			if goblindead == false:
-				animate_symbol_2d.play("rocketgoblin-fly")
+				if explodesoon == true:
+					animate_symbol_2d.play("rocketgoblin-fly-flashing")
+				else:
+					animate_symbol_2d.play("rocketgoblin-fly")
 			else:
-				animate_symbol_2d.play("rocket-flame")
+				if explodesoon == true:
+					animate_symbol_2d.play("rocket-flashing")
+				else:
+					animate_symbol_2d.play("rocket-flame")
 		if explo_timer == 20:
 			$Area2D/CollisionShape2D.disabled = false
 		move_and_slide()
@@ -73,15 +79,12 @@ func _physics_process(_delta):
 			just_grabbed = true
 		$Area2D/CollisionShape2D.disabled = true
 		var player = get_tree().get_first_node_in_group("Player")
-		#if str(animate_symbol_2d.symbol) != "rocket-flashing":
-			#animate_symbol_2d.play("rocket-flashing")
+		if str(animate_symbol_2d.symbol) != "rocket-flashing":
+			animate_symbol_2d.play("rocket-flashing")
 		direction = player.facing
 		
 	if explo_timer == explo_time - 50:
-		if animate_symbol_2d.symbol == "rocket-flame":
-			animate_symbol_2d.play("rocket-flashing")
-		else:
-			animate_symbol_2d.play("rocketgoblin-fly-flashing")
+		explodesoon = true
 func explode():
 	if not exploded:
 		exploded = true

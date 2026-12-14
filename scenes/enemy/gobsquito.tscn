@@ -15,7 +15,7 @@ folder = "res://sprites/enemy/gobsquito"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
-[node name="Gobsquito" type="CharacterBody2D" unique_id=631314654 groups=["Enemy"]]
+[node name="Gobsquito" type="CharacterBody2D" unique_id=631314654 groups=["Enemy", "Gobsquito"]]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_apfcs")
