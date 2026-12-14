@@ -72,7 +72,7 @@ func _on_time_scaling_new_scale(time: int) -> void:
 			5:
 				spawn_amount += 1
 			6: 
-				enemy_pool.append(gaurdblin)
+				enemy_pool.append(mushroom)
 			7:
 				enemy_pool.append(gobsquito)
 			8:
