@@ -18,6 +18,9 @@ func _ready():
 func _physics_process(_delta):
 	var player = get_tree().get_first_node_in_group("Player")
 	
+	if not enemy.is_on_floor():
+		enemy.velocity.y += 100
+	
 	if direction.x > 0:
 		rotation_node.scale.x = -1
 	elif direction.x < 0:

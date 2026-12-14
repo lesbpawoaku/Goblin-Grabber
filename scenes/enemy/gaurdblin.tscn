@@ -15,14 +15,14 @@ folder = "res://sprites/enemy/guardblin"
 override_enable = false
 metadata/_custom_type_script = "uid://dkyyuwqo0dy7q"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxdov"]
-size = Vector2(680, 396)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_40ddd"]
 size = Vector2(348, 408)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hbdq7"]
 radius = 997.0005
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxdov"]
+size = Vector2(680, 396)
 
 [node name="Gaurdblin" type="Node2D" unique_id=2136709329]
 script = ExtResource("1_mxdov")
@@ -47,13 +47,6 @@ symbol_libraries = Array[ExtResource("3_anajt")]([SubResource("Resource_28jdx")]
 symbol = &"guardblin-idle"
 metadata/_custom_type_script = "uid://c5ju3u657fyae"
 
-[node name="PunchDetection" type="Area2D" parent="Enemy" unique_id=1791692003]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/PunchDetection" unique_id=1829930037]
-visible = false
-position = Vector2(34, -188)
-shape = SubResource("RectangleShape2D_mxdov")
-
 [node name="DamageBox" parent="Enemy" unique_id=1001162543 instance=ExtResource("5_0rir4")]
 position = Vector2(35, -189)
 scale = Vector2(34.50554, 20.243114)
@@ -69,7 +62,14 @@ visible = false
 position = Vector2(100, -222)
 shape = SubResource("CircleShape2D_hbdq7")
 
-[connection signal="area_entered" from="Enemy/PunchDetection" to="." method="_on_punch_detection_area_entered"]
-[connection signal="body_entered" from="Enemy/PunchDetection" to="." method="_on_hurt_body_entered"]
+[node name="PunchDetection" type="Area2D" parent="." unique_id=1791692003]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchDetection" unique_id=1829930037]
+visible = false
+position = Vector2(34, -188)
+shape = SubResource("RectangleShape2D_mxdov")
+
 [connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
 [connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]
+[connection signal="area_entered" from="PunchDetection" to="." method="_on_punch_detection_area_entered"]
+[connection signal="body_entered" from="PunchDetection" to="." method="_on_hurt_body_entered"]
